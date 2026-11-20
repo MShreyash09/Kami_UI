@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Kage palette: sumi ink, washi paper, sakura, kin (gold), ai (indigo) */
+@theme {
+  --color-ink: #0c0a14;
+  --color-ink-2: #14111e;
+  --color-ink-3: #1d1929;
+  --color-line: #2b2539;
+  --color-paper: #f4eee4;
+  --color-mute: #9b92ad;
+  --color-sakura: #ff3d7f;
+  --color-gold: #f5b83d;
+  --color-ai: #6c5cff;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-jp: "Shippori Mincho", "Noto Serif JP", serif;
+}
+
+html { color-scheme: dark; }
+body {
+  @apply bg-ink text-paper font-sans antialiased;
+}
+::selection { background: var(--color-sakura); color: #fff; }
+
+/* Manga speed lines, pure CSS */
+.speed-lines {
+  background: repeating-conic-gradient(from 0deg at 50% 45%, rgb(255 255 255 / .045) 0deg 1.2deg, transparent 1.2deg 7deg);
+  mask-image: radial-gradient(circle at 50% 45%, transparent 12%, #000 55%);
+}
+/* Screen-tone dots */
+.screentone {
+  background-image: radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
