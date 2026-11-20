@@ -1,4 +1,4 @@
-# 影 Kage UI
+# 影 ONI UI
 
 **Anime-inspired React components with a final form.**
 
