@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { entries } from "./catalog";
+import { RasenganChidoriToggle, type Theme } from "../registry/rasengan-chidori-toggle";
 import { CopyCommand } from "./Docs";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
@@ -102,6 +104,19 @@ export function Logo() {
   );
 }
 
+/** Site theme switch. The theme lives on <html class="dark"> and in localStorage (see index.html). */
+export function ThemeButton({ className }: { className?: string }) {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.classList.contains("dark") ? "dark" : "light"));
+  const change = (t: Theme) => {
+    setTheme(t);
+    document.documentElement.classList.toggle("dark", t === "dark");
+    try {
+      localStorage.setItem("kage-theme", t);
+    } catch {}
+  };
+  return <RasenganChidoriToggle theme={theme} onThemeChange={change} className={className} />;
+}
+
 function Nav() {
   return (
     <header className="sticky top-4 z-50 mx-auto flex w-[min(1100px,calc(100%-2rem))] items-center justify-between rounded-2xl border border-line bg-ink/70 px-4 py-2.5 backdrop-blur-md">
@@ -109,6 +124,7 @@ function Nav() {
       <nav className="flex items-center gap-1 text-sm text-mute">
         <a href="#/" className="rounded-lg px-3 py-1.5 hover:bg-ink-3 hover:text-paper">Home</a>
         <a href="#/components" className="rounded-lg px-3 py-1.5 hover:bg-ink-3 hover:text-paper">Components</a>
+        <ThemeButton className="ml-2" />
       </nav>
     </header>
   );

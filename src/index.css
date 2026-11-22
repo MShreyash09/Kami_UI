@@ -17,7 +17,21 @@
   --font-jp: "Shippori Mincho", "Noto Serif JP", serif;
 }
 
-html { color-scheme: dark; }
+/* Light mode (default): the same tokens, washi paper with sumi ink. `html.dark` keeps the palette above. */
+html:not(.dark) {
+  --color-ink: #faf6ef;
+  --color-ink-2: #f2ece1;
+  --color-ink-3: #e8e0d1;
+  --color-line: #d8cdbb;
+  --color-paper: #17131f;
+  --color-mute: #665d74;
+  --color-sakura: #e0245e;
+  --color-gold: #b7791f;
+  --color-ai: #5546e0;
+  --tone: 0 0 0;
+  color-scheme: light;
+}
+html { --tone: 255 255 255; color-scheme: dark; }
 body {
   @apply bg-ink text-paper font-sans antialiased;
 }
@@ -25,11 +39,11 @@ body {
 
 /* Manga speed lines, pure CSS */
 .speed-lines {
-  background: repeating-conic-gradient(from 0deg at 50% 45%, rgb(255 255 255 / .045) 0deg 1.2deg, transparent 1.2deg 7deg);
+  background: repeating-conic-gradient(from 0deg at 50% 45%, rgb(var(--tone) / .045) 0deg 1.2deg, transparent 1.2deg 7deg);
   mask-image: radial-gradient(circle at 50% 45%, transparent 12%, #000 55%);
 }
 /* Screen-tone dots */
 .screentone {
-  background-image: radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--tone) / .07) 1px, transparent 1px);
   background-size: 6px 6px;
 }

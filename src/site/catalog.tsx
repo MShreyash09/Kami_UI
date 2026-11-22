@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { BankaiTransition, SakanadeEmblem } from "../registry/bankai-transition";
 import bankaiSource from "../registry/bankai-transition.tsx?raw";
 import { MalevolentShrine, ShrineEmblem } from "../registry/malevolent-shrine";
@@ -12,6 +12,22 @@ import { RasenganChidoriToggle, Rasengan, ChidoriOrb, type Theme } from "../regi
 import toggleSource from "../registry/rasengan-chidori-toggle.tsx?raw";
 import { MangaPanels, type MangaPanel } from "../registry/manga-panel";
 import mangaSource from "../registry/manga-panel.tsx?raw";
+import { SpeedLines } from "../registry/speed-lines";
+import speedLinesSource from "../registry/speed-lines.tsx?raw";
+import { ImpactFrame } from "../registry/impact-frame";
+import impactSource from "../registry/impact-frame.tsx?raw";
+import { KanjiStamp } from "../registry/kanji-stamp";
+import stampSource from "../registry/kanji-stamp.tsx?raw";
+import { AuraButton } from "../registry/aura-button";
+import auraSource from "../registry/aura-button.tsx?raw";
+import { SpeechBubble } from "../registry/speech-bubble";
+import bubbleSource from "../registry/speech-bubble.tsx?raw";
+import { ScrollLoader } from "../registry/scroll-loader";
+import scrollSource from "../registry/scroll-loader.tsx?raw";
+import { CometCompare } from "../registry/comet-compare";
+import cometSource from "../registry/comet-compare.tsx?raw";
+import { BreathingToggle, SunEmblem, MoonEmblem } from "../registry/breathing-toggle";
+import breathingSource from "../registry/breathing-toggle.tsx?raw";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
 export interface Prop {
@@ -173,6 +189,291 @@ function MangaThumb() {
         gap={8}
         className="w-full transition-transform duration-700 group-hover:scale-105"
       />
+    </div>
+  );
+}
+
+function SpeedLinesDemo() {
+  const [trigger, setTrigger] = useState<"hover" | "always" | "scroll">("hover");
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <SpeedLines trigger={trigger} className="grid h-64 w-full max-w-lg place-items-center overflow-hidden rounded-2xl border border-line text-paper/70">
+        <span className="font-jp text-6xl font-extrabold text-paper">集中!</span>
+      </SpeedLines>
+      <div className="flex rounded-full border border-line p-1 font-mono text-xs">
+        {(["hover", "always", "scroll"] as const).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTrigger(t)}
+            className={`rounded-full px-3 py-1.5 transition ${trigger === t ? "bg-paper text-ink" : "text-mute hover:text-paper"}`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SpeedLinesThumb() {
+  return (
+    <SpeedLines trigger="hover" className="grid h-full place-items-center text-paper/40">
+      <span className="font-jp text-5xl font-extrabold text-paper">集中線</span>
+    </SpeedLines>
+  );
+}
+
+function ImpactDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <button
+        onClick={() => setOpen(true)}
+        disabled={open}
+        className="rounded-full bg-paper px-8 py-3 font-black text-ink transition hover:brightness-110 active:scale-95 disabled:opacity-50"
+      >
+        Hit — ドン!!
+      </button>
+      <p className="text-xs text-mute">Inverts the screen, flashes focus lines and shakes the page. About 0.6 seconds.</p>
+      <ImpactFrame open={open} onComplete={() => setOpen(false)} />
+    </div>
+  );
+}
+
+function ImpactThumb() {
+  return (
+    <div className="grid h-full place-items-center bg-white transition duration-150 group-hover:invert">
+      <span className="rotate-[-8deg] font-jp text-6xl font-extrabold text-black [-webkit-text-stroke:2px_#fff] [paint-order:stroke_fill]">ドン!!</span>
+    </div>
+  );
+}
+
+function StampDemo() {
+  const [k, setK] = useState(0);
+  return (
+    <div className="flex flex-col items-center gap-8">
+      <div key={k} className="flex flex-col gap-8">
+        <KanjiStamp kanji="影" label="第一話 · Episode 1" trigger="mount">
+          The Shadow Awakens
+        </KanjiStamp>
+        <KanjiStamp kanji="無量空処" label="第二話 · Episode 2" trigger="mount" delay={0.5} color="#3a5bd9" rotate={6}>
+          Into the Void
+        </KanjiStamp>
+      </div>
+      <button onClick={() => setK((v) => v + 1)} className="rounded-full border border-line px-4 py-1.5 font-mono text-xs text-mute hover:text-paper">
+        Stamp again
+      </button>
+    </div>
+  );
+}
+
+function StampThumb() {
+  return (
+    <div className="grid h-full place-items-center">
+      <KanjiStamp kanji="判子" className="scale-125" />
+    </div>
+  );
+}
+
+function AuraDemo() {
+  const [n, setN] = useState(0);
+  return (
+    <div className="flex flex-col items-center gap-6 pt-10">
+      <AuraButton onCharge={() => setN((v) => v + 1)}>Hold to arise</AuraButton>
+      <p className="text-sm text-mute">{n ? `Released ${n} time${n > 1 ? "s" : ""}.` : "Press and hold with the mouse, touch, Space or Enter."}</p>
+    </div>
+  );
+}
+
+function AuraThumb() {
+  return (
+    <div className="grid h-full place-items-center">
+      <span className="bg-[#0a0612] px-8 py-3 text-lg font-black uppercase tracking-[0.3em] text-[#efe3ff] shadow-[0_0_20px_2px_#9b4dff55,inset_0_0_0_1.5px_#9b4dff] transition-shadow duration-500 [text-shadow:0_0_10px_#9b4dff] group-hover:shadow-[0_0_60px_18px_#9b4dffaa,inset_0_0_0_1.5px_#9b4dff]">
+        Arise
+      </span>
+    </div>
+  );
+}
+
+function BubbleDemo() {
+  const [k, setK] = useState(0);
+  return (
+    <div className="flex flex-col items-center gap-10">
+      <div key={k} className="flex flex-wrap items-start justify-center gap-x-12 gap-y-16 py-6">
+        <SpeechBubble trigger="mount">I never go back on my word.</SpeechBubble>
+        <SpeechBubble variant="thought" tail="right" trigger="mount">Wait… is this a genjutsu?</SpeechBubble>
+        <SpeechBubble variant="shout" trigger="mount">Let's go!!</SpeechBubble>
+      </div>
+      <button onClick={() => setK((v) => v + 1)} className="rounded-full border border-line px-4 py-1.5 font-mono text-xs text-mute hover:text-paper">
+        Say it again
+      </button>
+    </div>
+  );
+}
+
+function BubbleThumb() {
+  return (
+    <div className="grid h-full place-items-center">
+      <SpeechBubble variant="shout" trigger="mount" className="transition-transform duration-500 group-hover:scale-110">
+        Let's go!!
+      </SpeechBubble>
+    </div>
+  );
+}
+
+function ScrollDemo() {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const load = (fail: boolean) => {
+    setError(false);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setError(fail);
+    }, 3000);
+  };
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 3000);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <ScrollLoader loading={loading} error={error} image lines={3} className="w-full max-w-md">
+        <article className="overflow-hidden rounded-xl border border-line bg-ink-3">
+          <div className="h-32 bg-[linear-gradient(135deg,#ff3d7f,#6c5cff)]" />
+          <div className="p-5">
+            <h3 className="text-xl font-bold">The Scroll of Sealing</h3>
+            <p className="mt-2 text-sm text-mute">Loaded. The ink soaked in and the content was revealed right to left, the way a scroll is read.</p>
+          </div>
+        </article>
+      </ScrollLoader>
+      <div className="flex gap-2 font-mono text-xs">
+        <button onClick={() => load(false)} className="rounded-full border border-line px-4 py-1.5 text-mute hover:text-paper">
+          Load again
+        </button>
+        <button onClick={() => load(true)} className="rounded-full border border-line px-4 py-1.5 text-mute hover:text-paper">
+          Load and fail
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ScrollThumb() {
+  return (
+    <div className="grid h-full place-items-center px-8">
+      <ScrollLoader loading lines={2} className="w-full max-w-60 transition-transform duration-700 group-hover:scale-105" />
+    </div>
+  );
+}
+
+/** Original demo scenes. The horizon sits at 72%, where the divider's flare is. */
+function CityScene() {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="city-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1c3488" />
+          <stop offset=".45" stopColor="#4f86e8" />
+          <stop offset=".62" stopColor="#a9d1ff" />
+          <stop offset=".72" stopColor="#ffe2b0" />
+        </linearGradient>
+        <filter id="city-soft"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      <rect width="400" height="300" fill="url(#city-sky)" />
+      <g fill="#fff" opacity=".85" filter="url(#city-soft)">
+        <ellipse cx="70" cy="150" rx="70" ry="22" />
+        <ellipse cx="120" cy="135" rx="45" ry="26" />
+        <ellipse cx="330" cy="165" rx="80" ry="18" />
+      </g>
+      <g fill="#1d2747">
+        {[[0, 40, 50], [42, 28, 78], [72, 36, 40], [110, 22, 96], [134, 44, 58], [180, 30, 70], [212, 26, 110], [240, 48, 52], [290, 30, 84], [322, 40, 46], [364, 36, 72]].map(([x, w, h]) => (
+          <rect key={x} x={x} y={216 - h} width={w} height={h} />
+        ))}
+      </g>
+      <g fill="#ffd98a" opacity=".8">
+        {Array.from({ length: 40 }, (_, i) => (
+          <rect key={i} x={(i * 37) % 390 + 4} y={216 - ((i * 23) % 60) - 8} width="3" height="3" />
+        ))}
+      </g>
+      <rect y="216" width="400" height="84" fill="#2a3352" />
+      <path d="M0 260 L400 240" stroke="#ffffff" strokeOpacity=".25" strokeWidth="2" strokeDasharray="14 10" />
+    </svg>
+  );
+}
+
+function CountryScene() {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="country-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#24124a" />
+          <stop offset=".4" stopColor="#7a3a8c" />
+          <stop offset=".6" stopColor="#e0709a" />
+          <stop offset=".72" stopColor="#ffbe8a" />
+        </linearGradient>
+        <linearGradient id="country-hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4f9a4c" />
+          <stop offset="1" stopColor="#24502c" />
+        </linearGradient>
+        <filter id="country-soft"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      <rect width="400" height="300" fill="url(#country-sky)" />
+      <g fill="#ffd0e0" opacity=".55" filter="url(#country-soft)">
+        <ellipse cx="300" cy="140" rx="80" ry="24" />
+        <ellipse cx="90" cy="170" rx="60" ry="14" />
+      </g>
+      <path d="M0 216 L60 170 L110 200 L170 150 L240 205 L300 175 L360 200 L400 185 L400 216 Z" fill="#3b2456" />
+      <rect y="210" width="400" height="20" fill="#f6b3a0" opacity=".35" />
+      <path d="M0 240 Q120 205 220 228 T400 220 L400 300 L0 300 Z" fill="url(#country-hill)" />
+    </svg>
+  );
+}
+
+function CometDemo() {
+  return (
+    <CometCompare
+      before={<CityScene />}
+      after={<CountryScene />}
+      beforeLabel="City · 東京"
+      afterLabel="Country · 田舎"
+      className="aspect-[4/3] w-full max-w-2xl"
+    />
+  );
+}
+
+function CometThumb() {
+  return <CometCompare before={<CityScene />} after={<CountryScene />} initial={45} className="h-full w-full rounded-none" />;
+}
+
+function BreathingDemo() {
+  const [theme, setTheme] = useState<Theme>("light");
+  const dark = theme === "dark";
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <div
+        className="flex w-full max-w-sm items-center justify-between gap-4 rounded-2xl border p-6"
+        style={dark ? { background: "#0d0619", color: "#f1e4ff", borderColor: "#3b1f5e" } : { background: "#fff8ee", color: "#3a0a0f", borderColor: "#f3d2b3" }}
+      >
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] opacity-60">{dark ? "月の呼吸 · Moon Breathing" : "日の呼吸 · Sun Breathing"}</p>
+          <p className="mt-2 text-2xl font-bold">{dark ? "The night is mine." : "Burn bright."}</p>
+        </div>
+        <BreathingToggle theme={theme} onThemeChange={setTheme} />
+      </div>
+      <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>
+    </div>
+  );
+}
+
+function BreathingThumb() {
+  return (
+    <div className="relative flex h-full items-center justify-center gap-10 overflow-hidden bg-[linear-gradient(115deg,#fff1dc_50%,#0d0619_50%)]">
+      <SunEmblem className="size-28 transition-transform duration-700 group-hover:scale-110" />
+      <MoonEmblem className="size-28 transition-transform duration-700 group-hover:scale-110" />
+      <span className="absolute left-4 top-3 font-jp text-xl font-extrabold text-[#c1121f]">日の呼吸</span>
+      <span className="absolute bottom-3 right-4 font-jp text-xl font-extrabold text-[#d9b8ff]">月の呼吸</span>
     </div>
   );
 }
@@ -459,6 +760,128 @@ export function ThemeToggle() {
       "A fan tribute to Naruto's Rasengan and Sasuke's Black Chidori from Naruto by Masashi Kishimoto. The artwork is original. Not affiliated with the series or its owners.",
   },
   {
+    slug: "scroll-loader",
+    name: "Scroll Loader",
+    jp: "巻物",
+    category: "Feedback",
+    description:
+      "A lazy-loading placeholder on a shinobi scroll. The red cord snaps, the scroll unrolls, and ink strokes are brushed on where your heading, text and image will be. When the data arrives the ink soaks in and your content wipes in from the right. If it fails, a 失敗 seal is stamped.",
+    source: scrollSource,
+    deps: ["motion"],
+    Demo: ScrollDemo,
+    Thumb: ScrollThumb,
+    usage: `import { ScrollLoader } from "@/components/kage/scroll-loader";
+
+export function Post({ id }: { id: string }) {
+  const { data, error, isLoading } = usePost(id);
+
+  return (
+    <ScrollLoader loading={isLoading} error={!!error} image lines={4}>
+      <Article post={data} />
+    </ScrollLoader>
+  );
+}`,
+    props: [
+      { name: "loading", type: "boolean", description: "Shows the scroll while true. When it turns false, the content wipes in." },
+      { name: "error", type: "boolean", default: "false", description: "Stops the brush and stamps the failed seal." },
+      { name: "children", type: "ReactNode", description: "The content to reveal." },
+      { name: "lines", type: "number", default: "4", description: "Number of text-line strokes. Match it to your content so nothing jumps." },
+      { name: "image", type: "boolean", default: "false", description: "Adds an ink-wash block for an image above the text." },
+      { name: "label", type: "string", default: '"読込中"', description: "Vertical gold label on the scroll." },
+      { name: "errorLabel", type: "string", default: '"失敗"', description: "Seal text on error." },
+      { name: "paper", type: "string", default: "washi / indigo", description: "Paper colour. Defaults to light-dark(), so it follows your site's color-scheme." },
+      { name: "ink", type: "string", default: "sumi / cream", description: "Ink colour, also light-dark() by default." },
+      { name: "className", type: "string", description: "Classes for the wrapper. Give it a width." },
+    ],
+    notes: [
+      "Sets aria-busy while loading, and announces loading and failure to screen readers.",
+      "The dry-brush texture is an SVG filter, so there are no image files.",
+      "Respects prefers-reduced-motion: the scroll appears already open with still strokes, and the content fades in.",
+      "Paper and ink follow CSS color-scheme. Set color-scheme on <html> for dark mode, or pass paper and ink.",
+    ],
+  },
+  {
+    slug: "comet-compare",
+    name: "Comet Compare",
+    jp: "彗星",
+    category: "Media",
+    description:
+      "A before/after comparison slider under a twilight sky. A beam of light divides two worlds, with a lens flare where it meets the horizon. Overhead, a comet trail splits in two among twinkling stars and the odd shooting star. Drag, click or use the arrow keys to compare.",
+    source: cometSource,
+    deps: ["motion"],
+    Demo: CometDemo,
+    Thumb: CometThumb,
+    usage: `import { CometCompare } from "@/components/kage/comet-compare";
+
+export function Redesign() {
+  return (
+    <CometCompare
+      before={<img src="/old.png" alt="Old design" />}
+      after={<img src="/new.png" alt="New design" />}
+      beforeLabel="Before"
+      afterLabel="After"
+      className="aspect-video w-full"
+    />
+  );
+}`,
+    props: [
+      { name: "before", type: "ReactNode", description: "Left side, such as an <img>. It's sized to fill the frame, and images are cropped to cover." },
+      { name: "after", type: "ReactNode", description: "Right side." },
+      { name: "beforeLabel / afterLabel", type: "string", description: "Corner chips. Each fades out when its side gets too narrow to read." },
+      { name: "initial", type: "number", default: "50", description: "Starting divider position, in percent." },
+      { name: "horizon", type: "number", default: "72", description: "Horizon height in percent from the top. The lens flare sits here, so match it to your images." },
+      { name: "sky", type: "boolean", default: "true", description: "Draw the comet, stars and shooting stars. Turn it off for screenshots without a sky." },
+      { name: "label", type: "string", default: '"Comparison divider"', description: "Accessible name for the slider." },
+      { name: "className", type: "string", description: "Classes for the frame. Give it a size or an aspect ratio." },
+    ],
+    notes: [
+      "A real slider for assistive tech: role=slider with its value, arrow keys (Shift for bigger steps), Home and End.",
+      "Click anywhere to jump, or drag. It works with mouse, touch and pen.",
+      "The sky is screen-blended, so it only adds light and never darkens your images.",
+      "Respects prefers-reduced-motion: stars, comet and flare stay still, and there are no shooting stars.",
+    ],
+    credit:
+      "Inspired by the twilight skies of Makoto Shinkai's Your Name. The demo scenes and comet artwork are original. Not affiliated with the film or its owners.",
+  },
+  {
+    slug: "breathing-toggle",
+    name: "Breathing Toggle",
+    jp: "日月の呼吸",
+    category: "Inputs",
+    description:
+      "A light and dark mode button in two breathing styles. In light mode it's a sun inside a ring of red flame. Switch to dark and Moon Breathing slashes the screen with crescent sword trails strewn with tiny moons, then night floods out. Switch back and a circle of fire is danced around the screen and bursts into daylight.",
+    source: breathingSource,
+    deps: ["motion"],
+    Demo: BreathingDemo,
+    Thumb: BreathingThumb,
+    usage: `import { useEffect, useState } from "react";
+import { BreathingToggle, type Theme } from "@/components/kage/breathing-toggle";
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>("light");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  return <BreathingToggle theme={theme} onThemeChange={setTheme} />;
+}`,
+    props: [
+      { name: "theme", type: '"light" | "dark"', description: "The current theme. Light shows the sun in a ring of red flame; dark shows the moon under dark flames." },
+      { name: "onThemeChange", type: "(theme: Theme) => void", description: "Fires once, while the screen is fully covered. Apply the new theme here." },
+      { name: "speed", type: "number", default: "1", description: "Playback multiplier. 2 is twice as fast." },
+      { name: "className", type: "string", description: "Extra classes for the button." },
+    ],
+    notes: [
+      "The icon turns into the target form the moment you click, while the technique plays.",
+      "Respects prefers-reduced-motion: the theme switches instantly, and the flames hold still.",
+      "Click anywhere or press Escape to skip. onThemeChange still fires exactly once.",
+      "SunEmblem, MoonEmblem and FlameRing are exported if you want the artwork on its own.",
+    ],
+    credit:
+      "A fan tribute to Sun Breathing (Hinokami Kagura) and Moon Breathing from Demon Slayer by Koyoharu Gotouge. The artwork is original. Not affiliated with the series or its owners.",
+  },
+  {
     slug: "voice-command",
     name: "Voice Command",
     jp: "詠唱",
@@ -511,10 +934,157 @@ export function Incantation() {
       "Each spoken result fires at most once, so the action doesn't repeat while the recogniser refines its guess.",
     ],
   },
-  { slug: "speed-lines", name: "Speed Lines", jp: "集中線", category: "Backgrounds", soon: true, description: "Radial focus lines that intensify on hover or scroll." },
-  { slug: "impact-frame", name: "Impact Frame", jp: "衝撃", category: "Effects", soon: true, description: "An inverted flash frame with screen shake for big moments." },
-  { slug: "kanji-stamp", name: "Kanji Stamp", jp: "判子", category: "Text", soon: true, description: "Episode-title style text that stamps onto the page." },
-  { slug: "aura-button", name: "Aura Button", jp: "霊圧", category: "Inputs", soon: true, description: "A button that charges an aura while held." },
+  {
+    slug: "speed-lines",
+    name: "Speed Lines",
+    jp: "集中線",
+    category: "Backgrounds",
+    description:
+      "Manga focus lines behind any content. Thin ink wedges converge on a point and rush inward on hover, while the page scrolls, or all the time. While active they're redrawn every few frames, so they boil like hand-drawn animation.",
+    source: speedLinesSource,
+    deps: ["motion"],
+    Demo: SpeedLinesDemo,
+    Thumb: SpeedLinesThumb,
+    usage: `import { SpeedLines } from "@/components/kage/speed-lines";
+
+export function Hero() {
+  return (
+    <SpeedLines trigger="hover" className="grid h-96 place-items-center text-neutral-400">
+      <h1 className="text-6xl font-black text-black">Final form.</h1>
+    </SpeedLines>
+  );
+}`,
+    props: [
+      { name: "trigger", type: '"hover" | "scroll" | "always"', default: '"hover"', description: "When the lines rush in. Scroll mode reacts while the page is moving." },
+      { name: "intensity", type: "number", default: "0.7", description: "How close the lines reach the focus point when active, from 0 to 1." },
+      { name: "count", type: "number", default: "120", description: "Number of lines." },
+      { name: "color", type: "string", default: '"currentColor"', description: "Line colour. By default it follows the text colour set by className." },
+      { name: "focus", type: "{ x: number; y: number }", default: "{ x: 50, y: 50 }", description: "Focus point, in percent of the box." },
+      { name: "boil", type: "boolean", default: "true", description: "Redraw the lines while active." },
+      { name: "className", type: "string", description: "Classes for the wrapper. Give it a size." },
+    ],
+    notes: [
+      "Lines are drawn as one SVG path sized to the box, so they stay sharp at any size.",
+      "Respects prefers-reduced-motion: the lines still move in and out, but don't boil.",
+      "Lines are generated after mount, so server rendering doesn't hit a hydration mismatch.",
+    ],
+  },
+  {
+    slug: "impact-frame",
+    name: "Impact Frame",
+    jp: "衝撃",
+    category: "Effects",
+    description:
+      "The anime impact frame, for big moments. The screen inverts, cuts to a frame of ink focus lines, inverts again and shakes, and a sound effect slams onto the screen. It's all over in about 0.6 seconds.",
+    source: impactSource,
+    deps: ["motion"],
+    Demo: ImpactDemo,
+    Thumb: ImpactThumb,
+    Comp: ImpactFrame,
+    say: "Impact",
+    phrases: ["impact", "衝撃"],
+    usage: `import { useState } from "react";
+import { ImpactFrame } from "@/components/kage/impact-frame";
+
+export function LaunchButton() {
+  const [hit, setHit] = useState(false);
+  return (
+    <>
+      <button onClick={() => setHit(true)}>Launch</button>
+      <ImpactFrame open={hit} text="ドン!!" onComplete={() => setHit(false)} />
+    </>
+  );
+}`,
+    props: [
+      { name: "open", type: "boolean", description: "Plays the frame when it becomes true. Set it back to false in onComplete." },
+      { name: "onComplete", type: "() => void", description: "Fires once the frame has faded out." },
+      { name: "text", type: "string", default: '"ドン!!"', description: 'Sound effect slammed onto the screen. Pass "" for none.' },
+      { name: "shake", type: "number", default: "14", description: "Screen shake strength in px. 0 turns it off." },
+      { name: "speed", type: "number", default: "1", description: "Playback multiplier. 2 is twice as fast." },
+      { name: "accent", type: "string", default: '"#ff3d7f"', description: "Glow around the text." },
+    ],
+    notes: [
+      "Flashes exactly three times, within the WCAG limit of three flashes per second.",
+      "Respects prefers-reduced-motion: no flashes or shake, only the text.",
+      "Doesn't block clicks, and is hidden from screen readers because it's pure decoration.",
+      "The inverted frames use backdrop-filter, so they invert your real page, not a screenshot.",
+    ],
+  },
+  {
+    slug: "kanji-stamp",
+    name: "Kanji Stamp",
+    jp: "判子",
+    category: "Text",
+    description:
+      "An episode-title card. A red hanko seal thuds onto the page with rough, speckled ink, the page jolts, and the title wipes in beside it. Use it for section headings, chapter titles or a signature.",
+    source: stampSource,
+    deps: ["motion"],
+    Demo: StampDemo,
+    Thumb: StampThumb,
+    usage: `import { KanjiStamp } from "@/components/kage/kanji-stamp";
+
+export function SectionTitle() {
+  return (
+    <KanjiStamp kanji="影" label="第一話 · Episode 1">
+      The Shadow Awakens
+    </KanjiStamp>
+  );
+}`,
+    props: [
+      { name: "kanji", type: "string", description: "Text on the seal. Four characters wrap into a 2×2 block, like a real hanko." },
+      { name: "children", type: "ReactNode", description: "Title revealed beside the seal." },
+      { name: "label", type: "ReactNode", description: "Small line above the title." },
+      { name: "color", type: "string", default: '"#d62828"', description: "Ink colour." },
+      { name: "rotate", type: "number", default: "-8", description: "Final tilt of the seal in degrees." },
+      { name: "trigger", type: '"inView" | "mount"', default: '"inView"', description: "Stamp when scrolled into view, or straight away." },
+      { name: "delay", type: "number", default: "0", description: "Delay before stamping, in seconds." },
+      { name: "className", type: "string", description: "Classes for the wrapper." },
+    ],
+    notes: [
+      "The ink texture is an SVG filter (noise for rough edges and speckles), so there are no image files.",
+      "Respects prefers-reduced-motion: the stamp and title appear without animating.",
+      "Filter IDs come from useId, so many stamps can share a page.",
+    ],
+  },
+  {
+    slug: "aura-button",
+    name: "Aura Button",
+    jp: "霊圧",
+    category: "Inputs",
+    description:
+      "A Shadow Monarch hold-to-activate button. Hover it and a purple shadow aura stirs: warped smoke rises off the button and embers drift up. Hold it and the aura surges, the glow deepens and the button trembles. When it's full, a shockwave bursts out, ARISE flashes above, and your action fires. Let go early and the aura drains away.",
+    source: auraSource,
+    deps: ["motion"],
+    Demo: AuraDemo,
+    Thumb: AuraThumb,
+    usage: `import { AuraButton } from "@/components/kage/aura-button";
+
+export function DeleteAccount() {
+  return (
+    <AuraButton color="#ff2a3d" holdMs={1500} onCharge={() => deleteAccount()}>
+      Hold to delete
+    </AuraButton>
+  );
+}`,
+    props: [
+      { name: "onCharge", type: "() => void", description: "Fires when the aura is fully charged." },
+      { name: "holdMs", type: "number", default: "1200", description: "How long to hold, in ms." },
+      { name: "color", type: "string", default: '"#9b4dff"', description: "Aura colour, as a 6-digit hex." },
+      { name: "cry", type: "string", default: '"ARISE"', description: 'Word that flashes above the button on release. Pass "" for none.' },
+      { name: "children", type: "ReactNode", description: "Button label." },
+      { name: "...rest", type: "button props", description: "Any other button attribute, such as disabled or aria-label. className styles the button." },
+    ],
+    notes: [
+      "Works with mouse, touch and keyboard: hold Space or Enter.",
+      "Good for destructive actions: a hold can't be triggered by an accidental click.",
+      "Screen readers hear \"Press and hold to activate\" as the button's description.",
+      "Charge runs on motion values, so holding the button doesn't re-render React every frame.",
+      "Respects prefers-reduced-motion: no trembling, drifting embers or moving smoke, but the aura and charge still build.",
+      "The aura also appears on keyboard focus, not just hover.",
+      "The smoke is an SVG noise filter, so there are no image files.",
+    ],
+    credit: "Inspired by Sung Jin-Woo's shadow aura from Solo Leveling by Chugong. Not affiliated with the series or its owners.",
+  },
   {
     slug: "manga-panel",
     name: "Manga Panel",
@@ -568,5 +1138,43 @@ export function Portfolio() {
       "Linked panels get a coloured border on keyboard focus, and decorative layers are hidden from screen readers.",
     ],
   },
-  { slug: "speech-bubble", name: "Speech Bubble", jp: "吹き出し", category: "Text", soon: true, description: "Speech, thought and shout bubbles with a typed reveal." },
+  {
+    slug: "speech-bubble",
+    name: "Speech Bubble",
+    jp: "吹き出し",
+    category: "Text",
+    description:
+      "Manga speech bubbles that pop in and type out their line. Choose a smooth speech oval, a cloudy thought bubble or a spiky shout. The outline is drawn to fit the text, so any length works.",
+    source: bubbleSource,
+    deps: ["motion"],
+    Demo: BubbleDemo,
+    Thumb: BubbleThumb,
+    usage: `import { SpeechBubble } from "@/components/kage/speech-bubble";
+
+export function Greeting() {
+  return (
+    <div className="flex gap-12 p-8">
+      <SpeechBubble>Welcome to my portfolio.</SpeechBubble>
+      <SpeechBubble variant="thought" tail="right">Hire me, maybe?</SpeechBubble>
+      <SpeechBubble variant="shout">Let's go!!</SpeechBubble>
+    </div>
+  );
+}`,
+    props: [
+      { name: "children", type: "string", description: "The line. It's typed out one character at a time." },
+      { name: "variant", type: '"speech" | "thought" | "shout"', default: '"speech"', description: "Oval, cloud or spiky burst." },
+      { name: "tail", type: '"left" | "right" | "none"', default: '"left"', description: "Which way the tail points below the bubble." },
+      { name: "cps", type: "number", default: "30", description: "Typing speed in characters per second." },
+      { name: "trigger", type: '"inView" | "mount"', default: '"inView"', description: "Start when scrolled into view, or straight away." },
+      { name: "fill", type: "string", default: '"#fff"', description: "Bubble fill." },
+      { name: "ink", type: "string", default: '"#000"', description: "Outline and text colour." },
+      { name: "className", type: "string", description: "Classes for the bubble. It's max-w-xs by default." },
+    ],
+    notes: [
+      "The outline is drawn outside the text box, so leave some room around the bubble (about 2rem).",
+      "The bubble never resizes while typing: untyped characters keep their space invisibly.",
+      "Screen readers read the whole line straight away.",
+      "Respects prefers-reduced-motion: the full line appears at once.",
+    ],
+  },
 ];

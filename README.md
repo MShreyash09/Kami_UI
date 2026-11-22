@@ -14,9 +14,16 @@ Kage UI is a free, open-source collection of animated React components inspired 
 | **Mangekyō Sharingan** 万華鏡写輪眼 | Dōjutsu | "Mangekyō Sharingan" | An eye opens, its tomoe spin into a pinwheel, the camera dives into the pupil, and crow feathers scatter. |
 | **Rasengan / Chidori Toggle** 螺旋丸・千鳥 | Inputs | — | A light/dark switch whose knob morphs between a Rasengan (light) and Black Chidori (dark), with a full-screen burst each way. |
 | **Manga Panel** コマ | Layout | — | Your portfolio as a manga page: slanted panels with screentone, speech bubbles and sound effects, revealed on scroll. |
+| **Speed Lines** 集中線 | Backgrounds | — | Manga focus lines that rush in and boil on hover, scroll or always. |
+| **Impact Frame** 衝撃 | Effects | "Impact" | The screen inverts, cuts to ink focus lines and shakes, and a sound effect slams in. |
+| **Kanji Stamp** 判子 | Text | — | A hanko seal thuds onto the page and an episode title wipes in beside it. |
+| **Aura Button** 霊圧 | Inputs | — | A Shadow Monarch button: purple shadow smoke on hover, surges while held, bursts with "ARISE" when full. |
+| **Speech Bubble** 吹き出し | Text | — | Speech, thought and shout bubbles that pop in and type their line. |
+| **Scroll Loader** 巻物 | Feedback | — | A lazy-loading skeleton: a shinobi scroll unrolls, ink is brushed where content will go, and the content wipes in. |
+| **Comet Compare** 彗星 | Media | — | A before/after slider: a beam of light divides two images while a comet splits across the twilight sky. |
+| **Breathing Toggle** 日月の呼吸 | Inputs | — | A light/dark button: a sun in a ring of red flame bursts into daylight, Moon Breathing slashes the screen into night. |
 | **Voice Command** 詠唱 | Utilities | — | `useVoiceCommands`: call your attacks out loud to trigger any component. No dependencies. |
 
-Coming soon: Speed Lines, Impact Frame, Kanji Stamp, Aura Button and Speech Bubble.
 
 ## Install
 
@@ -26,7 +33,7 @@ Every component is a shadcn registry item. In a project with [shadcn/ui](https:/
 npx shadcn@latest add https://<your-kage-domain>/r/bankai-transition.json
 ```
 
-Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel` or `voice-command`. The file lands in `components/kage/`.
+Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `scroll-loader`, `comet-compare`, `breathing-toggle` or `voice-command`. The file lands in `components/kage/`.
 
 **Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 
@@ -117,6 +124,9 @@ Kage UI is an unofficial fan tribute. The components are inspired by:
 
 - **Bleach** by Tite Kubo: Shinji Hirako's Bankai, Sakanade
 - **Jujutsu Kaisen** by Gege Akutami: Ryomen Sukuna's Malevolent Shrine and Satoru Gojo's Unlimited Void
+- **Your Name** by Makoto Shinkai: the twilight comet sky
+- **Demon Slayer** by Koyoharu Gotouge: Sun Breathing (Hinokami Kagura) and Moon Breathing
+- **Solo Leveling** by Chugong: Sung Jin-Woo's shadow aura
 - **Naruto** by Masashi Kishimoto: the Mangekyō Sharingan, the Rasengan and Black Chidori
 
 All artwork in this repo is original SVG, and no audio, images or footage from these series are included. Kage UI is not affiliated with or endorsed by the creators, publishers or studios. Character names, techniques and series titles belong to their respective owners.

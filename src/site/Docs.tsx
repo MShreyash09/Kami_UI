@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { entries, type Entry } from "./catalog";
-import { Logo } from "./Home";
+import { Logo, ThemeButton } from "./Home";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
 function useCopy() {
@@ -73,6 +73,7 @@ function Sidebar({ slug }: { slug: string }) {
     <aside className="border-line lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-r">
       <div className="flex items-center justify-between p-5">
         <Logo />
+        <ThemeButton />
       </div>
       <nav className="flex gap-6 overflow-x-auto px-5 pb-5 lg:flex-col lg:overflow-visible">
         {cats.map((c) => (
