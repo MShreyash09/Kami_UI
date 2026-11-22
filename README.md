@@ -12,9 +12,11 @@ Kage UI is a free, open-source collection of animated React components inspired 
 | **Malevolent Shrine** 伏魔御厨子 | Domain Expansions | "Domain Expansion: Malevolent Shrine" | A blood sky floods up, a horned shrine rises, a barrage of slashes shakes the screen, and the screen is cut in two. |
 | **Infinite Void** 無量空処 | Domain Expansions | "Domain Expansion: Infinite Void" | The void tears open from a point, stars warp past a crystalline eye, and information overload whites everything out. |
 | **Mangekyō Sharingan** 万華鏡写輪眼 | Dōjutsu | "Mangekyō Sharingan" | An eye opens, its tomoe spin into a pinwheel, the camera dives into the pupil, and crow feathers scatter. |
+| **Rasengan / Chidori Toggle** 螺旋丸・千鳥 | Inputs | — | A light/dark switch whose knob morphs between a Rasengan (light) and Black Chidori (dark), with a full-screen burst each way. |
+| **Manga Panel** コマ | Layout | — | Your portfolio as a manga page: slanted panels with screentone, speech bubbles and sound effects, revealed on scroll. |
 | **Voice Command** 詠唱 | Utilities | — | `useVoiceCommands`: call your attacks out loud to trigger any component. No dependencies. |
 
-Coming soon: Speed Lines, Impact Frame, Kanji Stamp, Aura Button, Manga Panel and Speech Bubble.
+Coming soon: Speed Lines, Impact Frame, Kanji Stamp, Aura Button and Speech Bubble.
 
 ## Install
 
@@ -24,7 +26,7 @@ Every component is a shadcn registry item. In a project with [shadcn/ui](https:/
 npx shadcn@latest add https://<your-kage-domain>/r/bankai-transition.json
 ```
 
-Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan` or `voice-command`. The file lands in `components/kage/`.
+Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel` or `voice-command`. The file lands in `components/kage/`.
 
 **Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 
@@ -115,7 +117,7 @@ Kage UI is an unofficial fan tribute. The components are inspired by:
 
 - **Bleach** by Tite Kubo: Shinji Hirako's Bankai, Sakanade
 - **Jujutsu Kaisen** by Gege Akutami: Ryomen Sukuna's Malevolent Shrine and Satoru Gojo's Unlimited Void
-- **Naruto** by Masashi Kishimoto: the Mangekyō Sharingan
+- **Naruto** by Masashi Kishimoto: the Mangekyō Sharingan, the Rasengan and Black Chidori
 
 All artwork in this repo is original SVG, and no audio, images or footage from these series are included. Kage UI is not affiliated with or endorsed by the creators, publishers or studios. Character names, techniques and series titles belong to their respective owners.
 

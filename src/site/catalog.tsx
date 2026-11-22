@@ -8,6 +8,10 @@ import voidSource from "../registry/infinite-void.tsx?raw";
 import { MangekyouSharingan, SharinganEye } from "../registry/mangekyou-sharingan";
 import sharinganSource from "../registry/mangekyou-sharingan.tsx?raw";
 import voiceSource from "../registry/voice-command.tsx?raw";
+import { RasenganChidoriToggle, Rasengan, ChidoriOrb, type Theme } from "../registry/rasengan-chidori-toggle";
+import toggleSource from "../registry/rasengan-chidori-toggle.tsx?raw";
+import { MangaPanels, type MangaPanel } from "../registry/manga-panel";
+import mangaSource from "../registry/manga-panel.tsx?raw";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
 export interface Prop {
@@ -108,6 +112,67 @@ function SharinganThumb() {
     <div className="relative flex h-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#e01b2433,transparent_60%)]">
       <SharinganEye className="w-64 transition-transform duration-700 group-hover:scale-110" />
       <span className="absolute right-4 top-3 font-jp text-xl font-extrabold text-[#e01b24] [writing-mode:vertical-rl]">万華鏡</span>
+    </div>
+  );
+}
+
+function ToggleDemo() {
+  const [theme, setTheme] = useState<Theme>("light");
+  const dark = theme === "dark";
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <div
+        className="flex w-full max-w-sm items-start justify-between gap-4 rounded-2xl border p-6"
+        style={dark ? { background: "#0c0a14", color: "#f4eee4", borderColor: "#2b2539" } : { background: "#f8f5ef", color: "#14111e", borderColor: "#e2dccf" }}
+      >
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] opacity-60">{dark ? "夜 · dark mode" : "昼 · light mode"}</p>
+          <p className="mt-2 text-2xl font-bold">{dark ? "Rasengan to light it up." : "Chidori to cut the lights."}</p>
+        </div>
+        <RasenganChidoriToggle theme={theme} onThemeChange={setTheme} />
+      </div>
+      <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>
+    </div>
+  );
+}
+
+function ToggleThumb() {
+  return (
+    <div className="relative flex h-full items-center justify-center gap-10 overflow-hidden bg-[linear-gradient(115deg,#0b1830_50%,#f1ebff_50%)]">
+      <Rasengan className="size-28 transition-transform duration-700 group-hover:scale-110" />
+      <ChidoriOrb className="size-28 transition-transform duration-700 group-hover:scale-110" />
+      <span className="absolute left-4 top-3 font-jp text-xl font-extrabold text-[#4cc9ff]">螺旋丸</span>
+      <span className="absolute bottom-3 right-4 font-jp text-xl font-extrabold text-[#0a0014]">千鳥</span>
+    </div>
+  );
+}
+
+const samplePage: MangaPanel[][] = [
+  [
+    { title: "Chapter 1: Kage UI", sfx: "ドン", grow: 2, caption: "An anime component library. Bankai, domains and eye awakenings, as React.", tags: ["React", "motion", "shadcn"] },
+    { title: "The hero", bubble: "I build fast backends and loud UIs.", grow: 1 },
+  ],
+  [
+    { title: "Arc 2: Realtime chat", caption: "WebSockets, 10k concurrent users.", tags: ["Go", "Redis"] },
+    { title: "Arc 3: Design system", sfx: "ゴゴゴ", caption: "Tokens, docs and a Figma kit.", tags: ["TS", "Storybook"] },
+    { title: "To be continued…", bubble: "Hire me!", href: "#" },
+  ],
+];
+
+function MangaDemo() {
+  return <MangaPanels rows={samplePage} className="w-full max-w-3xl" rowHeight={260} />;
+}
+
+function MangaThumb() {
+  return (
+    <div className="flex h-full items-center justify-center p-4">
+      <MangaPanels
+        rows={[[{ title: "Ch. 1", sfx: "ドン", grow: 2 }, { title: "Ch. 2" }], [{ title: "Ch. 3" }, { title: "Ch. 4", grow: 2 }]]}
+        rowHeight={90}
+        slant={14}
+        gap={8}
+        className="w-full transition-transform duration-700 group-hover:scale-105"
+      />
     </div>
   );
 }
@@ -354,6 +419,46 @@ export function FlipFooter() {
       "A fan tribute to the Mangekyō Sharingan from Naruto by Masashi Kishimoto. The eye and pinwheel pattern are original artwork. Not affiliated with the series or its owners.",
   },
   {
+    slug: "rasengan-chidori-toggle",
+    name: "Rasengan / Chidori Toggle",
+    jp: "螺旋丸・千鳥",
+    category: "Inputs",
+    description:
+      "A light and dark mode switch that fights for it. In light mode the knob holds a Rasengan. Flip it and the knob slides across, morphing into Black Chidori, while black lightning floods the screen with darkness. Flip it back and the Rasengan bursts into light. The theme switches while the screen is covered.",
+    source: toggleSource,
+    deps: ["motion"],
+    Demo: ToggleDemo,
+    Thumb: ToggleThumb,
+    usage: `import { useEffect, useState } from "react";
+import { RasenganChidoriToggle, type Theme } from "@/components/kage/rasengan-chidori-toggle";
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>("light");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  return <RasenganChidoriToggle theme={theme} onThemeChange={setTheme} />;
+}`,
+    props: [
+      { name: "theme", type: '"light" | "dark"', description: "The current theme. The knob shows a Rasengan on the left in light mode and Black Chidori on the right in dark mode." },
+      { name: "onThemeChange", type: "(theme: Theme) => void", description: "Fires once, while the screen is fully covered. Apply the new theme here." },
+      { name: "speed", type: "number", default: "1", description: "Playback multiplier. 2 is twice as fast." },
+      { name: "rasenganColor", type: "string", default: '"#4cc9ff"', description: "Chakra colour of the Rasengan." },
+      { name: "chidoriColor", type: "string", default: '"#9d4dff"', description: "Glow around the black lightning." },
+      { name: "className", type: "string", description: "Extra classes for the switch." },
+    ],
+    notes: [
+      "Respects prefers-reduced-motion: the knob slides and the theme switches with no full-screen overlay.",
+      "Click anywhere or press Escape to skip. onThemeChange still fires exactly once.",
+      "The burst starts from where the knob lands, wherever the switch sits on the page. It renders as role=\"switch\" with aria-checked.",
+      "Rasengan, ChidoriOrb and ChidoriBolts are exported if you want the artwork on its own.",
+    ],
+    credit:
+      "A fan tribute to Naruto's Rasengan and Sasuke's Black Chidori from Naruto by Masashi Kishimoto. The artwork is original. Not affiliated with the series or its owners.",
+  },
+  {
     slug: "voice-command",
     name: "Voice Command",
     jp: "詠唱",
@@ -410,6 +515,58 @@ export function Incantation() {
   { slug: "impact-frame", name: "Impact Frame", jp: "衝撃", category: "Effects", soon: true, description: "An inverted flash frame with screen shake for big moments." },
   { slug: "kanji-stamp", name: "Kanji Stamp", jp: "判子", category: "Text", soon: true, description: "Episode-title style text that stamps onto the page." },
   { slug: "aura-button", name: "Aura Button", jp: "霊圧", category: "Inputs", soon: true, description: "A button that charges an aura while held." },
-  { slug: "manga-panel", name: "Manga Panel", jp: "コマ", category: "Layout", soon: true, description: "Panel grid with angled gutters and reveal-on-scroll." },
+  {
+    slug: "manga-panel",
+    name: "Manga Panel",
+    jp: "コマ",
+    category: "Layout",
+    description:
+      "Show off your portfolio as a manga page. Panels with slanted gutters, inked borders and screentone shading appear as you scroll. Each one can hold a screenshot, a narration box, a speech bubble and a big sound effect. Hover a panel and it comes alive in colour with speed lines.",
+    source: mangaSource,
+    deps: ["motion"],
+    Demo: MangaDemo,
+    Thumb: MangaThumb,
+    usage: `import { MangaPanels } from "@/components/kage/manga-panel";
+
+export function Portfolio() {
+  return (
+    <MangaPanels
+      rows={[
+        [
+          { title: "Chapter 1: Kage UI", image: "/kage.png", sfx: "ドン", grow: 2,
+            caption: "Anime components for React.", tags: ["React", "motion"], href: "/kage" },
+          { title: "The hero", image: "/me.jpg", bubble: "I build loud UIs." },
+        ],
+        [
+          { title: "Arc 2: Realtime chat", image: "/chat.png", tags: ["Go", "Redis"] },
+          { title: "To be continued…", bubble: "Hire me!", href: "mailto:me@example.com" },
+        ],
+      ]}
+    />
+  );
+}`,
+    props: [
+      { name: "rows", type: "MangaPanel[][]", description: "One array per row, read left to right, top to bottom." },
+      { name: "slant", type: "number", default: "28", description: "How far the gutters lean, in px. 0 gives straight gutters." },
+      { name: "gap", type: "number", default: "14", description: "Gutter width in px." },
+      { name: "rowHeight", type: "number", default: "300", description: "Row height in px on screens wider than 640px." },
+      { name: "accent", type: "string", default: '"#ff3d7f"', description: "Panel border colour on hover and keyboard focus." },
+      { name: "className", type: "string", description: "Extra classes for the page." },
+      { name: "→ title", type: "string", description: "Narration box at the top of the panel." },
+      { name: "→ image / alt", type: "string", description: "Panel artwork. Greyscale until hovered." },
+      { name: "→ caption", type: "ReactNode", description: "Narration box at the bottom." },
+      { name: "→ bubble", type: "string", description: "Speech bubble in the middle." },
+      { name: "→ sfx", type: "string", description: 'Big sound effect, like "ドン" or "BOOM".' },
+      { name: "→ tags", type: "string[]", description: "Small chips under the caption." },
+      { name: "→ href", type: "string", description: "Makes the whole panel a link." },
+      { name: "→ grow", type: "number", default: "1", description: "Width relative to the other panels in the row." },
+    ],
+    notes: [
+      "Neighbouring gutters lean the same way, so they stay parallel and exactly gap wide. The lean flips every row.",
+      "On phones, panels stack in one column with straight edges.",
+      "Respects prefers-reduced-motion: panels appear without the scroll reveal.",
+      "Linked panels get a coloured border on keyboard focus, and decorative layers are hidden from screen readers.",
+    ],
+  },
   { slug: "speech-bubble", name: "Speech Bubble", jp: "吹き出し", category: "Text", soon: true, description: "Speech, thought and shout bubbles with a typed reveal." },
 ];
