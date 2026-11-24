@@ -28,6 +28,8 @@ import { CometCompare } from "../registry/comet-compare";
 import cometSource from "../registry/comet-compare.tsx?raw";
 import { BreathingToggle, SunEmblem, MoonEmblem } from "../registry/breathing-toggle";
 import breathingSource from "../registry/breathing-toggle.tsx?raw";
+import { HunterLanyard } from "../registry/hunter-lanyard";
+import lanyardSource from "../registry/hunter-lanyard.tsx?raw";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
 export interface Prop {
@@ -478,6 +480,136 @@ function BreathingThumb() {
   );
 }
 
+function LanyardDemo() {
+  // Everything stays in this tab's memory: the photo is read and cropped locally, nothing is uploaded or saved.
+  // ponytail: old photo blob URLs aren't revoked; the browser frees them when the tab closes.
+  const [name, setName] = useState("Shreyash");
+  const [title, setTitle] = useState("Frontend Hunter");
+  const [license, setLicense] = useState("No. 405");
+  const [img, setImg] = useState<HTMLImageElement>();
+  const [crop, setCrop] = useState<Crop>({ x: 50, y: 50, zoom: 1 });
+  const [card, setCard] = useState({ name: "Shreyash", title: "Frontend Hunter", license: "No. 405", photo: undefined as string | undefined, n: 0 });
+
+  const field = "w-full rounded-md border border-line bg-ink-2 px-2 py-1.5 text-sm text-paper";
+  return (
+    <div className="flex w-full flex-col items-center gap-2">
+      {/* A new key remounts the card so it swings back in with the new details. */}
+      <HunterLanyard key={card.n} name={card.name || "Hunter"} title={card.title} license={card.license} photo={card.photo} width={300} className="max-w-xl" />
+      <p className="text-xs text-mute">Drag and throw the card. Click it, or focus it and press Enter, to flip. Arrow keys swing it.</p>
+      <form
+        className="grid w-full max-w-xl gap-2 sm:grid-cols-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const photo = img && cropPhoto(img, crop);
+          setCard((c) => ({ name: name.trim(), title, license, photo, n: c.n + 1 }));
+        }}
+      >
+        <label className="text-xs text-mute">Name<input className={field} value={name} maxLength={24} onChange={(e) => setName(e.target.value)} /></label>
+        <label className="text-xs text-mute">Title<input className={field} value={title} maxLength={28} onChange={(e) => setTitle(e.target.value)} /></label>
+        <label className="text-xs text-mute">License<input className={field} value={license} maxLength={16} onChange={(e) => setLicense(e.target.value)} /></label>
+        <label className="text-xs text-mute">Photo
+          <input
+            type="file"
+            accept="image/*"
+            className={field}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              setCrop({ x: 50, y: 50, zoom: 1 });
+              if (!f) return setImg(undefined);
+              const i = new Image();
+              i.onload = () => setImg(i);
+              i.src = URL.createObjectURL(f);
+            }}
+          />
+        </label>
+        {img && <PhotoCropper img={img} crop={crop} onChange={setCrop} />}
+        <button type="submit" className="rounded-md bg-paper px-3 py-2 text-sm font-semibold text-ink sm:col-span-2">
+          Register card
+        </button>
+      </form>
+      <p className="text-xs text-mute">Your name and photo never leave this browser tab. Nothing is uploaded or saved; refresh and it's gone.</p>
+    </div>
+  );
+}
+
+interface Crop {
+  /** Focal point in % of the overflow, like CSS background-position. */
+  x: number;
+  y: number;
+  zoom: number;
+}
+
+// Same shape as the photo window on the card's front (180 × 128).
+const WIN_W = 180;
+const WIN_H = 128;
+
+/** Size of the image when it covers a cw × ch box at this zoom. */
+function coverSize(img: HTMLImageElement, cw: number, ch: number, zoom: number) {
+  const k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
+  return { w: img.naturalWidth * k, h: img.naturalHeight * k };
+}
+
+/** Crop to the card window locally with a canvas. Returns a data URL; nothing leaves the page. */
+function cropPhoto(img: HTMLImageElement, { x, y, zoom }: Crop) {
+  const cw = WIN_W * 3;
+  const ch = WIN_H * 3;
+  const { w, h } = coverSize(img, cw, ch, zoom);
+  const canvas = document.createElement("canvas");
+  canvas.width = cw;
+  canvas.height = ch;
+  canvas.getContext("2d")!.drawImage(img, (-(w - cw) * x) / 100, (-(h - ch) * y) / 100, w, h);
+  return canvas.toDataURL("image/jpeg", 0.9);
+}
+
+/** Preview of the card's photo window: drag to move the photo, slider to zoom. */
+function PhotoCropper({ img, crop, onChange }: { img: HTMLImageElement; crop: Crop; onChange: (c: Crop) => void }) {
+  const box = { w: 270, h: (270 * WIN_H) / WIN_W };
+  const { w, h } = coverSize(img, box.w, box.h, crop.zoom);
+  const clamp = (v: number) => Math.max(0, Math.min(100, v));
+  const nudge = (dx: number, dy: number) =>
+    onChange({ ...crop, x: w > box.w ? clamp(crop.x - (dx / (w - box.w)) * 100) : 50, y: h > box.h ? clamp(crop.y - (dy / (h - box.h)) * 100) : 50 });
+
+  return (
+    <div className="flex flex-col items-center gap-2 sm:col-span-2">
+      <p className="text-xs text-mute">Drag the photo to move it, or use the arrow keys. Use the slider to zoom.</p>
+      <div
+        role="img"
+        tabIndex={0}
+        aria-label="Photo position preview. Arrow keys move the photo."
+        className="cursor-move touch-none rounded-md border-2 border-paper outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+        style={{
+          width: box.w,
+          height: box.h,
+          backgroundImage: `url(${img.src})`,
+          backgroundSize: `${w}px ${h}px`,
+          backgroundPosition: `${crop.x}% ${crop.y}%`,
+          backgroundRepeat: "no-repeat",
+        }}
+        onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+        onPointerMove={(e) => e.buttons && nudge(e.movementX, e.movementY)}
+        onKeyDown={(e) => {
+          const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          nudge(d[0], d[1]);
+        }}
+      />
+      <label className="flex w-full max-w-[270px] items-center gap-2 text-xs text-mute">
+        Zoom
+        <input type="range" min={1} max={3} step={0.01} value={crop.zoom} className="flex-1" onChange={(e) => onChange({ ...crop, zoom: +e.target.value })} />
+      </label>
+    </div>
+  );
+}
+
+function LanyardThumb() {
+  return (
+    <div className="pointer-events-none h-full">
+      <HunterLanyard name="Hunter" width={110} length={40} height={230} />
+    </div>
+  );
+}
+
 function VoiceDemo() {
   return (
     <div className="flex max-w-md flex-col items-center gap-6 text-center">
@@ -880,6 +1012,53 @@ export function ThemeToggle() {
     ],
     credit:
       "A fan tribute to Sun Breathing (Hinokami Kagura) and Moon Breathing from Demon Slayer by Koyoharu Gotouge. The artwork is original. Not affiliated with the series or its owners.",
+  },
+  {
+    slug: "hunter-lanyard",
+    name: "Hunter Lanyard",
+    jp: "ハンター証",
+    category: "Media",
+    description:
+      "Your own Hunter License on a lanyard. A silver card with your photo (or an emblem), your name, title and license number, plus a line of Hunter-style script, hangs from a woven strap. Drag it, throw it and watch it swing on a stretchy rope, with a holographic sheen that slides as it turns. Click to flip it over to the back.",
+    source: lanyardSource,
+    deps: ["motion"],
+    Demo: LanyardDemo,
+    Thumb: LanyardThumb,
+    usage: `import { HunterLanyard } from "@/components/kage/hunter-lanyard";
+
+export function AboutMe() {
+  return (
+    <HunterLanyard
+      name="Alex"
+      title="Frontend Hunter"
+      license="No. 405"
+      photo="/me.jpg"
+    />
+  );
+}`,
+    props: [
+      { name: "name", type: "string", description: "Shown large on the front and back, plus a line of Hunter-style script on the front." },
+      { name: "title", type: "string", default: '"Hunter"', description: "Your role." },
+      { name: "license", type: "string", default: '"No. 287"', description: "License number." },
+      { name: "photo", type: "string", description: "Image URL shown in the front window and in a circle on the back. Without it, the emblem is shown." },
+      { name: "strapText", type: "string", default: '"HUNTER ✦ LICENSE ✦ "', description: "Text woven along the strap, repeated." },
+      { name: "strapColor", type: "string", default: '"#b3202a"', description: "Ribbon colour." },
+      { name: "accent", type: "string", default: '"#d62828"', description: "Diamond and license-number colour." },
+      { name: "width", type: "number", default: "240", description: "Card width in px. The height keeps the card's proportions." },
+      { name: "length", type: "number", default: "200", description: "Strap length in px." },
+      { name: "height", type: "number", description: "Height of the area the card swings in. Defaults to enough room for the card and its bounce." },
+      { name: "className", type: "string", description: "Classes for the area. It fills the available width." },
+    ],
+    notes: [
+      "Real physics without a 3D engine: a stretchy rope with gravity and air drag, simulated on motion values so React doesn't re-render each frame.",
+      "The simulation sleeps once the card comes to rest.",
+      "With a mouse, the card leans toward the pointer and a glare follows it. It squashes slightly while pressed.",
+      "Keyboard accessible: focus the card, press Enter or Space to flip, and use the arrow keys to give it a swing. Its label reads out your name, title and license.",
+      "The Hunter-style script is an original cipher: each letter always maps to the same glyph, but it isn't the series' alphabet. The emblem is original too.",
+      "Respects prefers-reduced-motion: no swing-in on load, heavy damping, and an instant flip.",
+    ],
+    credit:
+      "Inspired by the Hunter License from Hunter × Hunter by Yoshihiro Togashi, and by the Lanyard component from React Bits. The emblem, script and artwork are original. Not affiliated with the series or its owners.",
   },
   {
     slug: "voice-command",
