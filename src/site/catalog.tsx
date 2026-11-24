@@ -167,7 +167,7 @@ function ToggleThumb() {
 
 const samplePage: MangaPanel[][] = [
   [
-    { title: "Chapter 1: Kage UI", sfx: "ドン", grow: 2, caption: "An anime component library. Bankai, domains and eye awakenings, as React.", tags: ["React", "motion", "shadcn"] },
+    { title: "Chapter 1: Kami UI", sfx: "ドン", grow: 2, caption: "An anime component library. Bankai, domains and eye awakenings, as React.", tags: ["React", "motion", "shadcn"] },
     { title: "The hero", bubble: "I build fast backends and loud UIs.", grow: 1 },
   ],
   [
@@ -255,7 +255,7 @@ function StampDemo() {
   return (
     <div className="flex flex-col items-center gap-8">
       <div key={k} className="flex flex-col gap-8">
-        <KanjiStamp kanji="影" label="第一話 · Episode 1" trigger="mount">
+        <KanjiStamp kanji="神" label="第一話 · Episode 1" trigger="mount">
           The Shadow Awakens
         </KanjiStamp>
         <KanjiStamp kanji="無量空処" label="第二話 · Episode 2" trigger="mount" delay={0.5} color="#3a5bd9" rotate={6}>
@@ -605,7 +605,7 @@ function PhotoCropper({ img, crop, onChange }: { img: HTMLImageElement; crop: Cr
 function LanyardThumb() {
   return (
     <div className="pointer-events-none h-full">
-      <HunterLanyard name="Hunter" width={110} length={40} height={230} />
+      <HunterLanyard name="Hunter" width={88} length={2} height={192} />
     </div>
   );
 }
@@ -704,7 +704,7 @@ const domainNotes = [
 ];
 
 const usageFor = (comp: string, slug: string) => `import { useState } from "react";
-import { ${comp} } from "@/components/kage/${slug}";
+import { ${comp} } from "@/components/kami/${slug}";
 
 export function DomainButton() {
   const [open, setOpen] = useState(false);
@@ -738,7 +738,7 @@ export const entries: Entry[] = [
     say: "Bankai",
     phrases: ["bankai", "bunkai", "bonkai", "bankay", "bangkai", "van kai", "卍解"],
     usage: `import { useState } from "react";
-import { BankaiTransition } from "@/components/kage/bankai-transition";
+import { BankaiTransition } from "@/components/kami/bankai-transition";
 
 export function FlipFooter() {
   const [open, setOpen] = useState(false);
@@ -863,7 +863,7 @@ export function FlipFooter() {
     Demo: ToggleDemo,
     Thumb: ToggleThumb,
     usage: `import { useEffect, useState } from "react";
-import { RasenganChidoriToggle, type Theme } from "@/components/kage/rasengan-chidori-toggle";
+import { RasenganChidoriToggle, type Theme } from "@/components/kami/rasengan-chidori-toggle";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
@@ -902,7 +902,7 @@ export function ThemeToggle() {
     deps: ["motion"],
     Demo: ScrollDemo,
     Thumb: ScrollThumb,
-    usage: `import { ScrollLoader } from "@/components/kage/scroll-loader";
+    usage: `import { ScrollLoader } from "@/components/kami/scroll-loader";
 
 export function Post({ id }: { id: string }) {
   const { data, error, isLoading } = usePost(id);
@@ -943,7 +943,7 @@ export function Post({ id }: { id: string }) {
     deps: ["motion"],
     Demo: CometDemo,
     Thumb: CometThumb,
-    usage: `import { CometCompare } from "@/components/kage/comet-compare";
+    usage: `import { CometCompare } from "@/components/kami/comet-compare";
 
 export function Redesign() {
   return (
@@ -987,7 +987,7 @@ export function Redesign() {
     Demo: BreathingDemo,
     Thumb: BreathingThumb,
     usage: `import { useEffect, useState } from "react";
-import { BreathingToggle, type Theme } from "@/components/kage/breathing-toggle";
+import { BreathingToggle, type Theme } from "@/components/kami/breathing-toggle";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
@@ -1024,7 +1024,7 @@ export function ThemeToggle() {
     deps: ["motion"],
     Demo: LanyardDemo,
     Thumb: LanyardThumb,
-    usage: `import { HunterLanyard } from "@/components/kage/hunter-lanyard";
+    usage: `import { HunterLanyard } from "@/components/kami/hunter-lanyard";
 
 export function AboutMe() {
   return (
@@ -1072,9 +1072,9 @@ export function AboutMe() {
     Demo: VoiceDemo,
     Thumb: VoiceThumb,
     usage: `import { useState } from "react";
-import { useVoiceCommands } from "@/components/kage/voice-command";
-import { BankaiTransition } from "@/components/kage/bankai-transition";
-import { InfiniteVoid } from "@/components/kage/infinite-void";
+import { useVoiceCommands } from "@/components/kami/voice-command";
+import { BankaiTransition } from "@/components/kami/bankai-transition";
+import { InfiniteVoid } from "@/components/kami/infinite-void";
 
 export function Incantation() {
   const [active, setActive] = useState<"bankai" | "void" | null>(null);
@@ -1124,7 +1124,7 @@ export function Incantation() {
     deps: ["motion"],
     Demo: SpeedLinesDemo,
     Thumb: SpeedLinesThumb,
-    usage: `import { SpeedLines } from "@/components/kage/speed-lines";
+    usage: `import { SpeedLines } from "@/components/kami/speed-lines";
 
 export function Hero() {
   return (
@@ -1163,7 +1163,7 @@ export function Hero() {
     say: "Impact",
     phrases: ["impact", "衝撃"],
     usage: `import { useState } from "react";
-import { ImpactFrame } from "@/components/kage/impact-frame";
+import { ImpactFrame } from "@/components/kami/impact-frame";
 
 export function LaunchButton() {
   const [hit, setHit] = useState(false);
@@ -1200,11 +1200,11 @@ export function LaunchButton() {
     deps: ["motion"],
     Demo: StampDemo,
     Thumb: StampThumb,
-    usage: `import { KanjiStamp } from "@/components/kage/kanji-stamp";
+    usage: `import { KanjiStamp } from "@/components/kami/kanji-stamp";
 
 export function SectionTitle() {
   return (
-    <KanjiStamp kanji="影" label="第一話 · Episode 1">
+    <KanjiStamp kanji="神" label="第一話 · Episode 1">
       The Shadow Awakens
     </KanjiStamp>
   );
@@ -1236,7 +1236,7 @@ export function SectionTitle() {
     deps: ["motion"],
     Demo: AuraDemo,
     Thumb: AuraThumb,
-    usage: `import { AuraButton } from "@/components/kage/aura-button";
+    usage: `import { AuraButton } from "@/components/kami/aura-button";
 
 export function DeleteAccount() {
   return (
@@ -1275,15 +1275,15 @@ export function DeleteAccount() {
     deps: ["motion"],
     Demo: MangaDemo,
     Thumb: MangaThumb,
-    usage: `import { MangaPanels } from "@/components/kage/manga-panel";
+    usage: `import { MangaPanels } from "@/components/kami/manga-panel";
 
 export function Portfolio() {
   return (
     <MangaPanels
       rows={[
         [
-          { title: "Chapter 1: Kage UI", image: "/kage.png", sfx: "ドン", grow: 2,
-            caption: "Anime components for React.", tags: ["React", "motion"], href: "/kage" },
+          { title: "Chapter 1: Kami UI", image: "/kami.png", sfx: "ドン", grow: 2,
+            caption: "Anime components for React.", tags: ["React", "motion"], href: "/kami" },
           { title: "The hero", image: "/me.jpg", bubble: "I build loud UIs." },
         ],
         [
@@ -1328,7 +1328,7 @@ export function Portfolio() {
     deps: ["motion"],
     Demo: BubbleDemo,
     Thumb: BubbleThumb,
-    usage: `import { SpeechBubble } from "@/components/kage/speech-bubble";
+    usage: `import { SpeechBubble } from "@/components/kami/speech-bubble";
 
 export function Greeting() {
   return (

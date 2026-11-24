@@ -1,8 +1,8 @@
-# 影 ONI UI
+# 神 KAMI UI
 
 **Anime-inspired React components with a final form.**
 
-Kage UI is a free, open-source collection of animated React components inspired by anime: transformations, domain expansions and eye awakenings. Each component is one file you install with the shadcn CLI and own outright. You can even trigger them with your voice.
+Kami UI is a free, open-source collection of animated React components inspired by anime: transformations, domain expansions and eye awakenings. Each component is one file you install with the shadcn CLI and own outright. You can even trigger them with your voice.
 
 ## Components
 
@@ -31,12 +31,12 @@ Kage UI is a free, open-source collection of animated React components inspired 
 Every component is a shadcn registry item. In a project with [shadcn/ui](https://ui.shadcn.com) and Tailwind CSS set up:
 
 ```bash
-npx shadcn@latest add https://<your-kage-domain>/r/bankai-transition.json
+npx shadcn@latest add https://<your-kami-domain>/r/bankai-transition.json
 ```
 
-Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `hunter-lanyard` or `voice-command`. The file lands in `components/kage/`.
+Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `hunter-lanyard` or `voice-command`. The file lands in `components/kami/`.
 
-**Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
+**Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packamis.
 
 ## Usage
 
@@ -44,7 +44,7 @@ All transitions share one API. Set `open` to start, swap your content in `onSwap
 
 ```tsx
 import { useState } from "react";
-import { BankaiTransition } from "@/components/kage/bankai-transition";
+import { BankaiTransition } from "@/components/kami/bankai-transition";
 
 export function FlipButton() {
   const [open, setOpen] = useState(false);
@@ -79,7 +79,7 @@ The docs site has the full props for each component.
 ### Voice commands
 
 ```tsx
-import { useVoiceCommands } from "@/components/kage/voice-command";
+import { useVoiceCommands } from "@/components/kami/voice-command";
 
 const voice = useVoiceCommands([
   { phrases: ["bankai", "bunkai", "ban kai"], action: () => setActive("bankai") },
@@ -121,7 +121,7 @@ To make it castable by voice, give its entry `Comp`, `say` and `phrases`.
 
 ## Credits
 
-Kage UI is an unofficial fan tribute. The components are inspired by:
+Kami UI is an unofficial fan tribute. The components are inspired by:
 
 - **Bleach** by Tite Kubo: Shinji Hirako's Bankai, Sakanade
 - **Jujutsu Kaisen** by Gege Akutami: Ryomen Sukuna's Malevolent Shrine and Satoru Gojo's Unlimited Void
@@ -131,7 +131,7 @@ Kage UI is an unofficial fan tribute. The components are inspired by:
 - **Hunter × Hunter** by Yoshihiro Togashi: the Hunter License
 - **Naruto** by Masashi Kishimoto: the Mangekyō Sharingan, the Rasengan and Black Chidori
 
-All artwork in this repo is original SVG, and no audio, images or footage from these series are included. Kage UI is not affiliated with or endorsed by the creators, publishers or studios. Character names, techniques and series titles belong to their respective owners.
+All artwork in this repo is original SVG, and no audio, images or footage from these series are included. Kami UI is not affiliated with or endorsed by the creators, publishers or studios. Character names, techniques and series titles belong to their respective owners.
 
 ## License
 

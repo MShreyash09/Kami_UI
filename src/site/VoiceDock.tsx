@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useVoiceCommands } from "../registry/voice-command";
 
-const TOGGLE = "kage:voice-toggle";
+const TOGGLE = "kami:voice-toggle";
 /** Lets any button on the site toggle the dock's mic, so only one recogniser ever runs. */
 export const toggleVoice = () => window.dispatchEvent(new Event(TOGGLE));
 

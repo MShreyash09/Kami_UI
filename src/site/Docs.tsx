@@ -115,7 +115,7 @@ function ComponentPage({ e }: { e: Entry }) {
   return (
     <article className="mx-auto w-full max-w-4xl px-5 py-10 lg:px-10">
       <p className="font-mono text-xs text-mute">
-        <a href="#/" className="hover:text-paper">Kage UI</a> / <a href="#/components" className="hover:text-paper">Components</a> /{" "}
+        <a href="#/" className="hover:text-paper">Kami UI</a> / <a href="#/components" className="hover:text-paper">Components</a> /{" "}
         <span className="text-paper">{e.name}</span>
       </p>
       <h1 className="mt-4 flex items-baseline gap-4 font-display text-4xl font-extrabold tracking-tight">
@@ -165,7 +165,7 @@ function ComponentPage({ e }: { e: Entry }) {
                   )}
                   <li>
                     Copy the source from the <b className="text-paper">Code</b> tab into{" "}
-                    <code className="text-paper">components/kage/{e.slug}.tsx</code>.
+                    <code className="text-paper">components/kami/{e.slug}.tsx</code>.
                   </li>
                 </ol>
               ),

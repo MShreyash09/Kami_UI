@@ -23,7 +23,7 @@ export interface HunterLanyardProps {
   /** Strap length in px. */
   length?: number;
   /** Height of the area the card swings in, in px. Defaults to enough room for the card and its bounce. */
-  height?: number;
+  height?: number | string;
   className?: string;
 }
 
@@ -193,7 +193,7 @@ export function HunterLanyard({
   return (
     <div ref={box} className={`relative w-full overflow-hidden ${className}`} style={{ height: boxHeight }}>
       {/* Strap, hanging from above the box */}
-      <svg aria-hidden className="pointer-events-none absolute left-1/2 top-0 size-0 overflow-visible">
+      <svg aria-hidden className="pointer-events-none absolute left-1/2 top-0 w-px h-px overflow-visible">
         {/* Woven ribbon: coloured band, darker hems, stitched edges, light weave */}
         <motion.path id={`strap-${uid}`} d={strap} fill="none" stroke={strapColor} strokeWidth="22" />
         <motion.path d={strap} fill="none" stroke="rgb(0 0 0 / .3)" strokeWidth="22" />

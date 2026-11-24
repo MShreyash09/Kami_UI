@@ -13,9 +13,9 @@ for (const file of readdirSync("src/registry")) {
     dependencies: content.includes('"motion/react"') ? ["motion"] : [],
     files: [
       {
-        path: `registry/kage/${file}`,
+        path: `registry/kami/${file}`,
         type: "registry:ui",
-        target: `components/kage/${file}`,
+        target: `components/kami/${file}`,
         content,
       },
     ],

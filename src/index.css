@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Kage palette: sumi ink, washi paper, sakura, kin (gold), ai (indigo) */
+/* Kami palette: sumi ink, washi paper, sakura, kin (gold), ai (indigo) */
 @theme {
   --color-ink: #0c0a14;
   --color-ink-2: #14111e;

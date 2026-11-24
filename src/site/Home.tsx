@@ -15,7 +15,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-[42%] -z-10 -translate-x-1/2 -translate-y-1/2 select-none font-jp text-[min(70vw,640px)] font-extrabold leading-none text-paper/[0.03]"
         >
-          影
+          神
         </div>
         <div aria-hidden className="absolute -z-10 size-[520px] rounded-full bg-sakura/15 blur-[120px]" />
 
@@ -26,7 +26,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
           Components with a <span className="relative whitespace-nowrap text-sakura">final form<span aria-hidden className="absolute -right-6 -top-4 font-jp text-2xl text-gold">!!</span></span>.
         </h1>
         <p className="mt-6 max-w-xl text-lg text-mute">
-          Kage UI is a free, open-source collection of anime-inspired React components: transformations, impact frames, speed lines. One file each, installed with the shadcn CLI.
+          Kami UI is a free, open-source collection of anime-inspired React components: transformations, impact frames, speed lines. One file each, installed with the shadcn CLI.
         </p>
 
         <div className="mt-10 flex w-full max-w-2xl flex-col items-stretch gap-3 sm:flex-row">
@@ -66,7 +66,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
                 e.soon ? "cursor-default" : "hover:-translate-y-1 hover:border-sakura/50"
               }`}
             >
-              <div className="screentone relative h-48 border-b border-line">
+              <div className="screentone relative h-48 border-b border-line overflow-hidden">
                 {e.Thumb ? (
                   <e.Thumb />
                 ) : (
@@ -98,8 +98,8 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
 export function Logo() {
   return (
     <a href="#/" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
-      <span className="grid size-8 place-items-center rounded-lg bg-sakura font-jp text-lg text-white">影</span>
-      Kage UI
+      <span className="grid size-8 place-items-center rounded-lg bg-sakura font-jp text-lg text-white">神</span>
+      Kami UI
     </a>
   );
 }
@@ -111,7 +111,7 @@ export function ThemeButton({ className }: { className?: string }) {
     setTheme(t);
     document.documentElement.classList.toggle("dark", t === "dark");
     try {
-      localStorage.setItem("kage-theme", t);
+      localStorage.setItem("kami-theme", t);
     } catch {}
   };
   return <RasenganChidoriToggle theme={theme} onThemeChange={change} className={className} />;
