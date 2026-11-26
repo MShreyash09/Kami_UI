@@ -102,7 +102,7 @@ function Chip({ side, show, children }: { side: "left" | "right"; show: boolean;
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-white backdrop-blur transition-opacity ${
+      className={`pointer-events-none absolute top-3 max-w-[calc(50%-1.25rem)] truncate rounded-full bg-black/40 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-white backdrop-blur transition-opacity ${
         side === "left" ? "left-3" : "right-3"
       } ${show ? "opacity-100" : "opacity-0"}`}
     >

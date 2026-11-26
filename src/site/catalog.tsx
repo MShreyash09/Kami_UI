@@ -45,7 +45,6 @@ export interface Entry {
   jp: string;
   category: string;
   description: string;
-  soon?: boolean;
   source?: string;
   deps?: string[];
   usage?: string;

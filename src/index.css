@@ -6,6 +6,8 @@
   --color-ink-2: #14111e;
   --color-ink-3: #1d1929;
   --color-line: #2b2539;
+  /* Ink outline for manga panels: heavier than --line, softer than text. */
+  --color-edge: #4a4262;
   --color-paper: #f4eee4;
   --color-mute: #9b92ad;
   --color-sakura: #ff3d7f;
@@ -17,12 +19,13 @@
   --font-jp: "Shippori Mincho", "Noto Serif JP", serif;
 }
 
-/* Light mode (default): the same tokens, washi paper with sumi ink. `html.dark` keeps the palette above. */
+/* Light mode (default): manga paper with sumi ink. `html.dark` keeps the palette above. */
 html:not(.dark) {
-  --color-ink: #faf6ef;
-  --color-ink-2: #f2ece1;
-  --color-ink-3: #e8e0d1;
-  --color-line: #d8cdbb;
+  --color-ink: #fcfbf9;
+  --color-ink-2: #f4f1ed;
+  --color-ink-3: #e9e5df;
+  --color-line: #dcd6cd;
+  --color-edge: #17131f;
   --color-paper: #17131f;
   --color-mute: #665d74;
   --color-sakura: #e0245e;
@@ -47,3 +50,24 @@ body {
   background-image: radial-gradient(rgb(var(--tone) / .07) 1px, transparent 1px);
   background-size: 6px 6px;
 }
+
+/* Manga panel: ink outline plus a hard offset "ink" shadow that grows when the panel is picked up. */
+@utility panel {
+  border: 2px solid var(--color-edge);
+  box-shadow: 4px 4px 0 var(--color-edge);
+  transition: transform .2s, box-shadow .2s;
+}
+.panel-lift:hover, .panel-lift:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--color-sakura);
+}
+
+/* Slanted hero panels: drop-shadow traces the clip-path, so the ink outline follows the slant. */
+.slant-frame {
+  filter: drop-shadow(2px 0 0 var(--color-edge)) drop-shadow(-2px 0 0 var(--color-edge)) drop-shadow(0 2px 0 var(--color-edge)) drop-shadow(0 -2px 0 var(--color-edge)) drop-shadow(5px 5px 0 var(--color-sakura));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-lift:hover, .panel-lift:focus-visible { transform: none; }
+}
+:focus-visible { outline: 2px solid var(--color-sakura); outline-offset: 2px; }
