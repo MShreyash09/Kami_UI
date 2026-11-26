@@ -3,15 +3,16 @@ import { entries, type Entry } from "./catalog";
 import { CopyCommand } from "./Docs";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 import { Footer, Header } from "./Layout";
+import { AgentContext } from "./AgentContext";
 
 const bySlug = (s: string) => entries.find((e) => e.slug === s)!;
 
 // The hero is a manga page: four slanted panels, each a live component. Gutters lean the same way so they read as one page.
 const page: { e: Entry; span: string; clip: string }[] = [
-  { e: bySlug("bankai-transition"), span: "col-span-4", clip: "polygon(0 0,100% 0,93% 100%,0 100%)" },
-  { e: bySlug("mangekyou-sharingan"), span: "col-span-2", clip: "polygon(14% 0,100% 0,100% 100%,0 100%)" },
-  { e: bySlug("impact-frame"), span: "col-span-3", clip: "polygon(0 0,100% 0,96% 100%,0 100%)" },
-  { e: bySlug("infinite-void"), span: "col-span-3", clip: "polygon(5% 0,100% 0,100% 100%,0 100%)" },
+  { e: bySlug("comet-compare"), span: "col-span-4", clip: "polygon(0 0,100% 0,93% 100%,0 100%)" },
+  { e: bySlug("kanji-stamp"), span: "col-span-2", clip: "polygon(14% 0,100% 0,100% 100%,0 100%)" },
+  { e: bySlug("manga-panel"), span: "col-span-3", clip: "polygon(0 0,100% 0,96% 100%,0 100%)" },
+  { e: bySlug("hunter-lanyard"), span: "col-span-3", clip: "polygon(5% 0,100% 0,100% 100%,0 100%)" },
 ];
 
 export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boolean; onRelease: () => void }) {
@@ -86,7 +87,7 @@ function Roster() {
   const shown = cat === "All" ? entries : entries.filter((e) => e.category === cat);
 
   return (
-    <section className="mx-auto max-w-[1400px] px-4 sm:px-6">
+    <section id="components" className="mx-auto max-w-[1400px] scroll-mt-20 px-4 sm:px-6">
       <div className="flex flex-col gap-5 border-t-2 border-edge pt-10 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Components</h2>
@@ -107,6 +108,11 @@ function Roster() {
           ))}
         </div>
       </div>
+
+      <section aria-labelledby="agent-context-title" className="mt-8">
+        <h3 id="agent-context-title" className="mb-3 font-display text-xl font-bold">Give context to the agent</h3>
+        <AgentContext />
+      </section>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((e, i) => (

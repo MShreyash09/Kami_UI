@@ -8,13 +8,15 @@ import { flipTheme } from "./site/Layout";
 function useHash() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
-    const on = () => {
-      setHash(location.hash);
-      window.scrollTo(0, 0);
-    };
+    const on = () => setHash(location.hash);
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
+  // After render, so the roster exists when "#/components" asks for it.
+  useEffect(() => {
+    if (hash === "#/components") document.getElementById("components")?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [hash]);
   return hash;
 }
 
@@ -32,7 +34,7 @@ export default function App() {
   return (
     <>
       <div className="min-h-screen bg-ink">
-        {slug === undefined ? (
+        {!slug ? (
           <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} />
         ) : (
           <Docs slug={slug} />

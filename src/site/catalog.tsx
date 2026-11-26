@@ -1402,3 +1402,9 @@ export function Greeting() {
     ],
   },
 ];
+
+// Lead with what people keep on a real site; the full-screen cinematics go last as opt-in extras.
+const LEAD = ["comet-compare", "manga-panel", "hunter-lanyard", "kanji-stamp"];
+const CINEMATIC = new Set(["bankai-transition", "malevolent-shrine", "infinite-void", "mangekyou-sharingan", "impact-frame"]);
+const rank = (e: Entry) => (LEAD.includes(e.slug) ? LEAD.indexOf(e.slug) : CINEMATIC.has(e.slug) ? 99 : 50);
+entries.sort((a, b) => rank(a) - rank(b));

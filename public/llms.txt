@@ -1,0 +1,25 @@
+# Kami UI
+
+> Open-source, anime-inspired React and TypeScript components styled with Tailwind CSS and distributed as shadcn registry items.
+
+Kami UI includes manga layouts, media comparisons, interactive cards, decorative effects, theme toggles, cinematic transitions, and an optional voice-command hook. Each registry item copies editable source into the consumer's project. No Kami UI runtime package or account is required.
+
+## Find and install a component
+
+- [Component catalog](/#/components): Choose a component and use its "Give context to the agent" section for a prompt with its install URL, props, usage, and notes.
+- [Comet Compare](/r/comet-compare.json): A before-and-after comparison slider.
+- [Manga Panel](/r/manga-panel.json): Manga-style panels for projects or stories.
+- [Hunter Lanyard](/r/hunter-lanyard.json): A draggable, flippable profile card.
+- [Kanji Stamp](/r/kanji-stamp.json): An animated seal and section title.
+
+Every component's registry JSON lives at `/r/<slug>.json` on the same origin as this file. Use the chosen component's exact slug from the catalog.
+
+In a React project with Tailwind and shadcn configured, run `npx shadcn@latest add <absolute-registry-item-url>`. Use the project's package manager and import aliases. Check the installer output for the generated path. For a manual install, copy the item’s `files[].content` and install its declared `dependencies`. Animated components commonly use Motion.
+
+## Integrate in an existing project
+
+- Inspect the consumer's framework, Tailwind setup, component conventions, and existing design tokens.
+- Start from the selected component's Usage example and Props table. Replace example asset paths and content with project assets.
+- Use a client boundary where required. Preserve keyboard interactions, respect reduced motion, and keep full-screen effects user-triggered.
+- Keep voice commands optional and follow the component's browser support and permission notes.
+- Run the project's existing checks and verify the selected feature at phone and desktop widths.

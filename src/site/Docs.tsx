@@ -2,6 +2,7 @@ import { useState } from "react";
 import { entries, type Entry } from "./catalog";
 import { ComponentNav, Footer, Header } from "./Layout";
 import { MicIcon, toggleVoice } from "./VoiceDock";
+import { AgentContext } from "./AgentContext";
 
 function useCopy() {
   const [copied, setCopied] = useState(false);
@@ -68,8 +69,9 @@ function Tabs({ tabs }: { tabs: { label: string; content: React.ReactNode }[] })
   );
 }
 
-const SECTIONS = ["Preview", "Installation", "Usage", "Props", "Notes"];
-const sectionId = (t: string) => `sec-${t.toLowerCase()}`;
+const AGENT_CONTEXT = "Give context to the agent";
+const SECTIONS = ["Preview", "Installation", AGENT_CONTEXT, "Usage", "Props", "Notes"];
+const sectionId = (t: string) => `sec-${t.toLowerCase().replaceAll(" ", "-")}`;
 // Hash links would fight the hash router, so the page outline scrolls instead of linking.
 const jump = (t: string) => document.getElementById(sectionId(t))?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -146,6 +148,10 @@ function ComponentPage({ e }: { e: Entry }) {
         />
       </Section>
 
+      <Section title={AGENT_CONTEXT}>
+        <AgentContext entry={e} />
+      </Section>
+
       <Section title="Usage">
         <CodeBlock code={e.usage!} maxH={false} />
       </Section>
@@ -211,7 +217,21 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function Docs({ slug }: { slug: string }) {
-  const e = entries.find((x) => x.slug === slug) ?? entries[0];
+  const e = entries.find((x) => x.slug === slug);
+  if (!e)
+    return (
+      <>
+        <Header docs />
+        <main className="mx-auto max-w-xl px-6 py-24 text-center">
+          <h1 className="font-display text-3xl font-extrabold">No component called “{slug}”</h1>
+          <p className="mt-3 text-mute">It may have been renamed. Browse the full roster instead.</p>
+          <a href="#/components" className="panel panel-lift mt-8 inline-block rounded-xl bg-sakura px-6 py-3 font-semibold text-white">
+            Browse components
+          </a>
+        </main>
+        <Footer />
+      </>
+    );
   return (
     <>
       <Header slug={e.slug} docs />

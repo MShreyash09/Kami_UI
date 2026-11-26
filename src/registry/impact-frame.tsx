@@ -34,7 +34,10 @@ export function ImpactFrame({ open, onComplete, text = "ドン!!", shake = 14, s
   cb.current = onComplete;
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setFrame(-1);
+      return;
+    }
     const timers: ReturnType<typeof setTimeout>[] = [];
     const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms / speed));
     let anim: Animation | undefined;

@@ -70,7 +70,10 @@ export function BankaiTransition({
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setPhase("idle");
+      return;
+    }
     swapped.current = false;
     const at = (ms: number, fn: () => void) =>
       timers.current.push(setTimeout(fn, ms / speed));
@@ -101,16 +104,16 @@ export function BankaiTransition({
   }, [open]);
 
   const visible = phase !== "idle";
+  const overlay = useRef<HTMLDivElement>(null);
 
   // Lock scroll and allow Escape to skip while the overlay is up.
   useEffect(() => {
     if (!visible) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const release = takeOver(overlay.current);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && skip();
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prev;
+      release();
       window.removeEventListener("keydown", onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,6 +129,7 @@ export function BankaiTransition({
       {visible && (
         <motion.div
           key="bankai"
+          ref={overlay}
           role="status"
           aria-live="polite"
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-black"
@@ -138,6 +142,14 @@ export function BankaiTransition({
           <span className="sr-only">
             {callout}: {sigilLabel}. Press Escape to skip.
           </span>
+          {/* Clicks bubble to the overlay's onClick, which skips. */}
+          <button
+            type="button"
+            data-kami-skip
+            className="absolute bottom-6 right-6 z-50 rounded-full border border-white/40 bg-black/60 px-4 py-2 font-mono text-xs uppercase tracking-widest text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Skip
+          </button>
 
           {/* Vignette tinted with the accent */}
           <div
@@ -394,4 +406,33 @@ export function SakanadeEmblem({ className = "" }: { className?: string }) {
       <circle cx="250" cy="740" r="90" stroke="rgba(255,255,255,.18)" strokeWidth="4" />
     </svg>
   );
+}
+
+/**
+ * Take over the page while the overlay is up: lock scroll, make everything behind it inert
+ * and move focus to the Skip button. Returns the undo, which restores focus to whatever
+ * started the effect. Ref-counted on <body> so overlapping Kami overlays clean up correctly.
+ */
+function takeOver(overlay: HTMLElement | null) {
+  const body = document.body;
+  const opener = document.activeElement as HTMLElement | null;
+  const count = Number(body.dataset.kamiOverlays ?? 0);
+  if (!count) body.dataset.kamiOverflow = body.style.overflow;
+  body.dataset.kamiOverlays = String(count + 1);
+  body.style.overflow = "hidden";
+  const covered = [...body.children].filter((el) => el !== overlay && !el.hasAttribute("inert"));
+  covered.forEach((el) => el.setAttribute("inert", ""));
+  overlay?.querySelector<HTMLElement>("[data-kami-skip]")?.focus({ preventScroll: true });
+  return () => {
+    covered.forEach((el) => el.removeAttribute("inert"));
+    const left = Number(body.dataset.kamiOverlays ?? 1) - 1;
+    if (left > 0) {
+      body.dataset.kamiOverlays = String(left);
+    } else {
+      body.style.overflow = body.dataset.kamiOverflow ?? "";
+      delete body.dataset.kamiOverlays;
+      delete body.dataset.kamiOverflow;
+    }
+    opener?.focus?.({ preventScroll: true });
+  };
 }

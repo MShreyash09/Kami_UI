@@ -36,7 +36,7 @@ npx shadcn@latest add https://<your-kami-domain>/r/bankai-transition.json
 
 Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `hunter-lanyard` or `voice-command`. The file lands in `components/kami/`.
 
-**Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packamis.
+**Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 
 ## Usage
 
