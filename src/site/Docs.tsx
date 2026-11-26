@@ -129,7 +129,7 @@ function ComponentPage({ e }: { e: Entry }) {
               label: "Manual",
               content: (
                 <ol className="list-decimal space-y-4 pl-5 text-sm text-mute">
-                  {e.deps!.length > 0 && (
+                  {!!e.deps?.length && (
                     <li>
                       Install the dependencies.
                       <div className="mt-2"><CopyCommand cmd={`npm i ${e.deps!.join(" ")}`} /></div>

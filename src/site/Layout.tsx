@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { entries } from "./catalog";
 import { RasenganChidoriToggle, type Theme } from "../registry/rasengan-chidori-toggle";
 
@@ -14,17 +14,30 @@ export function Logo() {
   );
 }
 
-/** Site theme switch. The theme lives on <html class="dark"> and in localStorage (see index.html). */
-export function ThemeButton({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.classList.contains("dark") ? "dark" : "light"));
-  const change = (t: Theme) => {
-    setTheme(t);
-    document.documentElement.classList.toggle("dark", t === "dark");
+// The theme lives on <html class="dark"> (set before paint in index.html). Everything reads it from here,
+// so the toggle and the Bankai page flip can never disagree.
+const THEME_EVENT = "kami:theme";
+const readTheme = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+export function setTheme(t: Theme, persist = true) {
+  document.documentElement.classList.toggle("dark", t === "dark");
+  if (persist) {
     try {
       localStorage.setItem("kami-theme", t);
     } catch {}
-  };
-  return <RasenganChidoriToggle theme={theme} onThemeChange={change} className={className} />;
+  }
+  window.dispatchEvent(new Event(THEME_EVENT));
+}
+export const flipTheme = () => setTheme(readTheme() === "dark" ? "light" : "dark", false);
+export function useTheme() {
+  return useSyncExternalStore((cb) => {
+    window.addEventListener(THEME_EVENT, cb);
+    return () => window.removeEventListener(THEME_EVENT, cb);
+  }, readTheme);
+}
+
+/** Site theme switch. */
+export function ThemeButton({ className }: { className?: string }) {
+  return <RasenganChidoriToggle theme={useTheme()} onThemeChange={setTheme} className={className} />;
 }
 
 /** Every component, grouped by category. Used by the docs sidebar and the phone menu. */

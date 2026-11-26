@@ -3,6 +3,7 @@ import Home from "./site/Home";
 import Docs from "./site/Docs";
 import { entries } from "./site/catalog";
 import { VoiceDock } from "./site/VoiceDock";
+import { flipTheme } from "./site/Layout";
 
 function useHash() {
   const [hash, setHash] = useState(location.hash);
@@ -30,7 +31,7 @@ export default function App() {
 
   return (
     <>
-      <div className="min-h-screen bg-ink" style={ura ? { filter: "invert(1) hue-rotate(180deg)" } : undefined}>
+      <div className="min-h-screen bg-ink">
         {slug === undefined ? (
           <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} />
         ) : (
@@ -40,7 +41,11 @@ export default function App() {
 
       {spells.map(({ slug, Comp }) =>
         Comp ? (
-          <Comp key={slug} open={active === slug} onSwap={() => setUra((v) => !v)} onComplete={() => setActive(null)} />
+          <Comp key={slug} open={active === slug} onSwap={() => {
+            // The flip swaps the real theme (not a colour invert), so artwork, toggle and mic all stay consistent.
+            setUra((v) => !v);
+            flipTheme();
+          }} onComplete={() => setActive(null)} />
         ) : null,
       )}
       <VoiceDock spells={spells} onCast={cast} />

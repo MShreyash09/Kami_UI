@@ -18,6 +18,8 @@ import { ImpactFrame } from "../registry/impact-frame";
 import impactSource from "../registry/impact-frame.tsx?raw";
 import { KanjiStamp } from "../registry/kanji-stamp";
 import stampSource from "../registry/kanji-stamp.tsx?raw";
+import { NameKanji } from "../registry/name-kanji";
+import nameKanjiSource from "../registry/name-kanji.tsx?raw";
 import { AuraButton } from "../registry/aura-button";
 import auraSource from "../registry/aura-button.tsx?raw";
 import { SpeechBubble } from "../registry/speech-bubble";
@@ -272,6 +274,18 @@ function StampThumb() {
   return (
     <div className="grid h-full place-items-center">
       <KanjiStamp kanji="判子" className="scale-125" />
+    </div>
+  );
+}
+
+function NameKanjiDemo() {
+  return <NameKanji className="max-w-xl" />;
+}
+
+function NameKanjiThumb() {
+  return (
+    <div className="grid h-full place-items-center">
+      <span className="font-jp text-6xl font-extrabold text-paper [text-shadow:2px_2px_#d62828,4px_4px_#d62828,6px_6px_#d62828]">名前</span>
     </div>
   );
 }
@@ -1222,6 +1236,38 @@ export function SectionTitle() {
       "The ink texture is an SVG filter (noise for rough edges and speckles), so there are no image files.",
       "Respects prefers-reduced-motion: the stamp and title appear without animating.",
       "Filter IDs come from useId, so many stamps can share a page.",
+    ],
+  },
+  {
+    slug: "name-kanji",
+    name: "Name Kanji",
+    jp: "当て字",
+    category: "Text",
+    description:
+      "Type a name and see it written in kanji. Each syllable becomes a kanji that sounds the same and has a good meaning (ateji), with the katakana reading and meanings below. Style the ink with colour, an outline, a shadow or glow, 3D depth, size, font and vertical writing.",
+    source: nameKanjiSource,
+    Demo: NameKanjiDemo,
+    Thumb: NameKanjiThumb,
+    usage: `import { NameKanji, toKanji } from "@/components/kami/name-kanji";
+
+export function Profile() {
+  return <NameKanji defaultName="Naruto" defaultStyle={{ color: "#fff", shadow: "#ff7a00", blur: 12, depth: 1, shadowX: 0, shadowY: 0 }} />;
+}
+
+// Or just the conversion:
+toKanji("Naruto"); // [{ kanji: "凪", kana: "ナ", meaning: "calm", romaji: "na" }, ...]`,
+    props: [
+      { name: "defaultName", type: "string", default: '"Shreyash"', description: "Starting name." },
+      { name: "defaultStyle", type: "Partial<KanjiStyle>", description: "Starting look: color, stroke, strokeWidth, shadow, shadowX, shadowY, blur, depth, size, font, vertical." },
+      { name: "hideControls", type: "boolean", default: "false", description: "Show only the name field and the result." },
+      { name: "onChange", type: "({ name, chars, style }) => void", description: "Called when the name or style changes." },
+      { name: "className", type: "string", description: "Classes for the wrapper." },
+    ],
+    notes: [
+      "The spelling is converted to Japanese sounds first (l → r, v → b, th → s, lone consonants get a vowel), so the kanji follow how the name sounds, not how it's spelled.",
+      "These are sound-based ateji for fun, not an official translation of your name.",
+      "Depth stacks shadow layers along the X/Y offset. Set depth to 1, offset to 0 and add blur for a glow.",
+      "Plain CSS text-shadow and -webkit-text-stroke, so there are no dependencies.",
     ],
   },
   {
