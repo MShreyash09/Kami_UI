@@ -183,6 +183,7 @@ export function NameKanji({ defaultName = "Shreyash", defaultStyle, hideControls
       <input
         id={id}
         value={name}
+        aria-describedby={`${id}-note`}
         maxLength={24}
         placeholder="Type your name"
         onChange={(e) => {
@@ -191,6 +192,9 @@ export function NameKanji({ defaultName = "Shreyash", defaultStyle, hideControls
         }}
         className="w-full rounded-xl border border-current/20 bg-transparent px-4 py-3 text-center text-lg outline-none focus:border-current/60"
       />
+      <p id={`${id}-note`} className="-mt-4 text-center text-sm leading-relaxed opacity-80">
+        Creative kanji based on approximate sounds. A reading can have several spellings, and this result may differ from an established name or word.
+      </p>
 
       <figure className="flex min-h-48 flex-col items-center justify-center gap-4 overflow-x-auto py-4">
         <div lang="ja" aria-label={chars.map((c) => c.kanji).join("")} style={textStyle(style)} className="whitespace-nowrap">

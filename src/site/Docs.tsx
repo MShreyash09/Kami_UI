@@ -78,6 +78,8 @@ const jump = (t: string) => document.getElementById(sectionId(t))?.scrollIntoVie
 function ComponentPage({ e }: { e: Entry }) {
   const cmd = `npx shadcn@latest add ${location.origin}/r/${e.slug}.json`;
   const Demo = e.Demo!;
+  const [transition, setTransition] = useState(true);
+  const usage = e.usageFor?.(transition) ?? e.usage;
   const i = entries.indexOf(e);
   const prev = entries[i - 1];
   const next = entries[i + 1];
@@ -114,7 +116,7 @@ function ComponentPage({ e }: { e: Entry }) {
                   <span aria-hidden className="pointer-events-none absolute right-3 top-3 font-jp text-lg font-extrabold text-paper/15 [writing-mode:vertical-rl]">
                     {e.jp}
                   </span>
-                  <Demo />
+                  <Demo transition={transition} setTransition={setTransition} />
                 </div>
               ),
             },
@@ -149,11 +151,11 @@ function ComponentPage({ e }: { e: Entry }) {
       </Section>
 
       <Section title={AGENT_CONTEXT}>
-        <AgentContext entry={e} />
+        <AgentContext entry={{ ...e, usage }} />
       </Section>
 
       <Section title="Usage">
-        <CodeBlock code={e.usage!} maxH={false} />
+        <CodeBlock code={usage!} maxH={false} />
       </Section>
 
       <Section title="Props">

@@ -13,6 +13,8 @@ export interface BreathingToggleProps {
   onThemeChange: (theme: Theme) => void;
   /** Playback speed multiplier. 2 = twice as fast. */
   speed?: number;
+  /** Play the full-screen technique when switching. false switches the theme instantly. */
+  transition?: boolean;
   className?: string;
 }
 
@@ -26,7 +28,7 @@ const SUN_FLAMES = ["#c1121f", "#ff5a1f", "#ffb020"];
 const MOON_FLAMES = ["#12041f", "#4b1580", "#9d6bdf"];
 
 /** A theme toggle in two breathing styles: Sun Breathing (日の呼吸) burns in the light, Moon Breathing (月の呼吸) slashes in the dark. */
-export function BreathingToggle({ theme, onThemeChange, speed = 1, className = "" }: BreathingToggleProps) {
+export function BreathingToggle({ theme, onThemeChange, speed = 1, transition = true, className = "" }: BreathingToggleProps) {
   const reduce = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -52,7 +54,7 @@ export function BreathingToggle({ theme, onThemeChange, speed = 1, className = "
   const toggle = () => {
     const to: Theme = theme === "dark" ? "light" : "dark";
     if (cast) return;
-    if (reduce || !btn.current) return onThemeChange(to);
+    if (reduce || !transition || !btn.current) return onThemeChange(to);
     const b = btn.current.getBoundingClientRect();
     setCast({ to, x: b.left + b.width / 2, y: b.top + b.height / 2, phase: "charge" });
     const at = (ms: number, fn: () => void) => timers.current.push(setTimeout(fn, ms / speed));

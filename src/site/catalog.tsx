@@ -50,10 +50,12 @@ export interface Entry {
   source?: string;
   deps?: string[];
   usage?: string;
+  /** Usage that follows the demo's transition switch. Overrides usage on the docs page and in the agent prompt. */
+  usageFor?: (transition: boolean) => string;
   props?: Prop[];
   notes?: string[];
   credit?: string;
-  Demo?: ComponentType;
+  Demo?: ComponentType<DemoProps>;
   Thumb?: ComponentType;
   /** Full-screen transition the voice dock can cast. */
   Comp?: TransitionComp;
@@ -61,6 +63,28 @@ export interface Entry {
   say?: string;
   /** Everything the recogniser might hear for it. */
   phrases?: string[];
+}
+
+/** The docs page owns the toggles' transition switch so Usage and the agent prompt can follow it. Other demos ignore these. */
+export type DemoProps = { transition: boolean; setTransition: (v: boolean) => void };
+
+function toggleUsage(comp: string, file: string, transition: boolean) {
+  return `import { useEffect, useState } from "react";
+import { ${comp}, type Theme } from "@/components/kami/${file}";
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>("light");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  ${transition
+    ? `// Pass transition={false} to switch instantly, without the full-screen technique.
+  return <${comp} theme={theme} onThemeChange={setTheme} />;`
+    : `// Remove transition={false} to bring back the full-screen technique.
+  return <${comp} theme={theme} onThemeChange={setTheme} transition={false} />;`}
+}`;
 }
 
 export type TransitionComp = ComponentType<{
@@ -135,7 +159,17 @@ function SharinganThumb() {
   );
 }
 
-function ToggleDemo() {
+/** On/off for the toggles' full-screen transition. */
+function TransitionSwitch({ on, set }: { on: boolean; set: (v: boolean) => void }) {
+  return (
+    <label className="flex cursor-pointer items-center gap-2 text-xs text-mute">
+      <input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} className="accent-current" />
+      Screen transition when switching
+    </label>
+  );
+}
+
+function ToggleDemo({ transition, setTransition }: DemoProps) {
   const [theme, setTheme] = useState<Theme>("light");
   const dark = theme === "dark";
   return (
@@ -148,9 +182,10 @@ function ToggleDemo() {
           <p className="font-mono text-xs uppercase tracking-[0.3em] opacity-60">{dark ? "夜 · dark mode" : "昼 · light mode"}</p>
           <p className="mt-2 text-2xl font-bold">{dark ? "Rasengan to light it up." : "Chidori to cut the lights."}</p>
         </div>
-        <RasenganChidoriToggle theme={theme} onThemeChange={setTheme} />
+        <RasenganChidoriToggle theme={theme} onThemeChange={setTheme} transition={transition} />
       </div>
-      <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>
+      <TransitionSwitch on={transition} set={setTransition} />
+      {transition && <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>}
     </div>
   );
 }
@@ -462,7 +497,7 @@ function CometThumb() {
   return <CometCompare before={<CityScene />} after={<CountryScene />} initial={45} className="h-full w-full rounded-none" />;
 }
 
-function BreathingDemo() {
+function BreathingDemo({ transition, setTransition }: DemoProps) {
   const [theme, setTheme] = useState<Theme>("light");
   const dark = theme === "dark";
   return (
@@ -475,9 +510,10 @@ function BreathingDemo() {
           <p className="font-mono text-xs uppercase tracking-[0.3em] opacity-60">{dark ? "月の呼吸 · Moon Breathing" : "日の呼吸 · Sun Breathing"}</p>
           <p className="mt-2 text-2xl font-bold">{dark ? "The night is mine." : "Burn bright."}</p>
         </div>
-        <BreathingToggle theme={theme} onThemeChange={setTheme} />
+        <BreathingToggle theme={theme} onThemeChange={setTheme} transition={transition} />
       </div>
-      <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>
+      <TransitionSwitch on={transition} set={setTransition} />
+      {transition && <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>}
     </div>
   );
 }
@@ -875,22 +911,13 @@ export function FlipFooter() {
     deps: ["motion"],
     Demo: ToggleDemo,
     Thumb: ToggleThumb,
-    usage: `import { useEffect, useState } from "react";
-import { RasenganChidoriToggle, type Theme } from "@/components/kami/rasengan-chidori-toggle";
-
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
-  return <RasenganChidoriToggle theme={theme} onThemeChange={setTheme} />;
-}`,
+    usage: toggleUsage("RasenganChidoriToggle", "rasengan-chidori-toggle", true),
+    usageFor: (transition) => toggleUsage("RasenganChidoriToggle", "rasengan-chidori-toggle", transition),
     props: [
       { name: "theme", type: '"light" | "dark"', description: "The current theme. The knob shows a Rasengan on the left in light mode and Black Chidori on the right in dark mode." },
       { name: "onThemeChange", type: "(theme: Theme) => void", description: "Fires once, while the screen is fully covered. Apply the new theme here." },
       { name: "speed", type: "number", default: "1", description: "Playback multiplier. 2 is twice as fast." },
+      { name: "transition", type: "boolean", default: "true", description: "Play the full-screen technique when switching. false switches the theme instantly; the button still animates." },
       { name: "rasenganColor", type: "string", default: '"#4cc9ff"', description: "Chakra colour of the Rasengan." },
       { name: "chidoriColor", type: "string", default: '"#9d4dff"', description: "Glow around the black lightning." },
       { name: "className", type: "string", description: "Extra classes for the switch." },
@@ -999,22 +1026,13 @@ export function Redesign() {
     deps: ["motion"],
     Demo: BreathingDemo,
     Thumb: BreathingThumb,
-    usage: `import { useEffect, useState } from "react";
-import { BreathingToggle, type Theme } from "@/components/kami/breathing-toggle";
-
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
-  return <BreathingToggle theme={theme} onThemeChange={setTheme} />;
-}`,
+    usage: toggleUsage("BreathingToggle", "breathing-toggle", true),
+    usageFor: (transition) => toggleUsage("BreathingToggle", "breathing-toggle", transition),
     props: [
       { name: "theme", type: '"light" | "dark"', description: "The current theme. Light shows the sun in a ring of red flame; dark shows the moon under dark flames." },
       { name: "onThemeChange", type: "(theme: Theme) => void", description: "Fires once, while the screen is fully covered. Apply the new theme here." },
       { name: "speed", type: "number", default: "1", description: "Playback multiplier. 2 is twice as fast." },
+      { name: "transition", type: "boolean", default: "true", description: "Play the full-screen technique when switching. false switches the theme instantly; the button still animates." },
       { name: "className", type: "string", description: "Extra classes for the button." },
     ],
     notes: [
@@ -1244,7 +1262,7 @@ export function SectionTitle() {
     jp: "当て字",
     category: "Text",
     description:
-      "Type a name and see it written in kanji. Each syllable becomes a kanji that sounds the same and has a good meaning (ateji), with the katakana reading and meanings below. Style the ink with colour, an outline, a shadow or glow, 3D depth, size, font and vertical writing.",
+      "Create kanji artwork from a Latin-letter name using approximate sounds. See the suggested katakana and individual character meanings, then style the result with colour, outlines, shadows, or vertical writing.",
     source: nameKanjiSource,
     Demo: NameKanjiDemo,
     Thumb: NameKanjiThumb,
@@ -1264,8 +1282,8 @@ toKanji("Naruto"); // [{ kanji: "凪", kana: "ナ", meaning: "calm", romaji: "na
       { name: "className", type: "string", description: "Classes for the wrapper." },
     ],
     notes: [
-      "The spelling is converted to Japanese sounds first (l → r, v → b, th → s, lone consonants get a vowel), so the kanji follow how the name sounds, not how it's spelled.",
-      "These are sound-based ateji for fun, not an official translation of your name.",
+      "The generator estimates pronunciation from the Latin spelling and uses the same character mapping for the same input.",
+      "A single reading can have multiple kanji spellings. For example, Kami UI's logo uses 神 for kami (deity), while the creative mapping gives 華美. Use a dictionary or the name owner's spelling when accuracy matters.",
       "Depth stacks shadow layers along the X/Y offset. Set depth to 1, offset to 0 and add blur for a glow.",
       "Plain CSS text-shadow and -webkit-text-stroke, so there are no dependencies.",
     ],

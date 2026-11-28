@@ -99,9 +99,8 @@ function Roster() {
               key={c}
               onClick={() => setCat(c)}
               aria-pressed={cat === c}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition ${
-                cat === c ? "border-edge bg-paper text-ink" : "border-line text-mute hover:border-sakura/60 hover:text-paper"
-              }`}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition ${cat === c ? "border-edge bg-paper text-ink" : "border-line text-mute hover:border-sakura/60 hover:text-paper"
+                }`}
             >
               {c}
             </button>

@@ -13,6 +13,8 @@ export interface RasenganChidoriToggleProps {
   onThemeChange: (theme: Theme) => void;
   /** Playback speed multiplier. 2 = twice as fast. */
   speed?: number;
+  /** Play the full-screen technique when switching. false switches the theme instantly. */
+  transition?: boolean;
   /** Rasengan chakra colour (dark → light). */
   rasenganColor?: string;
   /** Black Chidori glow colour (light → dark). */
@@ -31,6 +33,7 @@ export function RasenganChidoriToggle({
   theme,
   onThemeChange,
   speed = 1,
+  transition = true,
   rasenganColor = "#4cc9ff",
   chidoriColor = "#9d4dff",
   className = "",
@@ -60,7 +63,7 @@ export function RasenganChidoriToggle({
   const toggle = () => {
     const to: Theme = theme === "dark" ? "light" : "dark";
     if (cast) return;
-    if (reduce || !btn.current) return onThemeChange(to);
+    if (reduce || !transition || !btn.current) return onThemeChange(to);
 
     // Burst from where the knob lands: right end for dark, left end for light.
     const b = btn.current.getBoundingClientRect();
@@ -343,11 +346,15 @@ export function ChidoriOrb({ color = "#9d4dff", className = "" }: { color?: stri
 
 function Spin({ dur, reverse, children }: { dur: number; reverse?: boolean; children: ReactNode }) {
   return (
-    <motion.g animate={{ rotate: reverse ? -360 : 360 }} transition={{ duration: dur, repeat: Infinity, ease: "linear" }}>
+    // CSS, not motion: a parent <AnimatePresence initial={false}> would freeze a motion loop on first mount.
+    <g
+      className="animate-spin"
+      style={{ transformBox: "fill-box", transformOrigin: "center", animationDuration: `${dur}s`, animationDirection: reverse ? "reverse" : "normal" }}
+    >
       {/* Invisible bounds keep the rotation centred on 0,0. */}
       <circle r="48" fill="none" />
       {children}
-    </motion.g>
+    </g>
   );
 }
 
@@ -356,6 +363,7 @@ export function Rasengan({ color = "#4cc9ff", className = "" }: { color?: string
   const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="-50 -50 100 100" className={className} style={{ overflow: "visible" }} aria-hidden>
+      <style>{"@keyframes rasengan-dash{to{stroke-dashoffset:-100}}"}</style>
       <defs>
         <radialGradient id={`core-${id}`}>
           <stop offset="0%" stopColor="#fff" />
@@ -398,7 +406,7 @@ export function Rasengan({ color = "#4cc9ff", className = "" }: { color?: string
       {/* Wind rings: dashes racing round tilted orbits */}
       {[0, 60, 120].map((a, i) => (
         <g key={a} transform={`rotate(${a})`}>
-          <motion.ellipse
+          <ellipse
             rx="46"
             ry="13"
             fill="none"
@@ -407,8 +415,7 @@ export function Rasengan({ color = "#4cc9ff", className = "" }: { color?: string
             strokeLinecap="round"
             pathLength={100}
             strokeDasharray="28 72"
-            animate={{ strokeDashoffset: [0, -100] }}
-            transition={{ duration: 0.45 + i * 0.1, repeat: Infinity, ease: "linear" }}
+            style={{ animation: `rasengan-dash ${0.45 + i * 0.1}s linear infinite` }}
           />
         </g>
       ))}
