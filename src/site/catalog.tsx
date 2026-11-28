@@ -658,7 +658,6 @@ function YinYangThumb() {
 
 function LanyardDemo() {
   // Everything stays in this tab's memory: the photo is read and cropped locally, nothing is uploaded or saved.
-  // ponytail: old photo blob URLs aren't revoked; the browser frees them when the tab closes.
   const [name, setName] = useState("Shreyash");
   const [title, setTitle] = useState("Frontend Hunter");
   const [license, setLicense] = useState("No. 405");
