@@ -30,6 +30,8 @@ import { CometCompare } from "../registry/comet-compare";
 import cometSource from "../registry/comet-compare.tsx?raw";
 import { BreathingToggle, SunEmblem, MoonEmblem } from "../registry/breathing-toggle";
 import breathingSource from "../registry/breathing-toggle.tsx?raw";
+import { YinYangToggle, YinYang } from "../registry/yin-yang-toggle";
+import yinYangSource from "../registry/yin-yang-toggle.tsx?raw";
 import { HunterLanyard } from "../registry/hunter-lanyard";
 import lanyardSource from "../registry/hunter-lanyard.tsx?raw";
 import { MicIcon, toggleVoice } from "./VoiceDock";
@@ -525,6 +527,37 @@ function BreathingThumb() {
       <MoonEmblem className="size-28 transition-transform duration-700 group-hover:scale-110" />
       <span className="absolute left-4 top-3 font-jp text-xl font-extrabold text-[#c1121f]">日の呼吸</span>
       <span className="absolute bottom-3 right-4 font-jp text-xl font-extrabold text-[#d9b8ff]">月の呼吸</span>
+    </div>
+  );
+}
+
+function YinYangDemo({ transition, setTransition }: DemoProps) {
+  const [theme, setTheme] = useState<Theme>("light");
+  const dark = theme === "dark";
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <div
+        className="flex w-full max-w-sm items-center justify-between gap-4 rounded-2xl border p-6"
+        style={dark ? { background: "#0b0a10", color: "#f6f1e6", borderColor: "#2c2838" } : { background: "#f6f1e6", color: "#0b0a10", borderColor: "#ddd3c0" }}
+      >
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] opacity-60">{dark ? "陰 · Yin" : "陽 · Yang"}</p>
+          <p className="mt-2 text-2xl font-bold">{dark ? "Rest in the dark." : "Rise with the light."}</p>
+        </div>
+        <YinYangToggle theme={theme} onThemeChange={setTheme} transition={transition} />
+      </div>
+      <TransitionSwitch on={transition} set={setTransition} />
+      {transition && <p className="text-xs text-mute">Click anywhere or press Esc to skip.</p>}
+    </div>
+  );
+}
+
+function YinYangThumb() {
+  return (
+    <div className="relative flex h-full items-center justify-center overflow-hidden bg-[linear-gradient(115deg,#f6f1e6_50%,#0b0a10_50%)]">
+      <YinYang className="size-36 transition-transform duration-700 group-hover:rotate-180" />
+      <span className="absolute left-4 top-3 font-jp text-xl font-extrabold text-[#0b0a10]">陽</span>
+      <span className="absolute bottom-3 right-4 font-jp text-xl font-extrabold text-[#f6f1e6]">陰</span>
     </div>
   );
 }
@@ -1043,6 +1076,35 @@ export function Redesign() {
     ],
     credit:
       "A fan tribute to Sun Breathing (Hinokami Kagura) and Moon Breathing from Demon Slayer by Koyoharu Gotouge. The artwork is original. Not affiliated with the series or its owners.",
+  },
+  {
+    slug: "yin-yang-toggle",
+    name: "Yin Yang Toggle",
+    jp: "陰陽",
+    category: "Inputs",
+    description:
+      "A light and dark mode button drawn as a yin-yang of two coiled dragons inside a ring of curling flame. Each switch turns it half a revolution. With the transition on, the symbol spins out of the button until it fills the screen, then the new theme floods in from the centre under a 陰 or 陽.",
+    source: yinYangSource,
+    deps: ["motion"],
+    Demo: YinYangDemo,
+    Thumb: YinYangThumb,
+    usage: toggleUsage("YinYangToggle", "yin-yang-toggle", true),
+    usageFor: (transition) => toggleUsage("YinYangToggle", "yin-yang-toggle", transition),
+    props: [
+      { name: "theme", type: '"light" | "dark"', description: "The current theme. The symbol turns half a revolution each time it changes." },
+      { name: "onThemeChange", type: "(theme: Theme) => void", description: "Fires once, while the screen is fully covered. Apply the new theme here." },
+      { name: "speed", type: "number", default: "1", description: "Playback multiplier. 2 is twice as fast." },
+      { name: "transition", type: "boolean", default: "true", description: "Play the full-screen technique when switching. false switches the theme instantly; the button still turns." },
+      { name: "darkColor", type: "string", default: '"#0b0a10"', description: "Yin: the dark half, and the screen colour when switching to dark." },
+      { name: "lightColor", type: "string", default: '"#f6f1e6"', description: "Yang: the light half, and the screen colour when switching to light." },
+      { name: "className", type: "string", description: "Extra classes for the button." },
+    ],
+    notes: [
+      "Set darkColor and lightColor to your page backgrounds so the flood lands on exactly the colour your theme shows.",
+      "Respects prefers-reduced-motion: the theme switches instantly and the symbol doesn't spin.",
+      "Click anywhere or press Escape to skip. onThemeChange still fires exactly once.",
+      "It renders as role=\"switch\" with aria-checked. YinYang is exported if you want the artwork on its own.",
+    ],
   },
   {
     slug: "hunter-lanyard",

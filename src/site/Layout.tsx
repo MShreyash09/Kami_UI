@@ -1,5 +1,6 @@
-import { useRef, useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { entries } from "./catalog";
+import { Scenery } from "./Scenery";
 import { RasenganChidoriToggle, type Theme } from "../registry/rasengan-chidori-toggle";
 
 export const REPO = "https://github.com/MShreyash09/anime-component-library";
@@ -80,7 +81,7 @@ function MenuButton({ slug }: { slug?: string }) {
       <button
         onClick={() => ref.current?.showModal()}
         aria-label="Open menu"
-        className="grid size-10 place-items-center rounded-lg border border-line text-paper transition hover:border-sakura/60 lg:hidden"
+        className="grid size-10 place-items-center rounded-lg border border-white/25 text-white transition hover:border-sakura/70 lg:hidden"
       >
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
           <path d="M4 7h16M4 12h16M4 17h10" />
@@ -111,20 +112,47 @@ function MenuButton({ slug }: { slug?: string }) {
   );
 }
 
-export function Header({ slug, docs }: { slug?: string; docs?: boolean }) {
-  const link = "rounded-lg px-3 py-1.5 transition hover:bg-ink-3 hover:text-paper";
+/** The logo as the engraved metal plate of a ninja forehead protector. */
+function Plate() {
+  const rivet = "absolute size-1.5 rounded-full bg-[radial-gradient(circle_at_35%_35%,#fff,#7a828d_60%,#3d434b)]";
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-3 px-4 sm:px-6">
-        <Logo />
-        <nav className="ml-6 hidden items-center gap-1 text-sm text-mute md:flex">
-          <a href="#/components" className={`${link} ${docs ? "text-paper" : ""}`}>Components</a>
-          <a href={REPO} target="_blank" rel="noreferrer" className={link}>GitHub</a>
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <ThemeButton />
-          <MenuButton slug={slug} />
+    <a href="#/" aria-label="Kami UI home" className="hb-plate relative flex h-11 shrink-0 items-center gap-2 rounded-md px-5">
+      {["left-1.5 top-1.5", "right-1.5 top-1.5", "left-1.5 bottom-1.5", "right-1.5 bottom-1.5"].map((p) => (
+        <span key={p} aria-hidden className={`${rivet} ${p}`} />
+      ))}
+      <span className="hb-engrave font-jp text-2xl font-extrabold leading-none">神</span>
+      <span className="hb-engrave font-display text-lg font-extrabold tracking-tight">Kami UI</span>
+    </a>
+  );
+}
+
+// Inspired by a ninja forehead protector: a stitched cloth band with a metal plate and loose tails.
+export function Header({ slug, docs }: { slug?: string; docs?: boolean }) {
+  const link = "relative px-3 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-white/65 transition hover:text-white";
+  const stitch = "pointer-events-none absolute inset-x-0 border-t border-dashed border-white/20";
+  return (
+    <header className="sticky top-0 z-50">
+      <div className="hb-cloth relative h-16 border-y-2 border-black/50 shadow-[0_8px_20px_-10px_rgb(0_0_0/.6)]">
+        <span aria-hidden className={`${stitch} top-1`} />
+        <span aria-hidden className={`${stitch} bottom-1`} />
+        <div className="mx-auto flex h-full max-w-[1400px] items-center gap-3 px-4 sm:px-6">
+          <Plate />
+          <nav className="ml-4 hidden items-center gap-1 md:flex">
+            <a href="#/components" aria-current={docs ? "page" : undefined} className={`${link} ${docs ? "text-white after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-sakura" : ""}`}>
+              Components
+            </a>
+            <a href={REPO} target="_blank" rel="noreferrer" className={link}>GitHub</a>
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeButton />
+            <MenuButton slug={slug} />
+          </div>
         </div>
+      </div>
+      {/* The knot's loose tails */}
+      <div aria-hidden className="pointer-events-none absolute right-8 top-full flex gap-1 sm:right-14">
+        <span className="hb-cloth hb-tail block h-9 w-3 rounded-b-sm" style={{ "--r": "10deg" } as CSSProperties} />
+        <span className="hb-cloth hb-tail block h-12 w-3 rounded-b-sm" style={{ "--r": "-4deg", animationDelay: "-1.3s" } as CSSProperties} />
       </div>
     </header>
   );
@@ -132,8 +160,8 @@ export function Header({ slug, docs }: { slug?: string; docs?: boolean }) {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-4 py-10 text-sm text-mute sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className="relative mt-24 overflow-hidden text-sm text-mute">
+      <div className="relative z-10 mx-auto flex max-w-[1400px] flex-col gap-6 px-4 pt-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div className="flex flex-col gap-2">
           <Logo />
           <p>Free, open-source anime components for React. MIT licensed.</p>
@@ -141,9 +169,10 @@ export function Footer() {
         <div className="flex items-center gap-5">
           <a href="#/components" className="hover:text-paper">Components</a>
           <a href={REPO} target="_blank" rel="noreferrer" className="hover:text-paper">GitHub</a>
-          <span className="font-jp text-base text-paper/60">神の領域へ。</span>
         </div>
       </div>
+      <Scenery />
+      <p className="absolute inset-x-0 bottom-4 z-10 text-center font-jp text-base text-white/85 [text-shadow:0_1px_6px_rgb(0_0_0/.6)]">神の領域へ。</p>
     </footer>
   );
 }

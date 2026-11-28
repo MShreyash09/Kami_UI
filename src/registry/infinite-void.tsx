@@ -40,7 +40,7 @@ export function InfiniteVoid({
   onComplete,
   callout = "Domain Expansion",
   sigil = "無量空処",
-  sigilLabel = "Unlimited Void",
+  sigilLabel = "Infinite Void",
   emblem,
   audioSrc,
   speed = 1,
@@ -91,7 +91,7 @@ export function InfiniteVoid({
       });
       if (audioSrc) {
         audio = new Audio(audioSrc);
-        audio.play().catch(() => {});
+        audio.play().catch(() => { });
       }
     }
     return () => {
