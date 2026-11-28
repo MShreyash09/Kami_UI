@@ -19,6 +19,8 @@ Kami UI is a free, open-source collection of animated React components inspired 
 | **Kanji Stamp** 判子 | Text | — | A hanko seal thuds onto the page and an episode title wipes in beside it. |
 | **Aura Button** 霊圧 | Inputs | — | A Shadow Monarch button: purple shadow smoke on hover, surges while held, bursts with "ARISE" when full. |
 | **Speech Bubble** 吹き出し | Text | — | Speech, thought and shout bubbles that pop in and type their line. |
+| **Enten Loader** 淵天 | Feedback | — | A katana is drawn partway and three goldfish circle it while the page loads, then it snaps shut and the fish dart off. |
+| **Shuriken Loader** 手裏剣 | Feedback | — | A steel shuriken spins until the page loads, then is thrown off screen as the cover fades. |
 | **Scroll Loader** 巻物 | Feedback | — | A lazy-loading skeleton: a shinobi scroll unrolls, ink is brushed where content will go, and the content wipes in. |
 | **Comet Compare** 彗星 | Media | — | A before/after slider: a beam of light divides two images while a comet splits across the twilight sky. |
 | **Breathing Toggle** 日月の呼吸 | Inputs | — | A light/dark button: a sun in a ring of red flame bursts into daylight, Moon Breathing slashes the screen into night. |
@@ -35,7 +37,7 @@ Every component is a shadcn registry item. In a project with [shadcn/ui](https:/
 npx shadcn@latest add https://<your-kami-domain>/r/bankai-transition.json
 ```
 
-Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `yin-yang-toggle`, `hunter-lanyard` or `voice-command`. The file lands in `components/kami/`.
+Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `enten-loader`, `shuriken-loader`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `yin-yang-toggle`, `hunter-lanyard` or `voice-command`. The file lands in `components/kami/`.
 
 **Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 
@@ -131,6 +133,7 @@ Kami UI is an unofficial fan tribute. The components are inspired by:
 - **Solo Leveling** by Chugong: Sung Jin-Woo's shadow aura
 - **Hunter × Hunter** by Yoshihiro Togashi: the Hunter License
 - **Naruto** by Masashi Kishimoto: the Mangekyō Sharingan, the Rasengan and Black Chidori
+- **Kagurabachi** by Takeru Hokazono: Chihiro Rokuhira's sword Enten and its goldfish
 
 All artwork in this repo is original SVG, and no audio, images or footage from these series are included. Kami UI is not affiliated with or endorsed by the creators, publishers or studios. Character names, techniques and series titles belong to their respective owners.
 

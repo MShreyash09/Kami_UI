@@ -25,6 +25,10 @@ import auraSource from "../registry/aura-button.tsx?raw";
 import { SpeechBubble } from "../registry/speech-bubble";
 import bubbleSource from "../registry/speech-bubble.tsx?raw";
 import { ScrollLoader } from "../registry/scroll-loader";
+import { ShurikenLoader, Shuriken } from "../registry/shuriken-loader";
+import shurikenSource from "../registry/shuriken-loader.tsx?raw";
+import { EntenLoader, Enten } from "../registry/enten-loader";
+import entenSource from "../registry/enten-loader.tsx?raw";
 import scrollSource from "../registry/scroll-loader.tsx?raw";
 import { CometCompare } from "../registry/comet-compare";
 import cometSource from "../registry/comet-compare.tsx?raw";
@@ -408,6 +412,96 @@ function ScrollDemo() {
           Load and fail
         </button>
       </div>
+    </div>
+  );
+}
+
+function ShurikenDemo() {
+  const [page, setPage] = useState(false);
+  const [card, setCard] = useState(true);
+  // The card starts out loading, so the preview lands on its content.
+  useEffect(() => {
+    const t = setTimeout(() => setCard(false), 2000);
+    return () => clearTimeout(t);
+  }, []);
+  const run = (set: (v: boolean) => void) => {
+    set(true);
+    setTimeout(() => set(false), 2500);
+  };
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <div className="grid h-40 w-full max-w-sm place-items-center rounded-2xl border border-line bg-[#0b0a10] p-6 text-[#f6f1e6]">
+        <ShurikenLoader loading={card} fullScreen={false} size={56}>
+          <div className="text-center">
+            <p className="font-jp text-2xl font-extrabold">任務完了</p>
+            <p className="mt-1 text-sm opacity-70">Mission data loaded.</p>
+          </div>
+        </ShurikenLoader>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <button onClick={() => run(setCard)} className="rounded-full border border-line px-4 py-2 text-sm hover:border-sakura/60">
+          Reload the card
+        </button>
+        <button onClick={() => run(setPage)} className="rounded-full bg-sakura px-4 py-2 text-sm font-semibold text-white">
+          Simulate a page load
+        </button>
+      </div>
+      <ShurikenLoader loading={page} />
+    </div>
+  );
+}
+
+function EntenDemo() {
+  const [page, setPage] = useState(false);
+  const [card, setCard] = useState(true);
+  // The card starts out loading and finishes on its own, so the preview plays the whole sequence.
+  useEffect(() => {
+    const t = setTimeout(() => setCard(false), 4000);
+    return () => clearTimeout(t);
+  }, []);
+  const run = (set: (v: boolean) => void) => {
+    set(true);
+    setTimeout(() => set(false), 4000);
+  };
+  return (
+    <div className="flex w-full flex-col items-center gap-6">
+      <div className="grid min-h-80 w-full max-w-sm place-items-center rounded-2xl border border-line bg-[#0b0a10] p-6 text-[#e9e3d6]">
+        <EntenLoader loading={card} fullScreen={false} size={250}>
+          <div className="text-center">
+            <p className="font-jp text-3xl font-extrabold text-[#e3352b]">淵天</p>
+            <p className="mt-1 text-sm opacity-70">Ready.</p>
+          </div>
+        </EntenLoader>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <button onClick={() => run(setCard)} className="rounded-full border border-line px-4 py-2 text-sm hover:border-sakura/60">
+          Replay in the card
+        </button>
+        <button onClick={() => run(setPage)} className="rounded-full bg-sakura px-4 py-2 text-sm font-semibold text-white">
+          Simulate a page load
+        </button>
+      </div>
+      <EntenLoader loading={page} />
+    </div>
+  );
+}
+
+function EntenThumb() {
+  return (
+    <div className="relative flex h-full items-center justify-center overflow-hidden bg-[#0b0a10]">
+      <Enten className="h-[92%] transition-transform duration-700 group-hover:scale-105" />
+      <span className="absolute left-4 top-3 font-jp text-xl font-extrabold text-[#e3352b] [writing-mode:vertical-rl]">淵天</span>
+    </div>
+  );
+}
+
+function ShurikenThumb() {
+  return (
+    <div className="relative flex h-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#2a2440,#0b0a10_70%)] text-[#cfd6e0]">
+      <div className="size-32 animate-spin [animation-duration:2.4s] group-hover:[animation-duration:.5s]">
+        <Shuriken trails className="size-full" />
+      </div>
+      <span className="absolute right-4 top-3 font-jp text-xl font-extrabold text-[#e0245e] [writing-mode:vertical-rl]">手裏剣</span>
     </div>
   );
 }
@@ -963,6 +1057,109 @@ export function FlipFooter() {
     ],
     credit:
       "A fan tribute to Naruto's Rasengan and Sasuke's Black Chidori from Naruto by Masashi Kishimoto. The artwork is original. Not affiliated with the series or its owners.",
+  },
+  {
+    slug: "enten-loader",
+    name: "Enten Loader",
+    jp: "淵天",
+    category: "Feedback",
+    description:
+      "A loader built round a katana. The sword appears sheathed, its blade slides out partway with a glint and black aura flickers up around it, then three goldfish (red, black and calico) swim in circles round it while your page loads. When loading ends the blade snaps shut with a flash, the fish dart off and the cover fades.",
+    source: entenSource,
+    deps: ["motion"],
+    Demo: EntenDemo,
+    Thumb: EntenThumb,
+    usage: `import { EntenLoader, Enten } from "@/components/kami/enten-loader";
+
+// Covers the screen until the page's load event, then snaps shut.
+export function App() {
+  return (
+    <>
+      <EntenLoader />
+      <Main />
+    </>
+  );
+}
+
+// Or drive it yourself, inline, swapping in content when it's ready.
+export function Gallery({ items }: { items?: Item[] }) {
+  return (
+    <EntenLoader loading={!items} fullScreen={false}>
+      {items && <Grid items={items} />}
+    </EntenLoader>
+  );
+}
+
+// The animated sword on its own, for a hero section or a 404 page.
+export const Hero = () => <Enten className="h-96" />;`,
+    props: [
+      { name: "loading", type: "boolean", description: "Show the loader while true. Leave it out to wait for the page's load event." },
+      { name: "fullScreen", type: "boolean", default: "true", description: "Cover the whole screen. false renders in place and swaps in children when done." },
+      { name: "children", type: "ReactNode", description: "Content shown once loading ends, when fullScreen is false." },
+      { name: "size", type: "number", default: "260", description: "Height of the artwork in px." },
+      { name: "minDuration", type: "number", default: "1800", description: "The draw and the goldfish always play for at least this long (ms), so a fast load still shows the whole sequence. 0 ends as soon as loading does." },
+      { name: "background", type: "string", default: '"#0b0a10"', description: "Full-screen backdrop. Match it to your page so the reveal is seamless." },
+      { name: "label", type: "string", default: '"Loading"', description: "Shown under the sword and announced to screen readers." },
+      { name: "className", type: "string", description: "Extra classes for the loader block." },
+    ],
+    notes: [
+      "Enten is exported on its own: it plays the appear and draw, then the fish circle for as long as it's mounted. Pass closing to snap it shut.",
+      "Mount the loader near the root, before your content. With no loading prop it checks document.readyState.",
+      "Renders as role=\"status\" with a live label, so screen readers hear that something is loading.",
+      "Respects prefers-reduced-motion: the sword shows drawn with the fish in place, nothing spins, and it fades out.",
+    ],
+    credit:
+      "A fan tribute to Enten, Chihiro Rokuhira's sword from Kagurabachi by Takeru Hokazono. The artwork is original. Not affiliated with the series or its owners.",
+  },
+  {
+    slug: "shuriken-loader",
+    name: "Shuriken Loader",
+    jp: "手裏剣",
+    category: "Feedback",
+    description:
+      "A steel shuriken spins with speed trails while your page loads, then is thrown off screen as the cover fades away. By default it waits for the page's load event. Pass loading to control it yourself, or use it inline to swap in your content when the data arrives.",
+    source: shurikenSource,
+    deps: ["motion"],
+    Demo: ShurikenDemo,
+    Thumb: ShurikenThumb,
+    usage: `import { ShurikenLoader } from "@/components/kami/shuriken-loader";
+
+// Covers the screen until the page's load event, then throws itself away.
+export function App() {
+  return (
+    <>
+      <ShurikenLoader />
+      <Main />
+    </>
+  );
+}
+
+// Or drive it yourself, inline, swapping in content when it's ready.
+export function Profile({ user }: { user?: User }) {
+  return (
+    <ShurikenLoader loading={!user} fullScreen={false}>
+      {user && <ProfileCard user={user} />}
+    </ShurikenLoader>
+  );
+}`,
+    props: [
+      { name: "loading", type: "boolean", description: "Show the loader while true. Leave it out to wait for the page's load event." },
+      { name: "fullScreen", type: "boolean", default: "true", description: "Cover the whole screen. false renders in place and swaps in children when done." },
+      { name: "children", type: "ReactNode", description: "Content shown once loading ends, when fullScreen is false." },
+      { name: "size", type: "number", default: "72", description: "Shuriken size in px." },
+      { name: "spin", type: "number", default: "0.6", description: "Seconds per turn." },
+      { name: "color", type: "string", default: '"#cfd6e0"', description: "Steel colour." },
+      { name: "accent", type: "string", default: '"#e0245e"', description: "Cord wrapped round the centre ring." },
+      { name: "background", type: "string", default: '"#0b0a10"', description: "Full-screen backdrop. Match it to your page so the reveal is seamless." },
+      { name: "label", type: "string", default: '"Loading"', description: "Shown under the shuriken and announced to screen readers." },
+      { name: "className", type: "string", description: "Extra classes for the spinner block." },
+    ],
+    notes: [
+      "Mount it near the root, before your content. With no loading prop it checks document.readyState, so it disappears straight away if the page has already loaded.",
+      "Renders as role=\"status\" with a live label, so screen readers hear that something is loading.",
+      "Respects prefers-reduced-motion: the shuriken holds still and fades out instead of being thrown.",
+      "Shuriken is exported if you want the artwork on its own. Its steel uses currentColor.",
+    ],
   },
   {
     slug: "scroll-loader",
