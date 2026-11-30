@@ -38,6 +38,8 @@ import { YinYangToggle, YinYang } from "../registry/yin-yang-toggle";
 import yinYangSource from "../registry/yin-yang-toggle.tsx?raw";
 import { HunterLanyard } from "../registry/hunter-lanyard";
 import lanyardSource from "../registry/hunter-lanyard.tsx?raw";
+import { NotFound } from "../registry/not-found";
+import notFoundSource from "../registry/not-found.tsx?raw";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
 export interface Prop {
@@ -307,6 +309,21 @@ function StampDemo() {
       <button onClick={() => setK((v) => v + 1)} className="rounded-full border border-line px-4 py-1.5 font-mono text-xs text-mute hover:text-paper">
         Stamp again
       </button>
+    </div>
+  );
+}
+
+function NotFoundDemo() {
+  return <NotFound fullScreen={false} homeHref="#/" />;
+}
+
+function NotFoundThumb() {
+  return (
+    // The real page, scaled down. inert keeps its link out of the tab order inside the card link.
+    <div inert className="h-full overflow-hidden">
+      <div className="h-[200%] w-[200%] origin-top-left scale-50">
+        <NotFound fullScreen={false} className="h-full !rounded-none" message="" />
+      </div>
     </div>
   );
 }
@@ -1636,6 +1653,41 @@ export function Portfolio() {
       "On phones, panels stack in one column with straight edges.",
       "Respects prefers-reduced-motion: panels appear without the scroll reveal.",
       "Linked panels get a coloured border on keyboard focus, and decorative layers are hidden from screen readers.",
+    ],
+  },
+  {
+    slug: "not-found",
+    name: "Not Found",
+    jp: "神隠し",
+    category: "Pages",
+    description:
+      "An anime 404 page. The page has been spirited away: a torii gate stands against a full moon in the zero, foxfire drifts and sakura petals fall.",
+    source: notFoundSource,
+    deps: ["motion"],
+    Demo: NotFoundDemo,
+    Thumb: NotFoundThumb,
+    usage: `// Next.js: save as app/not-found.tsx. Elsewhere, render it from your router's catch-all route.
+import { NotFound } from "@/components/kami/not-found";
+
+export default function Page() {
+  return <NotFound homeHref="/" />;
+}`,
+    props: [
+      { name: "code", type: "string", default: '"404"', description: 'Big error code. A "0" in it is drawn as the moon.' },
+      { name: "title", type: "string", default: '"This page was spirited away"', description: "Heading." },
+      { name: "message", type: "string", description: "Text under the heading." },
+      { name: "kanji", type: "string", default: '"神隠し"', description: "Vertical kanji down the side." },
+      { name: "homeHref", type: "string", default: '"/"', description: "Where the main button goes." },
+      { name: "homeLabel", type: "string", default: '"Return home"', description: "Main button text." },
+      { name: "children", type: "ReactNode", description: "Extra links or buttons next to the main one." },
+      { name: "fullScreen", type: "boolean", default: "true", description: "Fill the screen. false renders a card that fits its parent." },
+      { name: "accent", type: "string", default: '"#e5484d"', description: "Torii, button and kanji colour." },
+      { name: "className", type: "string", description: "Classes for the wrapper." },
+    ],
+    notes: [
+      "The component only draws the page. Sending an HTTP 404 status is up to your framework or host.",
+      "Respects prefers-reduced-motion: the scene stays still and petals are hidden.",
+      "The scene is decorative and hidden from screen readers, which hear the error code, heading and message.",
     ],
   },
   {

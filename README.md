@@ -26,6 +26,7 @@ Kami UI is a free, open-source collection of animated React components inspired 
 | **Breathing Toggle** 日月の呼吸 | Inputs | — | A light/dark button: a sun in a ring of red flame bursts into daylight, Moon Breathing slashes the screen into night. |
 | **Yin Yang Toggle** 陰陽 | Inputs | — | A light/dark button: a yin-yang of two dragons spins out to fill the screen and floods it with the new theme. |
 | **Hunter Lanyard** ハンター証 | Media | — | A Hunter License on a stretchy lanyard: drag, throw and flip it, with your name in Hunter-style script. |
+| **Not Found** 神隠し | Pages | — | An anime 404 page: a torii gate against a full moon, drifting foxfire and falling sakura. |
 | **Voice Command** 詠唱 | Utilities | — | `useVoiceCommands`: call your attacks out loud to trigger any component. No dependencies. |
 
 
@@ -37,7 +38,7 @@ Every component is a shadcn registry item. In a project with [shadcn/ui](https:/
 npx shadcn@latest add https://<your-kami-domain>/r/bankai-transition.json
 ```
 
-Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `enten-loader`, `shuriken-loader`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `yin-yang-toggle`, `hunter-lanyard` or `voice-command`. The file lands in `components/kami/`.
+Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `enten-loader`, `shuriken-loader`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `yin-yang-toggle`, `hunter-lanyard`, `not-found` or `voice-command`. The file lands in `components/kami/`.
 
 **Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 

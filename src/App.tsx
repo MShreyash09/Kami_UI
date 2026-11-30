@@ -4,6 +4,7 @@ import Docs from "./site/Docs";
 import { entries } from "./site/catalog";
 import { VoiceDock } from "./site/VoiceDock";
 import { flipTheme } from "./site/Layout";
+import { NotFound } from "./registry/not-found";
 
 function useHash() {
   const [hash, setHash] = useState(location.hash);
@@ -24,7 +25,10 @@ const spells = entries.filter((e) => e.Comp && e.phrases);
 
 export default function App() {
   const hash = useHash();
-  const slug = hash.match(/^#\/components\/?([\w-]*)/)?.[1];
+  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*))?$/);
+  const slug = route?.[1];
+  // Unknown path, unknown hash or unknown component.
+  const lost = location.pathname !== import.meta.env.BASE_URL || !route || (!!slug && !entries.some((e) => e.slug === slug));
 
   // One transition at a time, cast from a button or by voice. Each one flips the site under its cover.
   const [active, setActive] = useState<string | null>(null);
@@ -34,7 +38,13 @@ export default function App() {
   return (
     <>
       <div className="min-h-screen bg-ink">
-        {!slug ? (
+        {lost ? (
+          <NotFound homeHref={import.meta.env.BASE_URL}>
+            <a href={`${import.meta.env.BASE_URL}#/components`} className="rounded-lg border border-white/30 px-6 py-3 font-semibold hover:bg-white/10">
+              Browse components
+            </a>
+          </NotFound>
+        ) : !slug ? (
           <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} />
         ) : (
           <Docs slug={slug} />

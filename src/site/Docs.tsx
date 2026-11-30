@@ -219,21 +219,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function Docs({ slug }: { slug: string }) {
-  const e = entries.find((x) => x.slug === slug);
-  if (!e)
-    return (
-      <>
-        <Header docs />
-        <main className="mx-auto max-w-xl px-6 py-24 text-center">
-          <h1 className="font-display text-3xl font-extrabold">No component called “{slug}”</h1>
-          <p className="mt-3 text-mute">It may have been renamed. Browse the full roster instead.</p>
-          <a href="#/components" className="panel panel-lift mt-8 inline-block rounded-xl bg-sakura px-6 py-3 font-semibold text-white">
-            Browse components
-          </a>
-        </main>
-        <Footer />
-      </>
-    );
+  // App shows the 404 page for unknown slugs, so this always matches.
+  const e = entries.find((x) => x.slug === slug)!;
   return (
     <>
       <Header slug={e.slug} docs />
