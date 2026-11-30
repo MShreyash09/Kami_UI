@@ -42,6 +42,39 @@ Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-c
 
 **Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 
+## Make your own: Kami MCP
+
+Don't like a design? Ask your own AI agent to build a custom component in the Kami style. The Kami MCP gives it the style guide and every component's source; your agent does the creating, so you can attach reference images and describe it step by step.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http kami https://<your-kami-domain>/api/mcp
+```
+
+**Cursor** (`.cursor/mcp.json`) or **VS Code** (`.vscode/mcp.json`, use `"servers"` instead of `"mcpServers"`):
+
+```json
+{ "mcpServers": { "kami": { "url": "https://<your-kami-domain>/api/mcp" } } }
+```
+
+Then run the `create_kami_component` prompt (in Claude Code: `/mcp__kami__create_kami_component`), or just ask: *"Using Kami, make a progress bar shaped like a katana that…"* and attach your references.
+
+| Tool | What it does |
+|---|---|
+| `list_components` | Every component with a description. |
+| `get_component` | One component's full source and install command. |
+| `get_style_guide` | Kami's design, code and accessibility rules. |
+| `submit_component` | A pre-filled GitHub issue to submit your component for listing. |
+
+**Get it listed:** say you'd like to submit it, and your agent opens a pre-filled [submission issue](../../issues/new?template=component-submission.yml). Add a screen recording; every submission is reviewed first. Share the recording with **#kamiui** too.
+
+**Only want to browse and install?** Kami is a shadcn registry, so shadcn's own MCP (`npx shadcn@latest mcp init`) works with it. Add this to your `components.json`:
+
+```json
+{ "registries": { "@kami": "https://<your-kami-domain>/r/{name}.json" } }
+```
+
 ## Usage
 
 All transitions share one API. Set `open` to start, swap your content in `onSwap` while the screen is covered, and reset `open` in `onComplete`.
@@ -114,12 +147,15 @@ npm run build     # generates public/r/*.json, type-checks and builds the site
 src/registry/        one file per component (this is what users install)
 src/site/catalog.tsx docs content: description, props, demo and voice phrases
 scripts/             builds the shadcn registry JSON from src/registry
+api/mcp.ts           the Kami MCP server (a Vercel function at /api/mcp)
 ```
 
 **Adding a component:**
 1. Create `src/registry/<name>.tsx`.
 2. Add an entry to `src/site/catalog.tsx`.
 3. Run `npm run build`.
+
+**Listing a submission** (issues labelled `kami-submission`): review the code, then follow the steps above and add a `credit` line naming the author.
 
 To make it castable by voice, give its entry `Comp`, `say` and `phrases`.
 

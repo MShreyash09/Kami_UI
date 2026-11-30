@@ -1,0 +1,58 @@
+name: Submit a component
+description: Made a custom component with the Kami MCP? Submit it to be listed on the Kami UI website.
+title: "[Component] "
+labels: ["kami-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for making something! Every submission is reviewed before it's listed, because listed components run on other people's sites.
+        Share your recording with **#kamiui** too, so more people see it.
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+      placeholder: Katana Progress
+    validations:
+      required: true
+  - type: input
+    id: jp
+    attributes:
+      label: Japanese name or kanji
+      placeholder: 刀
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What it does, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Original prompt
+      description: The step-by-step request you gave your agent, and what inspired it.
+  - type: textarea
+    id: preview
+    attributes:
+      label: Preview
+      description: Drag in a screenshot or a short screen recording.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The full component file.
+      render: tsx
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checks
+      options:
+        - label: It's my own work, with original artwork (no traced or copied characters or logos).
+          required: true
+        - label: I'm happy for it to be published under this repository's license.
+          required: true

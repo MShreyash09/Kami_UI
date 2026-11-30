@@ -16,6 +16,10 @@ Every component's registry JSON lives at `/r/<slug>.json` on the same origin as 
 
 In a React project with Tailwind and shadcn configured, run `npx shadcn@latest add <absolute-registry-item-url>`. Use the project's package manager and import aliases. Check the installer output for the generated path. For a manual install, copy the item’s `files[].content` and install its declared `dependencies`. Animated components commonly use Motion.
 
+## Create a custom component
+
+The Kami MCP server at `/api/mcp` (Streamable HTTP, same origin as this file) provides `get_style_guide`, `list_components`, `get_component` and `submit_component`, plus a `create_kami_component` prompt. The index of all components is at `/r/registry.json`.
+
 ## Integrate in an existing project
 
 - Inspect the consumer's framework, Tailwind setup, component conventions, and existing design tokens.
