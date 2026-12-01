@@ -3,7 +3,7 @@ import { entries } from "./catalog";
 import { Scenery } from "./Scenery";
 import { RasenganChidoriToggle, type Theme } from "../registry/rasengan-chidori-toggle";
 
-export const REPO = "https://github.com/MShreyash09/anime-component-library";
+export const REPO = "https://github.com/MShreyash09/Kami_UI";
 const cats = [...new Set(entries.map((e) => e.category))];
 
 export function Logo() {
@@ -24,7 +24,7 @@ export function setTheme(t: Theme, persist = true) {
   if (persist) {
     try {
       localStorage.setItem("kami-theme", t);
-    } catch {}
+    } catch { }
   }
   window.dispatchEvent(new Event(THEME_EVENT));
 }
@@ -57,9 +57,8 @@ export function ComponentNav({ slug, onPick }: { slug?: string; onPick?: () => v
                     href={`#/components/${e.slug}`}
                     onClick={onPick}
                     aria-current={e.slug === slug ? "page" : undefined}
-                    className={`block rounded-lg px-3 py-1.5 text-sm transition ${
-                      e.slug === slug ? "bg-sakura/12 font-semibold text-sakura" : "text-paper/80 hover:bg-ink-3 hover:text-paper"
-                    }`}
+                    className={`block rounded-lg px-3 py-1.5 text-sm transition ${e.slug === slug ? "bg-sakura/12 font-semibold text-sakura" : "text-paper/80 hover:bg-ink-3 hover:text-paper"
+                      }`}
                   >
                     {e.name}
                   </a>

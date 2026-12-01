@@ -49,8 +49,9 @@ const STARS = [[70, 30], [190, 80], [330, 22], [470, 60], [600, 18], [720, 90], 
 
 /** A Japanese castle keep on a stone base, with a smaller turret beside it. */
 function Castle() {
-  const win = (x: number, y: number, n: number, gap: number) =>
-    Array.from({ length: n }, (_, i) => <rect key={`${x}${y}${i}`} x={x + i * gap} y={y} width="5" height="7" rx="1" className="fs-window" style={f("win")} />);
+  // Center every row within the visible wall, below its roof's eaves.
+  const win = (center: number, y: number, n: number, gap: number, height = 7) =>
+    Array.from({ length: n }, (_, i) => <rect key={i} x={center - ((n - 1) * gap + 5) / 2 + i * gap} y={y} width="5" height={height} rx=".7" className="fs-window" style={f("win")} />);
   return (
     <g>
       {/* Turret */}
@@ -58,7 +59,7 @@ function Castle() {
       <rect x="156" y="288" width="42" height="18" style={f("wall")} />
       <path style={f("roof")} d="M146 292Q154 290 158 282L196 282Q200 290 208 292L200 296L154 296Z" />
       <path style={f("roof")} d="M160 282L168 272L186 272L194 282Z" />
-      {win(164, 294, 4, 9)}
+      {win(177, 298, 4, 9, 5)}
 
       {/* Keep: stone base, then three tiers of white wall under upturned roofs */}
       <path style={f("rock")} d="M186 332L334 332L320 288L200 288Z" />
@@ -71,9 +72,9 @@ function Castle() {
       <rect x="234" y="204" width="52" height="22" style={f("wall")} />
       <path style={f("roof")} d="M218 208Q228 206 234 196L246 186L274 186L286 196Q292 206 302 208Z" />
       <path style={f("wall")} d="M252 196L260 188L268 196Z" />
-      {win(218, 276, 9, 10.5)}
-      {win(230, 244, 7, 9.5)}
-      {win(242, 212, 4, 10)}
+      {win(260, 277, 9, 10)}
+      {win(260, 245, 7, 9)}
+      {win(260, 213, 4, 10)}
       <g style={f("gold")}>
         <circle cx="246" cy="185" r="2.6" />
         <circle cx="274" cy="185" r="2.6" />
@@ -156,17 +157,25 @@ export function Scenery() {
       <path style={f("forest")} d={FAR_FOREST} />
       <rect x="380" y="388" width="1060" height="60" style={f("forest")} />
 
+      {/* Continuous banks widen toward the foreground; bridge and foliage sit above the water. */}
+      <path style={f("river")} d="M718 442C700 458 610 464 500 498C430 522 380 544 354 560H504C550 520 660 494 748 470C786 454 752 436 738 420Z" />
+      <g fill="none" stroke="var(--f-riverl)" strokeWidth="2" strokeLinecap="round" className="fs-flow" opacity=".75">
+        <path d="M728 438C720 457 610 479 532 508C480 528 445 546 430 560" />
+        <path d="M740 452C708 470 622 490 570 512C520 533 484 551 474 560" style={{ animationDelay: "-2s" }} />
+        <path d="M682 457C622 475 550 493 490 518C444 536 414 550 398 560" style={{ animationDelay: "-4s" }} />
+      </g>
+
       {/* Viaduct over the river */}
       <g>
         <rect x="636" y="376" width="196" height="66" style={f("bridge")} />
         <rect x="672" y="364" width="18" height="78" style={f("bridge")} />
         <rect x="770" y="364" width="18" height="78" style={f("bridge")} />
         <rect x="632" y="372" width="204" height="6" style={f("bridges")} />
-        <path style={f("bridges")} d={[642, 694, 718, 742, 792, 812].map((x) => `M${x} 442V404A9 9 0 0 1 ${x + 18} 404V442Z`).join("")} />
+        <path style={f("bridges")} d={[644, 674, 704, 734, 764, 794].map((x) => `M${x} 442V404A9 9 0 0 1 ${x + 18} 404V442Z`).join("")} />
       </g>
 
       {/* Left hill with the castle cliff */}
-      <path style={f("hill")} d="M0 560V330Q80 300 150 330L440 360Q600 380 724 432Q600 470 480 496Q380 526 340 560Z" />
+      <path style={f("hill")} d="M0 560V330Q80 300 150 330L440 360Q600 390 718 442C700 458 610 464 500 498C430 522 380 544 354 560Z" />
       <path style={f("rock")} d="M112 470L128 332L410 332L446 404L404 476Z" />
       <path style={f("rocks")} d="M300 332L410 332L446 404L404 476L330 476L356 404Z" />
       <path style={f("rocks")} opacity=".6" d="M128 332L150 332L170 400L150 470L112 470Z" />
@@ -174,7 +183,7 @@ export function Scenery() {
       <Castle />
 
       {/* Right bank */}
-      <path style={f("hill2")} d="M560 560Q600 520 700 482Q800 452 830 452L900 424Q1100 384 1440 372V560Z" />
+      <path style={f("hill2")} d="M504 560C550 520 660 494 748 470C786 454 752 436 738 420Q1000 390 1440 372V560Z" />
 
       {CLUMPS.map(([x, y, r, c], i) => (
         <g key={i}>
@@ -184,14 +193,6 @@ export function Scenery() {
           <circle cx={x - r * 0.25} cy={y - r * 0.55} r={r * 0.4} style={f(`${c}l`)} />
         </g>
       ))}
-
-      {/* River, with ripples flowing downstream */}
-      <path style={f("river")} d="M700 440Q770 444 832 452Q720 470 624 494Q520 524 484 560L334 560Q388 520 482 490Q600 458 700 440Z" />
-      <g fill="none" stroke="var(--f-riverl)" strokeWidth="3" strokeLinecap="round" className="fs-flow">
-        <path d="M748 448Q660 464 574 488Q480 516 440 556" />
-        <path d="M790 452Q700 470 610 496Q520 524 470 558" style={{ animationDelay: "-2s" }} />
-        <path d="M712 446Q630 460 540 486Q440 516 400 556" style={{ animationDelay: "-4s" }} />
-      </g>
 
       <path style={f("pine2")} d={MID_PINES} />
       <path style={f("pine")} d={FRONT_PINES} />

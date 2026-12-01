@@ -550,16 +550,25 @@ function CityScene() {
         <ellipse cx="120" cy="135" rx="45" ry="26" />
         <ellipse cx="330" cy="165" rx="80" ry="18" />
       </g>
-      <g fill="#1d2747">
-        {[[0, 40, 50], [42, 28, 78], [72, 36, 40], [110, 22, 96], [134, 44, 58], [180, 30, 70], [212, 26, 110], [240, 48, 52], [290, 30, 84], [322, 40, 46], [364, 36, 72]].map(([x, w, h]) => (
-          <rect key={x} x={x} y={216 - h} width={w} height={h} />
-        ))}
-      </g>
-      <g fill="#ffd98a" opacity=".8">
-        {Array.from({ length: 40 }, (_, i) => (
-          <rect key={i} x={(i * 37) % 390 + 4} y={216 - ((i * 23) % 60) - 8} width="3" height="3" />
-        ))}
-      </g>
+      {[[0, 40, 50], [42, 28, 78], [72, 36, 40], [110, 22, 96], [134, 44, 58], [180, 30, 70], [212, 26, 110], [240, 48, 52], [290, 30, 84], [322, 40, 46], [364, 36, 72]].map(([x, w, h], building) => {
+        const columns = Math.floor((w - 10) / 7);
+        const rows = Math.floor((h - 12) / 9);
+        const inset = (w - ((columns - 1) * 7 + 3)) / 2;
+        return (
+          <g key={x}>
+            <rect x={x} y={216 - h} width={w} height={h} fill="#1d2747" />
+            {/* Facade-local grid keeps every light inside its building, with even margins. */}
+            <g fill="#ffd98a">
+              {Array.from({ length: rows * columns }, (_, i) => {
+                const col = i % columns;
+                const row = Math.floor(i / columns);
+                const lit = (building * 13 + row * 7 + col * 11) % 5 < 2;
+                return <rect key={i} x={x + inset + col * 7} y={216 - h + 7 + row * 9} width="3" height="4" rx=".3" opacity={lit ? .8 : .08} />;
+              })}
+            </g>
+          </g>
+        );
+      })}
       <rect y="216" width="400" height="84" fill="#2a3352" />
       <path d="M0 260 L400 240" stroke="#ffffff" strokeOpacity=".25" strokeWidth="2" strokeDasharray="14 10" />
     </svg>
