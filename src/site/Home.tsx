@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { entries, type Entry } from "./catalog";
-import { CopyCommand } from "./Docs";
+import { CopyCommand } from "./ui";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 import { Header } from "./Layout";
 import { Footer } from "./Footer";
 import { AgentContext } from "./AgentContext";
+import { McpSection } from "./McpSection";
 
 // Thumbnails are a separate chunk, so the page text and header paint before any artwork code arrives.
 const thumbsReady = import("./thumbs").then((m) => m.thumbs);
@@ -47,6 +48,11 @@ const page: { e: Entry; span: string; clip: string }[] = [
 ];
 
 export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boolean; onRelease: () => void }) {
+  // Arriving on #/components or #/mcp from another page: this page loads lazily, so scroll once it exists.
+  useEffect(() => {
+    const id = { "#/components": "components", "#/mcp": "mcp" }[location.hash];
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
   return (
     <>
       <Header />
@@ -143,6 +149,8 @@ function Roster() {
         <h3 id="agent-context-title" className="mb-3 font-display text-xl font-bold">Give context to the agent</h3>
         <AgentContext />
       </section>
+
+      <McpSection />
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((e, i) => (

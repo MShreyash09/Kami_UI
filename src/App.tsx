@@ -17,7 +17,8 @@ function useHash() {
   }, []);
   // After render, so the roster exists when "#/components" asks for it.
   useEffect(() => {
-    if (hash === "#/components") document.getElementById("components")?.scrollIntoView();
+    const anchor = { "#/components": "components", "#/mcp": "mcp" }[hash];
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash]);
   return hash;
@@ -27,7 +28,7 @@ const spells = entries.filter((e) => e.slug in transitions && e.phrases);
 
 export default function App() {
   const hash = useHash();
-  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*))?$/);
+  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*)|#\/mcp\/?)?$/);
   const slug = route?.[1];
   // Unknown path, unknown hash or unknown component.
   const lost = location.pathname !== import.meta.env.BASE_URL || !route || (!!slug && !entries.some((e) => e.slug === slug));

@@ -100,6 +100,8 @@ function MenuButton({ slug }: { slug?: string }) {
           <div className="flex-1 overflow-y-auto px-2 py-4">
             <div className="mb-6 space-y-0.5 px-1">
               <a href="#/" onClick={close} className="block rounded-lg px-3 py-2 font-semibold hover:bg-ink-3">Home</a>
+              <a href="#/mcp" onClick={close} className="block rounded-lg px-3 py-2 font-semibold hover:bg-ink-3">MCP</a>
+              <a href="#/featured" onClick={close} className="block rounded-lg px-3 py-2 font-semibold hover:bg-ink-3">Featured</a>
               <a href={REPO} target="_blank" rel="noreferrer" className="block rounded-lg px-3 py-2 font-semibold hover:bg-ink-3">GitHub</a>
             </div>
             <ComponentNav slug={slug} onPick={close} />
@@ -125,7 +127,7 @@ function Plate() {
 }
 
 // Inspired by a ninja forehead protector: a stitched cloth band with a metal plate and loose tails.
-export function Header({ slug, docs }: { slug?: string; docs?: boolean }) {
+export function Header({ slug, docs, active }: { slug?: string; docs?: boolean; active?: "featured" }) {
   const link = "relative px-3 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-white/65 transition hover:text-white";
   const stitch = "pointer-events-none absolute inset-x-0 border-t border-dashed border-white/20";
   return (
@@ -139,7 +141,11 @@ export function Header({ slug, docs }: { slug?: string; docs?: boolean }) {
             <a href="#/components" aria-current={docs ? "page" : undefined} className={`${link} ${docs ? "text-white after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-sakura" : ""}`}>
               Components
             </a>
-            <a href={REPO} target="_blank" rel="noreferrer" className={link}>GitHub</a>
+            <a href="#/mcp" className={link}>MCP</a>
+            <a href="#/featured" aria-current={active === "featured" ? "page" : undefined} className={`${link} ${active === "featured" ? "text-white after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-sakura" : ""}`}>
+              Featured
+            </a>
+            <a href={REPO} target="_blank" rel="noreferrer" className={`${link} hidden lg:block`}>GitHub</a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <ThemeButton />

@@ -11,6 +11,8 @@ export function Footer() {
         </div>
         <div className="flex items-center gap-5">
           <a href="#/components" className="hover:text-paper">Components</a>
+          <a href="#/mcp" className="hover:text-paper">MCP</a>
+          <a href="#/featured" className="hover:text-paper">Featured</a>
           <a href={REPO} target="_blank" rel="noreferrer" className="hover:text-paper">GitHub</a>
         </div>
       </div>
