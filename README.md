@@ -2,6 +2,9 @@
 
 **Anime-inspired React components with a final form.**
 
+<img width="1918" height="875" alt="image" src="https://github.com/user-attachments/assets/aeb61054-8160-417c-87fa-d7970b1dc32a" />
+
+
 Kami UI is a free, open-source collection of animated React components inspired by anime: transformations, domain expansions and eye awakenings. Each component is one file you install with the shadcn CLI and own outright. You can even trigger them with your voice.
 
 ## Components
