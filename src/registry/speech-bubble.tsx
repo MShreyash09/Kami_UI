@@ -139,15 +139,15 @@ function Shape({ variant, tail, w, h, fill, ink }: { variant: string; tail: stri
   const a = on(rx, ry, side < 0 ? 105 : 75);
   const b = on(rx, ry, side < 0 ? 125 : 55);
   const tip: [number, number] = [cx + side * w * 0.34, cy + ry + 26];
+  // One continuous outline avoids an ellipse stroke crossing the tail opening.
+  if (tail === "none") return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={fill} stroke={ink} strokeWidth="2.5" />;
   return (
-    <>
-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={fill} stroke={ink} strokeWidth="2.5" />
-      {tail !== "none" && (
-        <>
-          <path d={`M${pt(a)}L${pt(tip)}L${pt(b)}Z`} fill={fill} />
-          <path d={`M${pt(a)}L${pt(tip)}L${pt(b)}`} fill="none" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
-        </>
-      )}
-    </>
+    <path
+      d={`M${pt(a)}A${rx} ${ry} 0 1 ${side < 0 ? 0 : 1} ${pt(b)}L${pt(tip)}Z`}
+      fill={fill}
+      stroke={ink}
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+    />
   );
 }

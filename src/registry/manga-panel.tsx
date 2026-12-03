@@ -168,7 +168,7 @@ function Panel({
           {p.bubble && (
             <p className="relative max-w-[70%] self-center rounded-[50%] border-2 border-black bg-white px-5 py-3 text-center text-sm font-bold leading-snug">
               {p.bubble}
-              <svg aria-hidden viewBox="0 0 20 16" className="absolute -bottom-[13px] left-[30%] w-5">
+              <svg aria-hidden viewBox="0 0 20 16" className="absolute -bottom-[13px] left-[30%] w-5 overflow-visible">
                 <path d="M0 0 L8 16 L16 0" fill="#fff" stroke="#000" strokeWidth="2" />
                 <path d="M1 0 L15 0" stroke="#fff" strokeWidth="3" />
               </svg>

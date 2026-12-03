@@ -405,12 +405,12 @@ export function ShrineEmblem({ accent = "#ff2a3d", className = "" }: { accent?: 
       {/* Upper horns and finial */}
       <path d="M170 132 Q118 88 128 30 Q150 92 196 122 Z" fill={ink} {...rim} />
       <path d="M430 132 Q482 88 472 30 Q450 92 404 122 Z" fill={ink} {...rim} />
-      <path d="M300 40 L310 92 L290 92 Z" fill={ink} {...rim} />
+      <path d="M300 40 L312 110 L288 110 Z" fill={ink} {...rim} />
 
       {/* Upper tier */}
-      <rect x="215" y="140" width="170" height="80" fill={ink} {...rim} />
+      <rect x="215" y="116" width="170" height="104" fill={ink} {...rim} />
       <path d="M118 150 Q300 96 482 150 L456 128 Q300 78 144 128 Z" fill={ink} {...rim} />
-      {[245, 285, 325].map((x) => (
+      {[247, 287, 327].map((x) => (
         <rect key={x} x={x} y="160" width="26" height="40" fill="#1e0507" stroke={accent} strokeOpacity=".4" />
       ))}
 
@@ -419,7 +419,7 @@ export function ShrineEmblem({ accent = "#ff2a3d", className = "" }: { accent?: 
       <path d="M522 248 Q580 214 578 160 Q548 214 496 236 Z" fill={ink} {...rim} />
 
       {/* Main hall */}
-      <rect x="140" y="250" width="320" height="185" fill={ink} {...rim} />
+      <rect x="140" y="220" width="320" height="215" fill={ink} {...rim} />
       <path d="M40 262 Q300 196 560 262 L522 232 Q300 168 78 232 Z" fill={ink} {...rim} />
 
       {/* Bone pillars */}

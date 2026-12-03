@@ -119,6 +119,7 @@ const ORBIT = { cx: 0, cy: -20, r: 92 };
  * Set `closing` to snap it shut and send the fish darting off.
  */
 export function Enten({ closing = false, className = "", style }: { closing?: boolean; className?: string; style?: CSSProperties }) {
+  const id = useId().replace(/:/g, "");
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>(reduce ? "orbit" : "appear");
   useEffect(() => {
@@ -146,9 +147,9 @@ export function Enten({ closing = false, className = "", style }: { closing?: bo
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
       <style>{CSS}</style>
-      <Defs />
+      <Defs id={id} />
       {/* Soft pool of water light behind the sword, so the black lacquer reads on dark pages */}
-      <circle cx={ORBIT.cx} cy={ORBIT.cy} r={ORBIT.r + 40} fill="url(#enten-pool)" />
+      <circle cx={ORBIT.cx} cy={ORBIT.cy} r={ORBIT.r + 40} fill={`url(#enten-pool-${id})`} />
 
       {/* Black aura: ink-dark wisps flowing up both sides of the drawn blade, behind it and under the guard */}
       <motion.g
@@ -156,7 +157,7 @@ export function Enten({ closing = false, className = "", style }: { closing?: bo
         animate={{ opacity: drawn ? 1 : 0 }}
         transition={drawn ? { delay: 0.35, duration: 0.5 } : { duration: 0.12 }}
       >
-        <ellipse cx="0" cy="-30" rx="30" ry="44" fill="url(#enten-haze)" />
+        <ellipse cx="0" cy="-30" rx="30" ry="44" fill={`url(#enten-haze-${id})`} />
         <g style={{ filter: "drop-shadow(0 0 1.5px #c0262d) drop-shadow(0 0 6px #000)" }}>
           {[1, -1].map((side) => (
             <g key={side} transform={`scale(${side} 1)`}>
@@ -173,9 +174,9 @@ export function Enten({ closing = false, className = "", style }: { closing?: bo
 
       {/* Blade: drawn under the scabbard, so only the part pulled out shows */}
       <motion.g initial={false} animate={{ y: drawn ? -DRAW : 0 }} transition={slide}>
-        <path d="M-4.5 -6H4.5V124H-4.5Z" fill="url(#enten-steel)" />
+        <path d="M-4.5 -6H4.5V124H-4.5Z" fill={`url(#enten-steel-${id})`} />
         <path d="M1.6 -6q2 5 0 10t0 10t0 10t0 10t0 10" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth=".9" />
-        {!reduce && drawn && <rect x="-4.5" y="-6" width="9" height="56" fill="url(#enten-glint)" className="enten-glint" />}
+        {!reduce && drawn && <rect x="-4.5" y="-6" width="9" height="56" fill={`url(#enten-glint-${id})`} className="enten-glint" />}
       </motion.g>
 
       {/* Scabbard */}
@@ -209,7 +210,7 @@ export function Enten({ closing = false, className = "", style }: { closing?: bo
             key="flash"
             cx="0"
             cy="0"
-            fill="url(#enten-flash)"
+            fill={`url(#enten-flash-${id})`}
             initial={{ r: 4, opacity: 1 }}
             animate={{ r: 60, opacity: 0 }}
             transition={{ delay: 0.12, duration: 0.45, ease: "easeOut" }}
@@ -267,29 +268,29 @@ const CSS = `
 @keyframes enten-glint{from{transform:translateY(60px);opacity:0}30%{opacity:1}to{transform:translateY(-60px);opacity:0}}
 `;
 
-function Defs() {
+function Defs({ id }: { id: string }) {
   return (
     <defs>
-      <linearGradient id="enten-steel" x1="0" x2="1">
+      <linearGradient id={`enten-steel-${id}`} x1="0" x2="1">
         <stop offset="0" stopColor="#8a94a6" />
         <stop offset=".45" stopColor="#f5f8fc" />
         <stop offset="1" stopColor="#a9b2c0" />
       </linearGradient>
-      <linearGradient id="enten-glint" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id={`enten-glint-${id}`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#fff" stopOpacity="0" />
         <stop offset=".5" stopColor="#fff" stopOpacity=".95" />
         <stop offset="1" stopColor="#fff" stopOpacity="0" />
       </linearGradient>
-      <radialGradient id="enten-pool">
+      <radialGradient id={`enten-pool-${id}`}>
         <stop offset="0" stopColor="#3b6fb6" stopOpacity=".35" />
         <stop offset=".6" stopColor="#2a4f8a" stopOpacity=".12" />
         <stop offset="1" stopColor="#2a4f8a" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="enten-haze">
+      <radialGradient id={`enten-haze-${id}`}>
         <stop offset="0" stopColor="#000" stopOpacity=".75" />
         <stop offset="1" stopColor="#000" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="enten-flash">
+      <radialGradient id={`enten-flash-${id}`}>
         <stop offset="0" stopColor="#fff" />
         <stop offset=".4" stopColor="#ffd27a" stopOpacity=".8" />
         <stop offset="1" stopColor="#ff5a3a" stopOpacity="0" />

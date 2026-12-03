@@ -226,7 +226,7 @@ export function HunterLanyard({
         whileTap={reduce ? undefined : { scale: 0.97 }}
         onKeyDown={onKey}
       >
-        <Clip />
+        <Clip uid={uid} />
         <motion.div style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900, transformStyle: "preserve-3d", transformOrigin: "50% 0" }}>
           <motion.div
             className="relative rounded-[18px] group-focus-visible:ring-2 group-focus-visible:ring-sky-400"
@@ -235,10 +235,10 @@ export function HunterLanyard({
             transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 240, damping: 22 }}
           >
             <Face shine={shine} glare={glare}>
-              <Front name={name} title={title} license={license} photo={photo} accent={accent} uid={uid} />
+              <Front name={name} title={title} license={license} photo={photo} accent={accent} uid={`${uid}-front`} />
             </Face>
             <Face shine={shine} glare={glare} back>
-              <Back name={name} title={title} license={license} photo={photo} accent={accent} uid={uid} />
+              <Back name={name} title={title} license={license} photo={photo} accent={accent} uid={`${uid}-back`} />
             </Face>
           </motion.div>
         </motion.div>
@@ -262,18 +262,18 @@ function strapPath(x: number, y: number, whip: number, length: number) {
 }
 
 /** The metal clip joining strap and card. */
-function Clip() {
+function Clip({ uid }: { uid: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 40 26" className="mx-auto block" style={{ width: 40, height: CLIP }}>
+    <svg aria-hidden viewBox="0 0 40 26" className="mx-auto block overflow-visible" style={{ width: 40, height: CLIP }}>
       <defs>
-        <linearGradient id="hl-clip" x1="0" x2="1">
+        <linearGradient id={`hl-clip-${uid}`} x1="0" x2="1">
           <stop offset="0" stopColor="#8d96a0" />
           <stop offset=".5" stopColor="#f3f5f7" />
           <stop offset="1" stopColor="#7b848e" />
         </linearGradient>
       </defs>
-      <rect x="9" y="0" width="22" height="14" rx="3" fill="url(#hl-clip)" stroke="#5b636c" strokeWidth=".8" />
-      <rect x="15" y="12" width="10" height="14" rx="2" fill="url(#hl-clip)" stroke="#5b636c" strokeWidth=".8" />
+      <rect x="9" y="0" width="22" height="14" rx="3" fill={`url(#hl-clip-${uid})`} stroke="#5b636c" strokeWidth=".8" />
+      <rect x="15" y="12" width="10" height="14" rx="2" fill={`url(#hl-clip-${uid})`} stroke="#5b636c" strokeWidth=".8" />
     </svg>
   );
 }

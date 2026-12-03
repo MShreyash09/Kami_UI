@@ -343,7 +343,7 @@ export function SakanadeEmblem({ className = "" }: { className?: string }) {
   const id = useId().replace(/:/g, "");
   const g = (n: string) => `${n}-${id}`;
   return (
-    <svg viewBox="150 0 200 840" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <svg viewBox="138 -4 224 856" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <defs>
         <linearGradient id={g("blade")} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#d9d9e8" />

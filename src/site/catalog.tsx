@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useId, useState, type ComponentType } from "react";
 import { BankaiTransition, SakanadeEmblem } from "../registry/bankai-transition";
 import bankaiSource from "../registry/bankai-transition.tsx?raw";
 import { MalevolentShrine, ShrineEmblem } from "../registry/malevolent-shrine";
@@ -533,19 +533,20 @@ function ScrollThumb() {
 
 /** Original demo scenes. The horizon sits at 72%, where the divider's flare is. */
 function CityScene() {
+  const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="city-sky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`city-sky-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#1c3488" />
           <stop offset=".45" stopColor="#4f86e8" />
           <stop offset=".62" stopColor="#a9d1ff" />
           <stop offset=".72" stopColor="#ffe2b0" />
         </linearGradient>
-        <filter id="city-soft"><feGaussianBlur stdDeviation="6" /></filter>
+        <filter id={`city-soft-${id}`}><feGaussianBlur stdDeviation="6" /></filter>
       </defs>
-      <rect width="400" height="300" fill="url(#city-sky)" />
-      <g fill="#fff" opacity=".85" filter="url(#city-soft)">
+      <rect width="400" height="300" fill={`url(#city-sky-${id})`} />
+      <g fill="#fff" opacity=".85" filter={`url(#city-soft-${id})`}>
         <ellipse cx="70" cy="150" rx="70" ry="22" />
         <ellipse cx="120" cy="135" rx="45" ry="26" />
         <ellipse cx="330" cy="165" rx="80" ry="18" />
@@ -576,29 +577,30 @@ function CityScene() {
 }
 
 function CountryScene() {
+  const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="country-sky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`country-sky-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#24124a" />
           <stop offset=".4" stopColor="#7a3a8c" />
           <stop offset=".6" stopColor="#e0709a" />
           <stop offset=".72" stopColor="#ffbe8a" />
         </linearGradient>
-        <linearGradient id="country-hill" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`country-hill-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#4f9a4c" />
           <stop offset="1" stopColor="#24502c" />
         </linearGradient>
-        <filter id="country-soft"><feGaussianBlur stdDeviation="6" /></filter>
+        <filter id={`country-soft-${id}`}><feGaussianBlur stdDeviation="6" /></filter>
       </defs>
-      <rect width="400" height="300" fill="url(#country-sky)" />
-      <g fill="#ffd0e0" opacity=".55" filter="url(#country-soft)">
+      <rect width="400" height="300" fill={`url(#country-sky-${id})`} />
+      <g fill="#ffd0e0" opacity=".55" filter={`url(#country-soft-${id})`}>
         <ellipse cx="300" cy="140" rx="80" ry="24" />
         <ellipse cx="90" cy="170" rx="60" ry="14" />
       </g>
       <path d="M0 216 L60 170 L110 200 L170 150 L240 205 L300 175 L360 200 L400 185 L400 216 Z" fill="#3b2456" />
       <rect y="210" width="400" height="20" fill="#f6b3a0" opacity=".35" />
-      <path d="M0 240 Q120 205 220 228 T400 220 L400 300 L0 300 Z" fill="url(#country-hill)" />
+      <path d="M0 240 Q120 205 220 228 T400 220 L400 300 L0 300 Z" fill={`url(#country-hill-${id})`} />
     </svg>
   );
 }
