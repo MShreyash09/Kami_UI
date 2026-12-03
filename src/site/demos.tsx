@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useId, useState, type ComponentType } from "react";
 import { BankaiTransition } from "../registry/bankai-transition";
 import { MalevolentShrine } from "../registry/malevolent-shrine";
 import { InfiniteVoid } from "../registry/infinite-void";
@@ -8,7 +8,7 @@ import { MangaPanels, type MangaPanel } from "../registry/manga-panel";
 import { SpeedLines } from "../registry/speed-lines";
 import { ImpactFrame } from "../registry/impact-frame";
 import { KanjiStamp } from "../registry/kanji-stamp";
-import { NameKanji } from "../registry/name-kanji";
+import { NameKanji, toKanji, DEFAULT_STYLE, textStyle, type KanjiStyle } from "../registry/name-kanji";
 import { AuraButton } from "../registry/aura-button";
 import { SpeechBubble } from "../registry/speech-bubble";
 import { ScrollLoader } from "../registry/scroll-loader";
@@ -24,7 +24,12 @@ import { entries, type TransitionComp } from "./catalog";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 
 /** The docs page owns the toggles' transition switch so Usage and the agent prompt can follow it. Other demos ignore these. */
-export type DemoProps = { transition: boolean; setTransition: (v: boolean) => void };
+export type DemoProps = {
+  transition: boolean;
+  setTransition: (v: boolean) => void;
+  /** A demo that lets the visitor design something reports the matching code here. The docs page shows it as Usage. */
+  setUsage: (code: string | undefined) => void;
+};
 
 function makeDemo(Comp: TransitionComp, theme: { go: string; back: string; ink: string; color: string }) {
   return function Demo() {
@@ -191,8 +196,112 @@ function NotFoundDemo() {
   return <NotFound fullScreen={false} homeHref="#/" />;
 }
 
-function NameKanjiDemo() {
-  return <NameKanji className="max-w-xl" />;
+/** Usage code for the visitor's design. Only values that differ from the defaults are listed. */
+function nameKanjiUsage(name: string, style: KanjiStyle) {
+  const diff = (Object.keys(DEFAULT_STYLE) as (keyof KanjiStyle)[]).filter((k) => style[k] !== DEFAULT_STYLE[k]);
+  // A plain attribute when the name is safe in JSX; otherwise a JSON string in braces.
+  const nameAttr = /^[^"{}<>&\\\n\r]*$/.test(name) ? `"${name}"` : `{${JSON.stringify(name)}}`;
+  const styleAttr = diff.length ? ` kanjiStyle={{ ${diff.map((k) => `${k}: ${JSON.stringify(style[k])}`).join(", ")} }}` : "";
+  return `import { NameKanji } from "@/components/kami/name-kanji";
+
+export function MyName() {
+  return <NameKanji name=${nameAttr}${styleAttr} />;
+}`;
+}
+
+/** The editor: type a name, see the kanji, katakana and meanings, then style it. Only the kanji text ships in the component. */
+function NameKanjiDemo({ setUsage }: DemoProps) {
+  const [name, setName] = useState("Shreyash");
+  const [style, setStyle] = useState<KanjiStyle>(DEFAULT_STYLE);
+  const id = useId();
+  const chars = toKanji(name);
+  const set = <K extends keyof KanjiStyle>(k: K, v: KanjiStyle[K]) => setStyle((s) => ({ ...s, [k]: v }));
+  useEffect(() => setUsage(name.trim() ? nameKanjiUsage(name, style) : undefined), [name, style, setUsage]);
+
+  const color = (k: "color" | "stroke" | "shadow", label: string) => (
+    <label className="flex items-center justify-between gap-3">
+      <span>{label}</span>
+      <input type="color" value={style[k]} onChange={(e) => set(k, e.target.value)} className="h-7 w-10 cursor-pointer rounded border-0 bg-transparent" />
+    </label>
+  );
+  const range = (k: "strokeWidth" | "shadowX" | "shadowY" | "blur" | "depth" | "size", label: string, min: number, max: number) => (
+    <label className="flex flex-col gap-1">
+      <span className="flex justify-between">
+        {label}
+        <span className="font-mono opacity-60">{style[k]}</span>
+      </span>
+      <input type="range" min={min} max={max} value={style[k]} onChange={(e) => set(k, +e.target.value)} className="accent-current" />
+    </label>
+  );
+
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-6">
+      <label htmlFor={id} className="sr-only">
+        Your name
+      </label>
+      <input
+        id={id}
+        value={name}
+        aria-describedby={`${id}-note`}
+        maxLength={24}
+        placeholder="Type your name"
+        onChange={(e) => setName(e.target.value)}
+        className="w-full rounded-xl border border-current/20 bg-transparent px-4 py-3 text-center text-lg outline-none focus:border-current/60"
+      />
+      <p id={`${id}-note`} className="-mt-4 text-center text-sm leading-relaxed opacity-80">
+        Creative kanji based on approximate sounds. A reading can have several spellings, and this result may differ from an established name or word.
+      </p>
+
+      <figure className="flex min-h-48 flex-col items-center justify-center gap-4 overflow-x-auto py-4">
+        {chars.length ? (
+          <NameKanji name={name} kanjiStyle={style} className="whitespace-nowrap" />
+        ) : (
+          <div lang="ja" style={textStyle({ ...DEFAULT_STYLE, ...style })} className="whitespace-nowrap">
+            名
+          </div>
+        )}
+        {chars.length > 0 && (
+          <figcaption className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs opacity-70">
+            <span lang="ja" className="w-full text-center text-sm">
+              {chars.map((c) => c.kana).join("")}
+            </span>
+            {chars.map((c, i) => (
+              <span key={i}>
+                <b lang="ja">{c.kanji}</b> {c.meaning}
+              </span>
+            ))}
+          </figcaption>
+        )}
+      </figure>
+
+      <div className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
+        {color("color", "Ink")}
+        {color("stroke", "Outline")}
+        {color("shadow", "Shadow")}
+        <div className="flex items-center justify-between gap-3">
+          <span>Font</span>
+          <div className="flex gap-1">
+            {(["mincho", "gothic"] as const).map((f) => (
+              <button key={f} type="button" aria-pressed={style.font === f} onClick={() => set("font", f)}
+                className={`rounded-md border border-current/20 px-2 py-0.5 capitalize ${style.font === f ? "bg-current/15" : "opacity-60"}`}>
+                {f}
+              </button>
+            ))}
+            <button type="button" aria-pressed={style.vertical} onClick={() => set("vertical", !style.vertical)}
+              className={`rounded-md border border-current/20 px-2 py-0.5 ${style.vertical ? "bg-current/15" : "opacity-60"}`}>
+              Vertical
+            </button>
+          </div>
+        </div>
+        {range("size", "Size", 32, 160)}
+        {range("strokeWidth", "Outline width", 0, 6)}
+        {range("shadowX", "Shadow X", -20, 20)}
+        {range("shadowY", "Shadow Y", -20, 20)}
+        {range("blur", "Shadow blur / glow", 0, 30)}
+        {range("depth", "3D depth layers", 1, 20)}
+      </div>
+    </div>
+  );
 }
 
 function AuraDemo() {

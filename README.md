@@ -17,7 +17,7 @@ Kami UI is a free, open-source collection of animated React components inspired 
 | **Speed Lines** 集中線 | Backgrounds | — | Manga focus lines that rush in and boil on hover, scroll or always. |
 | **Impact Frame** 衝撃 | Effects | "Impact" | The screen inverts, cuts to ink focus lines and shakes, and a sound effect slams in. |
 | **Kanji Stamp** 判子 | Text | — | A hanko seal thuds onto the page and an episode title wipes in beside it. |
-| **Name Kanji** 当て字 | Text | — | Turns a Latin-letter name into kanji artwork with approximate sounds, katakana and per-character meanings, then styles it with colour, outlines, shadows or vertical writing. |
+| **Name Kanji** 当て字 | Text | — | A name written in kanji from approximate sounds, as styled text (ink, outline, shadows, glow). Design the look in the editor on the docs page; the installed component is just the text. |
 | **Aura Button** 霊圧 | Inputs | — | A Shadow Monarch button: purple shadow smoke on hover, surges while held, bursts with "ARISE" when full. |
 | **Speech Bubble** 吹き出し | Text | — | Speech, thought and shout bubbles that pop in and type their line. |
 | **Enten Loader** 淵天 | Feedback | — | A katana is drawn partway and three goldfish circle it while the page loads, then it snaps shut and the fish dart off. |

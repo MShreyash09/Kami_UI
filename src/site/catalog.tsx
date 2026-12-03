@@ -661,23 +661,20 @@ export function SectionTitle() {
     jp: "当て字",
     category: "Text",
     description:
-      "Create kanji artwork from a Latin-letter name using approximate sounds. See the suggested katakana and individual character meanings, then style the result with colour, outlines, shadows, or vertical writing.",
-    usage: `import { NameKanji, toKanji } from "@/components/kami/name-kanji";
+      "A name written in kanji from approximate sounds, styled as ink with an outline, stacked shadows or a glow. Design the look in the editor on the Kami UI docs page; the installed component is just the styled text, one inline element you place where your name goes.",
+    usage: `import { NameKanji } from "@/components/kami/name-kanji";
 
-export function Profile() {
-  return <NameKanji defaultName="Naruto" defaultStyle={{ color: "#fff", shadow: "#ff7a00", blur: 12, depth: 1, shadowX: 0, shadowY: 0 }} />;
-}
-
-// Or just the conversion:
-toKanji("Naruto"); // [{ kanji: "凪", kana: "ナ", meaning: "calm", romaji: "na" }, ...]`,
+export function MyName() {
+  return <NameKanji name="Shreyash" kanjiStyle={{ shadow: "#ff7a00", blur: 12 }} />;
+}`,
     props: [
-      { name: "defaultName", type: "string", default: '"Shreyash"', description: "Starting name." },
-      { name: "defaultStyle", type: "Partial<KanjiStyle>", description: "Starting look: color, stroke, strokeWidth, shadow, shadowX, shadowY, blur, depth, size, font, vertical." },
-      { name: "hideControls", type: "boolean", default: "false", description: "Show only the name field and the result." },
-      { name: "onChange", type: "({ name, chars, style }) => void", description: "Called when the name or style changes." },
-      { name: "className", type: "string", description: "Classes for the wrapper." },
+      { name: "name", type: "string", description: "A name in Latin letters. It is written in kanji by sound. Renders nothing if no kanji come out." },
+      { name: "kanjiStyle", type: "Partial<KanjiStyle>", description: "The look: color, stroke, strokeWidth, shadow, shadowX, shadowY, blur, depth, size, font, vertical. Anything left out uses DEFAULT_STYLE." },
+      { name: "className", type: "string", description: "Classes for the text element, which is inline-block." },
     ],
     notes: [
+      "The installed component renders only the kanji text, one span. It adds no name field, controls, katakana or meanings: do not build those unless the user asks. The editor on the docs page is for designing the look; copy its Usage code.",
+      "If you do want the katakana or the meaning of each character, toKanji(name) is exported and returns [{ kanji, kana, meaning, romaji }].",
       "The generator estimates pronunciation from the Latin spelling and uses the same character mapping for the same input.",
       "A single reading can have multiple kanji spellings. For example, Kami UI's logo uses 神 for kami (deity), while the creative mapping gives 華美. Use a dictionary or the name owner's spelling when accuracy matters.",
       "Depth stacks shadow layers along the X/Y offset. Set depth to 1, offset to 0 and add blur for a glow.",

@@ -102,7 +102,9 @@ function ComponentPage({ e }: { e: Entry }) {
   const cmd = `npx shadcn@latest add ${location.origin}/r/${e.slug}.json`;
   const Demo = demos[e.slug];
   const [transition, setTransition] = useState(true);
-  const usage = e.usageFor?.(transition) ?? e.usage;
+  // A demo can report the visitor's own design (Name Kanji), which then replaces the default Usage.
+  const [custom, setCustom] = useState<string>();
+  const usage = custom ?? e.usageFor?.(transition) ?? e.usage;
   const i = entries.indexOf(e);
   const prev = entries[i - 1];
   const next = entries[i + 1];
@@ -139,7 +141,7 @@ function ComponentPage({ e }: { e: Entry }) {
                   <span aria-hidden className="pointer-events-none absolute right-3 top-3 font-jp text-lg font-extrabold text-paper/15 [writing-mode:vertical-rl]">
                     {e.jp}
                   </span>
-                  <Demo transition={transition} setTransition={setTransition} />
+                  <Demo transition={transition} setTransition={setTransition} setUsage={setCustom} />
                 </div>
               ),
             },
