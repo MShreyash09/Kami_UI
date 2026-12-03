@@ -66,9 +66,11 @@ Then run the `create_kami_component` prompt (in Claude Code: `/mcp__kami__create
 | `list_components` | Every component with a description. |
 | `get_component` | One component's full source and install command. |
 | `get_style_guide` | Kami's design, code and accessibility rules. |
-| `submit_component` | A pre-filled GitHub issue to submit your component for listing. |
+| `submit_component` | A pre-filled GitHub issue to submit your component for listing. Optionally carries a name to credit, social links and where you use it, only if you agree to share them. |
 
 **Get it listed:** say you'd like to submit it, and your agent opens a pre-filled [submission issue](../../issues/new?template=component-submission.yml). Add a screen recording; every submission is reviewed first. Share the recording with **#kamiui** too.
+
+**Get featured:** approved components can appear on the site's [Featured](https://www.kamiui.me/#/featured) page. Your name, social links and the site where you use it are all optional, shown only if you tick the feature box in the form, and removed if you ask. Your agent will ask you before including any of them.
 
 **Only want to browse and install?** Kami is a shadcn registry, so shadcn's own MCP (`npx shadcn@latest mcp init`) works with it. Add this to your `components.json`:
 

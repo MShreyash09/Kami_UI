@@ -6,6 +6,7 @@ import { preloadAll, transitions } from "./site/transitions";
 
 const Home = lazy(() => import("./site/Home"));
 const Docs = lazy(() => import("./site/Docs"));
+const Featured = lazy(() => import("./site/FeaturedPage"));
 const NotFound = lazy(() => import("./registry/not-found").then((m) => ({ default: m.NotFound })));
 
 function useHash() {
@@ -28,8 +29,9 @@ const spells = entries.filter((e) => e.slug in transitions && e.phrases);
 
 export default function App() {
   const hash = useHash();
-  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*)|#\/mcp\/?)?$/);
+  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*)|#\/(mcp|featured)\/?)?$/);
   const slug = route?.[1];
+  const featuredPage = route?.[2] === "featured";
   // Unknown path, unknown hash or unknown component.
   const lost = location.pathname !== import.meta.env.BASE_URL || !route || (!!slug && !entries.some((e) => e.slug === slug));
 
@@ -55,8 +57,8 @@ export default function App() {
           </Suspense>
         ) : (
           // The header is already in the entry chunk, so it stays put while the page chunk loads.
-          <Suspense fallback={<Header slug={docsEntry?.slug} docs={!!docsEntry} />}>
-            {!slug ? <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} /> : <Docs slug={slug} />}
+          <Suspense fallback={<Header slug={docsEntry?.slug} docs={!!docsEntry} active={featuredPage ? "featured" : undefined} />}>
+            {featuredPage ? <Featured /> : !slug ? <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} /> : <Docs slug={slug} />}
           </Suspense>
         )}
       </div>

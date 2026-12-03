@@ -47,6 +47,27 @@ body:
       render: tsx
     validations:
       required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name to credit (optional)
+      description: Shown publicly if you tick the feature box below. Leave blank to stay anonymous.
+  - type: textarea
+    id: socials
+    attributes:
+      label: Social links (optional, shown publicly)
+      description: One https link per line, such as GitHub, X, Instagram, LinkedIn, YouTube or your website. Only add what you are happy to show.
+  - type: input
+    id: used_on
+    attributes:
+      label: Where you use it (optional)
+      description: An https link to the site where it runs.
+  - type: checkboxes
+    id: feature
+    attributes:
+      label: Featuring
+      options:
+        - label: Feature me on the Kami UI site with the name and links above.
   - type: checkboxes
     id: terms
     attributes:
