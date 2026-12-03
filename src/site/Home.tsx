@@ -1,9 +1,40 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { entries, type Entry } from "./catalog";
 import { CopyCommand } from "./Docs";
 import { MicIcon, toggleVoice } from "./VoiceDock";
-import { Footer, Header } from "./Layout";
+import { Header } from "./Layout";
+import { Footer } from "./Footer";
 import { AgentContext } from "./AgentContext";
+
+// Thumbnails are a separate chunk, so the page text and header paint before any artwork code arrives.
+const thumbsReady = import("./thumbs").then((m) => m.thumbs);
+type Thumbs = Awaited<typeof thumbsReady>;
+
+function useThumbs() {
+  const [t, setT] = useState<Thumbs>();
+  useEffect(() => void thumbsReady.then(setT), []);
+  return t;
+}
+
+/**
+ * Mounts a thumbnail only while it is near the viewport. Off-screen thumbs run JS animation loops
+ * that cost as much as visible ones, so they are unmounted. The wrapper fills its fixed-size parent, so nothing shifts.
+ */
+function LiveThumb({ slug }: { slug: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const Thumb = useThumbs()?.[slug];
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "150px" });
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="h-full w-full">
+      {near && Thumb && <Thumb />}
+    </div>
+  );
+}
 
 const bySlug = (s: string) => entries.find((e) => e.slug === s)!;
 
@@ -66,7 +97,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
               {page.map(({ e, span, clip }) => (
                 <a key={e.slug} href={`#/components/${e.slug}`} aria-label={e.name} className={`slant-frame group relative ${span}`}>
                   <div className="screentone h-full overflow-hidden bg-ink-2" style={{ clipPath: clip }}>
-                    {e.Thumb && <e.Thumb />}
+                    <LiveThumb slug={e.slug} />
                   </div>
                 </a>
               ))}
@@ -120,7 +151,7 @@ function Roster() {
             href={`#/components/${e.slug}`}
             className={`panel panel-lift group flex flex-col overflow-hidden rounded-2xl bg-ink-2 ${cat === "All" && i === 0 ? "lg:col-span-2" : ""}`}
           >
-            <div className="screentone relative h-52 overflow-hidden border-b-2 border-edge">{e.Thumb && <e.Thumb />}</div>
+            <div className="screentone relative h-52 overflow-hidden border-b-2 border-edge"><LiveThumb slug={e.slug} /></div>
             <div className="flex items-start justify-between gap-4 p-4">
               <div className="min-w-0">
                 <p className="font-display text-lg font-bold leading-tight">{e.name}</p>

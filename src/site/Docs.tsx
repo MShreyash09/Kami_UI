@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { entries, type Entry } from "./catalog";
-import { ComponentNav, Footer, Header } from "./Layout";
+import { demos } from "./demos";
+import { ComponentNav, Header } from "./Layout";
+import { Footer } from "./Footer";
 import { MicIcon, toggleVoice } from "./VoiceDock";
 import { AgentContext } from "./AgentContext";
 
@@ -47,6 +49,27 @@ function CodeBlock({ code, maxH = true }: { code: string; maxH?: boolean }) {
   );
 }
 
+// Component sources are fetched when the Code tab opens, not shipped with the page.
+const sources = import.meta.glob<string>("../registry/*.tsx", { query: "?raw", import: "default" });
+
+function SourceBlock({ slug }: { slug: string }) {
+  const [code, setCode] = useState<string>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    sources[`../registry/${slug}.tsx`]?.().then((c) => live && setCode(c), () => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [slug]);
+  if (code !== undefined) return <CodeBlock code={code} />;
+  return (
+    <div role="status" className="grid h-[520px] place-items-center rounded-xl border border-line bg-ink-2 text-sm text-mute">
+      {failed ? "Couldn't load the source. Check your connection and reopen this tab." : "Loading source…"}
+    </div>
+  );
+}
+
 function Tabs({ tabs }: { tabs: { label: string; content: React.ReactNode }[] }) {
   const [i, setI] = useState(0);
   return (
@@ -77,7 +100,7 @@ const jump = (t: string) => document.getElementById(sectionId(t))?.scrollIntoVie
 
 function ComponentPage({ e }: { e: Entry }) {
   const cmd = `npx shadcn@latest add ${location.origin}/r/${e.slug}.json`;
-  const Demo = e.Demo!;
+  const Demo = demos[e.slug];
   const [transition, setTransition] = useState(true);
   const usage = e.usageFor?.(transition) ?? e.usage;
   const i = entries.indexOf(e);
@@ -120,7 +143,7 @@ function ComponentPage({ e }: { e: Entry }) {
                 </div>
               ),
             },
-            { label: "Code", content: <CodeBlock code={e.source!} /> },
+            { label: "Code", content: <SourceBlock slug={e.slug} /> },
           ]}
         />
       </section>
