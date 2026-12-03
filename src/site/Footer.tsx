@@ -3,7 +3,7 @@ import { Scenery } from "./Scenery";
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden text-sm text-mute">
+    <footer className="relative mt-24 overflow-hidden text-sm text-mute [contain-intrinsic-size:auto_680px] [content-visibility:auto]">
       <div className="relative z-10 mx-auto flex max-w-[1400px] flex-col gap-6 px-4 pt-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div className="flex flex-col gap-2">
           <Logo />

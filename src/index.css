@@ -118,6 +118,10 @@ html.dark {
 @keyframes fs-flow { to { stroke-dashoffset: -96; } }
 html.dark .fs-window { animation: fs-flicker 5s ease-in-out infinite; }
 @keyframes fs-flicker { 50% { opacity: .75; } }
+/* Touch and low-power screens keep the footer scenery still. */
+@media (hover: none) {
+  .fs-twinkle, .fs-cloud, .fs-flow path, .fs-window { animation: none !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hb-tail, .fs-twinkle, .fs-cloud, .fs-flow path, .fs-window { animation: none !important; }
 }
