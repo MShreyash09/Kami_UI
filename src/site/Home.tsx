@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { entries, type Entry } from "./catalog";
 import { CopyCommand } from "./ui";
 import { MicIcon, toggleVoice } from "./VoiceDock";
@@ -26,7 +26,7 @@ function LiveThumb({ slug }: { slug: string }) {
   const [near, setNear] = useState(false);
   const Thumb = useThumbs()?.[slug];
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "150px" });
+    const io = new IntersectionObserver(([e]) => startTransition(() => setNear(e.isIntersecting)), { rootMargin: "150px" });
     io.observe(ref.current!);
     return () => io.disconnect();
   }, []);

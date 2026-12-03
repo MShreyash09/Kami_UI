@@ -10,8 +10,8 @@ export const VEL_K = 9; // how fast the smoothed speed follows (and decays to re
 const SLOW_MS = 24; // average frame time during motion above which everything switches itself off
 
 // Pure helpers (checked by scripts/check-smooth-scroll.mjs).
-/** Trackpads send small or fractional pixel deltas; leave them to the browser. */
-export const isTrackpad = (dy: number, mode: number) => mode === 0 && (Math.abs(dy) < 40 || dy % 1 !== 0);
+/** Trackpads send small pixel deltas. Fractions prove nothing: a mouse notch is 66.67 at 150% display scaling. */
+export const isTrackpad = (dy: number, mode: number) => mode === 0 && Math.abs(dy) < 40;
 /** Frame-rate independent ease of `cur` toward `target`. */
 export const ease = (cur: number, target: number, k: number, dt: number) => cur + (target - cur) * (1 - Math.exp(-k * dt));
 /** Trail opposite to travel, capped. */
@@ -42,6 +42,7 @@ export function start() {
   let target = 0;
   let cur = 0;
   let expected = -1;
+  let padAt = -1e9;
   let gliding = false;
   // Drag
   const strengths = new Map<Element, number>();
@@ -121,7 +122,9 @@ export function start() {
   const onWheel = (e: WheelEvent) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
-    if (!dy || isTrackpad(e.deltaY, e.deltaMode) || locked() || innerScroller(e.target, dy)) return;
+    // A trackpad flick starts small and can grow large, so the whole burst stays native.
+    if (isTrackpad(e.deltaY, e.deltaMode)) padAt = e.timeStamp;
+    if (!dy || e.timeStamp - padAt < 250 || locked() || innerScroller(e.target, dy)) return;
     e.preventDefault();
     if (!gliding) cur = target = scrollY();
     target = Math.max(0, Math.min(maxY(), target + dy * WHEEL));

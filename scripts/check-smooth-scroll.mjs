@@ -4,7 +4,7 @@ import { isTrackpad, ease, dragOffset, DRAG_MAX } from "../src/site/smooth-scrol
 
 assert.equal(isTrackpad(100, 0), false); // mouse wheel notch
 assert.equal(isTrackpad(3, 0), true); // trackpad
-assert.equal(isTrackpad(100.5, 0), true); // fractional
+assert.equal(isTrackpad(66.67, 0), false); // mouse notch at 150% display scaling
 assert.equal(isTrackpad(3, 1), false); // line mode (Firefox wheel)
 // Same distance at 30 and 120 fps within 1%.
 const run = (fps) => { let c = 0; for (let i = 0; i < fps * 0.5; i++) c = ease(c, 100, 6, 1 / fps); return c; };

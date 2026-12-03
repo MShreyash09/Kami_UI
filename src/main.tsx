@@ -4,6 +4,19 @@ import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import App from "./App";
 
+// A tab left open across a deploy asks for chunks that no longer exist. Reload once to get the new build.
+window.addEventListener("vite:preloadError", (e) => {
+  if (!navigator.onLine) return;
+  try {
+    if (Date.now() - Number(sessionStorage.getItem("kami-reload")) < 10_000) return;
+    sessionStorage.setItem("kami-reload", String(Date.now()));
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  location.reload();
+});
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
