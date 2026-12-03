@@ -54,7 +54,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
         <section className="relative isolate overflow-hidden">
           <div aria-hidden className="screentone absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
           <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
-            <div className="relative">
+            <div data-drag="0.6" className="relative">
               <a
                 href="#/components/malevolent-shrine"
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2 py-1 pl-1 pr-3 text-sm text-mute transition hover:border-sakura/60 hover:text-paper"
@@ -93,7 +93,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
               </span>
             </div>
 
-            <div className="grid grid-cols-6 grid-rows-[170px_150px] gap-3 sm:grid-rows-[220px_190px] sm:gap-4">
+            <div data-drag="1" className="grid grid-cols-6 grid-rows-[170px_150px] gap-3 sm:grid-rows-[220px_190px] sm:gap-4">
               {page.map(({ e, span, clip }) => (
                 <a key={e.slug} href={`#/components/${e.slug}`} aria-label={e.name} className={`slant-frame group relative ${span}`}>
                   <div className="screentone h-full overflow-hidden bg-ink-2" style={{ clipPath: clip }}>
@@ -119,7 +119,7 @@ function Roster() {
 
   return (
     <section id="components" className="mx-auto max-w-[1400px] scroll-mt-20 px-4 sm:px-6">
-      <div className="flex flex-col gap-5 border-t-2 border-edge pt-10 md:flex-row md:items-end md:justify-between">
+      <div data-drag="0.5" className="flex flex-col gap-5 border-t-2 border-edge pt-10 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Components</h2>
           <p className="mt-2 text-mute">{entries.length} components. Open one to try it, copy the code or read the props.</p>
@@ -149,6 +149,7 @@ function Roster() {
           <a
             key={e.slug}
             href={`#/components/${e.slug}`}
+            data-drag={[0.6, 0.8, 1][i % 3]}
             className={`panel panel-lift group flex flex-col overflow-hidden rounded-2xl bg-ink-2 ${cat === "All" && i === 0 ? "lg:col-span-2" : ""}`}
           >
             <div className="screentone relative h-52 overflow-hidden border-b-2 border-edge"><LiveThumb slug={e.slug} /></div>

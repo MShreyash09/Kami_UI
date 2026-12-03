@@ -96,7 +96,10 @@ const AGENT_CONTEXT = "Give context to the agent";
 const SECTIONS = ["Preview", "Installation", AGENT_CONTEXT, "Usage", "Props", "Notes"];
 const sectionId = (t: string) => `sec-${t.toLowerCase().replaceAll(" ", "-")}`;
 // Hash links would fight the hash router, so the page outline scrolls instead of linking.
-const jump = (t: string) => document.getElementById(sectionId(t))?.scrollIntoView({ behavior: "smooth", block: "start" });
+const jump = (t: string) => {
+  window.dispatchEvent(new Event("kami:jump")); // the page drag stays off during the jump
+  document.getElementById(sectionId(t))?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 
 function ComponentPage({ e }: { e: Entry }) {
   const cmd = `npx shadcn@latest add ${location.origin}/r/${e.slug}.json`;
@@ -116,7 +119,7 @@ function ComponentPage({ e }: { e: Entry }) {
         <span className="mx-2 text-line">/</span>
         <span>{e.category}</span>
       </p>
-      <h1 className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+      <h1 data-drag="0.5" className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
         {e.name}
         <span className="font-jp text-2xl text-gold sm:text-3xl">{e.jp}</span>
       </h1>
@@ -237,7 +240,7 @@ function Pager({ e, dir }: { e: Entry; dir: "Previous" | "Next" }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section id={sectionId(title)} className="mt-14 scroll-mt-24">
-      <h2 className="mb-4 font-display text-2xl font-bold tracking-tight">{title}</h2>
+      <h2 data-drag="0.5" className="mb-4 font-display text-2xl font-bold tracking-tight">{title}</h2>
       {children}
     </section>
   );
