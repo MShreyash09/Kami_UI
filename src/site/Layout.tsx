@@ -126,7 +126,7 @@ function Plate() {
 }
 
 // Inspired by a ninja forehead protector: a stitched cloth band with a metal plate and loose tails.
-function OriginalHeader({ slug, docs }: { slug?: string; docs?: boolean }) {
+export function Header({ slug, docs }: { slug?: string; docs?: boolean }) {
   const link = "relative px-3 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-white/65 transition hover:text-white";
   const stitch = "pointer-events-none absolute inset-x-0 border-t border-dashed border-white/20";
   return (
@@ -153,60 +153,6 @@ function OriginalHeader({ slug, docs }: { slug?: string; docs?: boolean }) {
         <span className="hb-cloth hb-tail block h-9 w-3 rounded-b-sm" style={{ "--r": "10deg" } as CSSProperties} />
         <span className="hb-cloth hb-tail block h-12 w-3 rounded-b-sm" style={{ "--r": "-4deg", animationDelay: "-1.3s" } as CSSProperties} />
       </div>
-    </header>
-  );
-}
-
-// Navbar preview: set false to restore the original ninja headband without changing its code.
-const SHOW_NAVBAR_SAMPLE = true;
-
-export function Header(props: { slug?: string; docs?: boolean }) {
-  return SHOW_NAVBAR_SAMPLE ? <EvaHeader {...props} /> : <OriginalHeader {...props} />;
-}
-
-/** Original console artwork inspired by Evangelion Unit-01's violet and lime palette. */
-function EvaHeader({ slug, docs }: { slug?: string; docs?: boolean }) {
-  return (
-    <header className="eva-header sticky top-0 z-50">
-      <div className="eva-nav mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6">
-        <a href="#/" aria-label="Kami UI home" className="eva-brand flex shrink-0 items-center gap-3">
-          <span className="eva-mark" aria-hidden>
-            <svg viewBox="0 0 44 44" fill="none">
-              <path d="M11 2H42V33L31 42H2V11Z" fill="#8c5bff" />
-              <path d="M11 2H42V14M2 30V11L11 2" stroke="#c5ff6a" strokeWidth="2" />
-              <path d="M33 34H40M37 30V38" stroke="#c5ff6a" strokeWidth="1.5" />
-              <text x="21" y="29" fill="white" fontSize="24" textAnchor="middle" fontFamily="'Shippori Mincho', serif" fontWeight="800">神</text>
-            </svg>
-          </span>
-          <span>
-            <span className="eva-wordmark">KAMI<span> UI</span><span className="eva-brand-dot">.</span></span>
-            <span className="eva-caption">ANIME COMPONENT SYSTEM</span>
-          </span>
-        </a>
-
-        <span className="eva-divider hidden md:block" aria-hidden />
-        <nav aria-label="Main navigation" className="hidden h-full items-center gap-1 md:flex">
-          <a href="#/components" aria-current={docs ? "page" : undefined} className={`eva-link ${docs ? "eva-link-active" : ""}`}>
-            <span className="eva-index" aria-hidden>01</span> Components
-            <svg aria-hidden viewBox="0 0 12 12" fill="none" className="size-3"><path d="M2 2h3v3H2zM7 2h3v3H7zM2 7h3v3H2zM7 7h3v3H7z" stroke="currentColor" /></svg>
-          </a>
-          <a href={REPO} target="_blank" rel="noreferrer" className="eva-link">
-            <span className="eva-index" aria-hidden>02</span> GitHub
-            <svg aria-hidden viewBox="0 0 12 12" fill="none" className="size-3"><path d="M3 9 9 3M3 3h6v6" stroke="currentColor" strokeWidth="1.5" /></svg>
-          </a>
-        </nav>
-
-        <div className="ml-auto flex items-center gap-3">
-          <div className="eva-status hidden xl:flex" aria-hidden>
-            <span className="eva-status-dot" />
-            <span>{String(entries.length).padStart(2, "0")} COMPONENTS ONLINE</span>
-          </div>
-          <span className="eva-unit hidden sm:inline-flex" aria-hidden><span>UNIT</span> 01</span>
-          <div className="eva-theme"><ThemeButton /></div>
-          <MenuButton slug={slug} />
-        </div>
-      </div>
-      <div className="eva-energy" aria-hidden><span /></div>
     </header>
   );
 }
