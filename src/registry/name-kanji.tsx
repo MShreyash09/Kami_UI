@@ -1,6 +1,4 @@
-"use client";
-
-import { useId, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
 // Mora → [kanji, katakana, meaning]. Ateji: kanji picked for sound, then for a good meaning.
 const MORA: Record<string, [string, string, string]> = {
@@ -99,7 +97,8 @@ export interface KanjiStyle {
   vertical: boolean;
 }
 
-const DEFAULT_STYLE: KanjiStyle = {
+/** The look you get when `kanjiStyle` is left out. */
+export const DEFAULT_STYLE: KanjiStyle = {
   color: "#f4eee4",
   stroke: "#d62828",
   strokeWidth: 0,
@@ -115,7 +114,8 @@ const DEFAULT_STYLE: KanjiStyle = {
 
 const FONTS = { mincho: '"Shippori Mincho", "Noto Serif JP", serif', gothic: '"Noto Sans JP", "Hiragino Sans", sans-serif' };
 
-function textStyle(s: KanjiStyle): CSSProperties {
+/** The CSS for a look, to spread onto your own element. */
+export function textStyle(s: KanjiStyle): CSSProperties {
   const n = Math.max(1, s.depth);
   const layers = Array.from({ length: n }, (_, k) => {
     const f = (k + 1) / n;
@@ -135,113 +135,23 @@ function textStyle(s: KanjiStyle): CSSProperties {
 }
 
 export interface NameKanjiProps {
-  /** Starting name. */
-  defaultName?: string;
-  /** Starting look; anything left out uses the defaults. */
-  defaultStyle?: Partial<KanjiStyle>;
-  /** Hide the customisation panel and show only the name field and result. */
-  hideControls?: boolean;
-  /** Called whenever the name or style changes. */
-  onChange?: (result: { name: string; chars: KanjiChar[]; style: KanjiStyle }) => void;
+  /** A name in Latin letters, such as "Shreyash". It is written in kanji by sound. */
+  name: string;
+  /** The look; anything left out uses DEFAULT_STYLE. */
+  kanjiStyle?: Partial<KanjiStyle>;
   className?: string;
 }
 
-/** Type a name, get it written in kanji (ateji), then style the ink with colour, outline and shadows. */
-export function NameKanji({ defaultName = "Shreyash", defaultStyle, hideControls, onChange, className = "" }: NameKanjiProps) {
-  const [name, setName] = useState(defaultName);
-  const [style, setStyle] = useState<KanjiStyle>({ ...DEFAULT_STYLE, ...defaultStyle });
-  const id = useId();
-  const chars = toKanji(name);
-
-  const set = <K extends keyof KanjiStyle>(k: K, v: KanjiStyle[K]) => {
-    const next = { ...style, [k]: v };
-    setStyle(next);
-    onChange?.({ name, chars, style: next });
-  };
-
-  const color = (k: "color" | "stroke" | "shadow", label: string) => (
-    <label className="flex items-center justify-between gap-3">
-      <span>{label}</span>
-      <input type="color" value={style[k]} onChange={(e) => set(k, e.target.value)} className="h-7 w-10 cursor-pointer rounded border-0 bg-transparent" />
-    </label>
-  );
-  const range = (k: "strokeWidth" | "shadowX" | "shadowY" | "blur" | "depth" | "size", label: string, min: number, max: number) => (
-    <label className="flex flex-col gap-1">
-      <span className="flex justify-between">
-        {label}
-        <span className="font-mono opacity-60">{style[k]}</span>
-      </span>
-      <input type="range" min={min} max={max} value={style[k]} onChange={(e) => set(k, +e.target.value)} className="accent-current" />
-    </label>
-  );
-
+/**
+ * A name written in kanji (ateji, chosen for sound) and styled as ink with an outline and stacked shadows.
+ * Renders only the text. For the katakana or the meaning of each character, use `toKanji(name)`.
+ */
+export function NameKanji({ name, kanjiStyle, className = "" }: NameKanjiProps) {
+  const kanji = toKanji(name).map((c) => c.kanji).join("");
+  if (!kanji) return null;
   return (
-    <div className={`flex w-full flex-col gap-6 ${className}`}>
-      <label htmlFor={id} className="sr-only">
-        Your name
-      </label>
-      <input
-        id={id}
-        value={name}
-        aria-describedby={`${id}-note`}
-        maxLength={24}
-        placeholder="Type your name"
-        onChange={(e) => {
-          setName(e.target.value);
-          onChange?.({ name: e.target.value, chars: toKanji(e.target.value), style });
-        }}
-        className="w-full rounded-xl border border-current/20 bg-transparent px-4 py-3 text-center text-lg outline-none focus:border-current/60"
-      />
-      <p id={`${id}-note`} className="-mt-4 text-center text-sm leading-relaxed opacity-80">
-        Creative kanji based on approximate sounds. A reading can have several spellings, and this result may differ from an established name or word.
-      </p>
-
-      <figure className="flex min-h-48 flex-col items-center justify-center gap-4 overflow-x-auto py-4">
-        <div lang="ja" aria-label={chars.map((c) => c.kanji).join("")} style={textStyle(style)} className="whitespace-nowrap">
-          {chars.map((c) => c.kanji).join("") || "名"}
-        </div>
-        {chars.length > 0 && (
-          <figcaption className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs opacity-70">
-            <span lang="ja" className="w-full text-center text-sm">
-              {chars.map((c) => c.kana).join("")}
-            </span>
-            {chars.map((c, i) => (
-              <span key={i}>
-                <b lang="ja">{c.kanji}</b> {c.meaning}
-              </span>
-            ))}
-          </figcaption>
-        )}
-      </figure>
-
-      {!hideControls && (
-        <div className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
-          {color("color", "Ink")}
-          {color("stroke", "Outline")}
-          {color("shadow", "Shadow")}
-          <div className="flex items-center justify-between gap-3">
-            <span>Font</span>
-            <div className="flex gap-1">
-              {(["mincho", "gothic"] as const).map((f) => (
-                <button key={f} type="button" aria-pressed={style.font === f} onClick={() => set("font", f)}
-                  className={`rounded-md border border-current/20 px-2 py-0.5 capitalize ${style.font === f ? "bg-current/15" : "opacity-60"}`}>
-                  {f}
-                </button>
-              ))}
-              <button type="button" aria-pressed={style.vertical} onClick={() => set("vertical", !style.vertical)}
-                className={`rounded-md border border-current/20 px-2 py-0.5 ${style.vertical ? "bg-current/15" : "opacity-60"}`}>
-                Vertical
-              </button>
-            </div>
-          </div>
-          {range("size", "Size", 32, 160)}
-          {range("strokeWidth", "Outline width", 0, 6)}
-          {range("shadowX", "Shadow X", -20, 20)}
-          {range("shadowY", "Shadow Y", -20, 20)}
-          {range("blur", "Shadow blur / glow", 0, 30)}
-          {range("depth", "3D depth layers", 1, 20)}
-        </div>
-      )}
-    </div>
+    <span lang="ja" className={`inline-block ${className}`} style={textStyle({ ...DEFAULT_STYLE, ...kanjiStyle })}>
+      {kanji}
+    </span>
   );
 }

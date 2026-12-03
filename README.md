@@ -17,6 +17,7 @@ Kami UI is a free, open-source collection of animated React components inspired 
 | **Speed Lines** 集中線 | Backgrounds | — | Manga focus lines that rush in and boil on hover, scroll or always. |
 | **Impact Frame** 衝撃 | Effects | "Impact" | The screen inverts, cuts to ink focus lines and shakes, and a sound effect slams in. |
 | **Kanji Stamp** 判子 | Text | — | A hanko seal thuds onto the page and an episode title wipes in beside it. |
+| **Name Kanji** 当て字 | Text | — | A name written in kanji from approximate sounds, as styled text (ink, outline, shadows, glow). Design the look in the editor on the docs page; the installed component is just the text. |
 | **Aura Button** 霊圧 | Inputs | — | A Shadow Monarch button: purple shadow smoke on hover, surges while held, bursts with "ARISE" when full. |
 | **Speech Bubble** 吹き出し | Text | — | Speech, thought and shout bubbles that pop in and type their line. |
 | **Enten Loader** 淵天 | Feedback | — | A katana is drawn partway and three goldfish circle it while the page loads, then it snaps shut and the fish dart off. |
@@ -35,10 +36,10 @@ Kami UI is a free, open-source collection of animated React components inspired 
 Every component is a shadcn registry item. In a project with [shadcn/ui](https://ui.shadcn.com) and Tailwind CSS set up:
 
 ```bash
-npx shadcn@latest add https://<your-kami-domain>/r/bankai-transition.json
+npx shadcn@latest add https://www.kamiui.me/r/bankai-transition.json
 ```
 
-Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `aura-button`, `speech-bubble`, `enten-loader`, `shuriken-loader`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `yin-yang-toggle`, `hunter-lanyard`, `not-found` or `voice-command`. The file lands in `components/kami/`.
+Swap in `malevolent-shrine`, `infinite-void`, `mangekyou-sharingan`, `rasengan-chidori-toggle`, `manga-panel`, `speed-lines`, `impact-frame`, `kanji-stamp`, `name-kanji`, `aura-button`, `speech-bubble`, `enten-loader`, `shuriken-loader`, `scroll-loader`, `comet-compare`, `breathing-toggle`, `yin-yang-toggle`, `hunter-lanyard`, `not-found` or `voice-command`. The file lands in `components/kami/`.
 
 **Manual install:** run `npm i motion`, then copy the file from [`src/registry/`](src/registry) into your project. `voice-command` needs no packages.
 
@@ -49,13 +50,13 @@ Don't like a design? Ask your own AI agent to build a custom component in the Ka
 **Claude Code**
 
 ```bash
-claude mcp add --transport http kami https://<your-kami-domain>/api/mcp
+claude mcp add --transport http kami https://www.kamiui.me/api/mcp
 ```
 
 **Cursor** (`.cursor/mcp.json`) or **VS Code** (`.vscode/mcp.json`, use `"servers"` instead of `"mcpServers"`):
 
 ```json
-{ "mcpServers": { "kami": { "url": "https://<your-kami-domain>/api/mcp" } } }
+{ "mcpServers": { "kami": { "url": "https://www.kamiui.me/api/mcp" } } }
 ```
 
 Then run the `create_kami_component` prompt (in Claude Code: `/mcp__kami__create_kami_component`), or just ask: *"Using Kami, make a progress bar shaped like a katana that…"* and attach your references.
@@ -65,14 +66,16 @@ Then run the `create_kami_component` prompt (in Claude Code: `/mcp__kami__create
 | `list_components` | Every component with a description. |
 | `get_component` | One component's full source and install command. |
 | `get_style_guide` | Kami's design, code and accessibility rules. |
-| `submit_component` | A pre-filled GitHub issue to submit your component for listing. |
+| `submit_component` | A pre-filled GitHub issue to submit your component for listing. Optionally carries a name to credit, social links and where you use it, only if you agree to share them. |
 
 **Get it listed:** say you'd like to submit it, and your agent opens a pre-filled [submission issue](../../issues/new?template=component-submission.yml). Add a screen recording; every submission is reviewed first. Share the recording with **#kamiui** too.
+
+**Get featured:** approved components can appear on the site's [Featured](https://www.kamiui.me/#/featured) page. Your name, social links and the site where you use it are all optional, shown only if you tick the feature box in the form, and removed if you ask. Your agent will ask you before including any of them.
 
 **Only want to browse and install?** Kami is a shadcn registry, so shadcn's own MCP (`npx shadcn@latest mcp init`) works with it. Add this to your `components.json`:
 
 ```json
-{ "registries": { "@kami": "https://<your-kami-domain>/r/{name}.json" } }
+{ "registries": { "@kami": "https://www.kamiui.me/r/{name}.json" } }
 ```
 
 ## Usage

@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
-import Home from "./site/Home";
-import Docs from "./site/Docs";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { entries } from "./site/catalog";
 import { VoiceDock } from "./site/VoiceDock";
-import { flipTheme } from "./site/Layout";
-import { NotFound } from "./registry/not-found";
+import { flipTheme, Header } from "./site/Layout";
+import { preloadAll, transitions } from "./site/transitions";
+
+const Home = lazy(() => import("./site/Home"));
+const Docs = lazy(() => import("./site/Docs"));
+const Featured = lazy(() => import("./site/FeaturedPage"));
+const NotFound = lazy(() => import("./registry/not-found").then((m) => ({ default: m.NotFound })));
 
 function useHash() {
   const [hash, setHash] = useState(location.hash);
@@ -15,18 +18,20 @@ function useHash() {
   }, []);
   // After render, so the roster exists when "#/components" asks for it.
   useEffect(() => {
-    if (hash === "#/components") document.getElementById("components")?.scrollIntoView();
+    const anchor = { "#/components": "components", "#/mcp": "mcp" }[hash];
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash]);
   return hash;
 }
 
-const spells = entries.filter((e) => e.Comp && e.phrases);
+const spells = entries.filter((e) => e.slug in transitions && e.phrases);
 
 export default function App() {
   const hash = useHash();
-  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*))?$/);
+  const route = hash.match(/^(?:#\/?|#\/components\/?([\w-]*)|#\/(mcp|featured)\/?)?$/);
   const slug = route?.[1];
+  const featuredPage = route?.[2] === "featured";
   // Unknown path, unknown hash or unknown component.
   const lost = location.pathname !== import.meta.env.BASE_URL || !route || (!!slug && !entries.some((e) => e.slug === slug));
 
@@ -34,31 +39,43 @@ export default function App() {
   const [active, setActive] = useState<string | null>(null);
   const [ura, setUra] = useState(false);
   const cast = (s: string) => setActive((a) => a ?? s);
+  useEffect(preloadAll, []);
+
+  const Active = active ? transitions[active] : null;
+  const docsEntry = slug ? entries.find((e) => e.slug === slug) : undefined;
 
   return (
     <>
       <div className="min-h-screen bg-ink">
         {lost ? (
-          <NotFound homeHref={import.meta.env.BASE_URL}>
-            <a href={`${import.meta.env.BASE_URL}#/components`} className="rounded-lg border border-white/30 px-6 py-3 font-semibold hover:bg-white/10">
-              Browse components
-            </a>
-          </NotFound>
-        ) : !slug ? (
-          <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} />
+          <Suspense fallback={null}>
+            <NotFound homeHref={import.meta.env.BASE_URL}>
+              <a href={`${import.meta.env.BASE_URL}#/components`} className="rounded-lg border border-white/30 px-6 py-3 font-semibold hover:bg-white/10">
+                Browse components
+              </a>
+            </NotFound>
+          </Suspense>
         ) : (
-          <Docs slug={slug} />
+          // The header is already in the entry chunk, so it stays put while the page chunk loads.
+          <Suspense fallback={<Header slug={docsEntry?.slug} docs={!!docsEntry} active={featuredPage ? "featured" : undefined} />}>
+            {featuredPage ? <Featured /> : !slug ? <Home ura={ura} busy={active !== null} onRelease={() => cast("bankai-transition")} /> : <Docs slug={slug} />}
+          </Suspense>
         )}
       </div>
 
-      {spells.map(({ slug, Comp }) =>
-        Comp ? (
-          <Comp key={slug} open={active === slug} onSwap={() => {
-            // The flip swaps the real theme (not a colour invert), so artwork, toggle and mic all stay consistent.
-            setUra((v) => !v);
-            flipTheme();
-          }} onComplete={() => setActive(null)} />
-        ) : null,
+      {Active && (
+        <Suspense fallback={null}>
+          <Active
+            key={active}
+            open
+            onSwap={() => {
+              // The flip swaps the real theme (not a colour invert), so artwork, toggle and mic all stay consistent.
+              setUra((v) => !v);
+              flipTheme();
+            }}
+            onComplete={() => setActive(null)}
+          />
+        </Suspense>
       )}
       <VoiceDock spells={spells} onCast={cast} />
     </>

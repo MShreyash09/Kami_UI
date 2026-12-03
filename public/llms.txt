@@ -18,7 +18,7 @@ In a React project with Tailwind and shadcn configured, run `npx shadcn@latest a
 
 ## Create a custom component
 
-The Kami MCP server at `/api/mcp` (Streamable HTTP, same origin as this file) provides `get_style_guide`, `list_components`, `get_component` and `submit_component`, plus a `create_kami_component` prompt. The index of all components is at `/r/registry.json`.
+The Kami MCP server at `/api/mcp` (Streamable HTTP, same origin as this file) provides `get_style_guide`, `list_components`, `get_component` and `submit_component`, plus a `create_kami_component` prompt. `submit_component` can carry optional `credit`, `socials` and `usedOn` for the site's Featured page (`/#/featured`); ask the user first and include only what they agree to make public. The index of all components is at `/r/registry.json`.
 
 ## Integrate in an existing project
 

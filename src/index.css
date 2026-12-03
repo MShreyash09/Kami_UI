@@ -40,11 +40,6 @@ body {
 }
 ::selection { background: var(--color-sakura); color: #fff; }
 
-/* Manga speed lines, pure CSS */
-.speed-lines {
-  background: repeating-conic-gradient(from 0deg at 50% 45%, rgb(var(--tone) / .045) 0deg 1.2deg, transparent 1.2deg 7deg);
-  mask-image: radial-gradient(circle at 50% 45%, transparent 12%, #000 55%);
-}
 /* Screen-tone dots */
 .screentone {
   background-image: radial-gradient(rgb(var(--tone) / .07) 1px, transparent 1px);
@@ -123,59 +118,10 @@ html.dark {
 @keyframes fs-flow { to { stroke-dashoffset: -96; } }
 html.dark .fs-window { animation: fs-flicker 5s ease-in-out infinite; }
 @keyframes fs-flicker { 50% { opacity: .75; } }
+/* Touch and low-power screens keep the footer scenery still. */
+@media (hover: none) {
+  .fs-twinkle, .fs-cloud, .fs-flow path, .fs-window { animation: none !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hb-tail, .fs-twinkle, .fs-cloud, .fs-flow path, .fs-window { animation: none !important; }
-}
-
-/* Reversible navbar sample: Evangelion Unit-01 console palette. */
-.eva-header {
-  isolation: isolate;
-  background: #111019f5;
-  color: #f4f1ff;
-  border-bottom: 1px solid #a580ff38;
-  box-shadow: 0 8px 28px #08051024;
-  backdrop-filter: blur(18px);
-}
-.eva-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 8% 0%, #8050f024, transparent 45%), linear-gradient(110deg, transparent 70%, #b6f46605 70%, #b6f46605 71%, transparent 71%);
-}
-.eva-brand { text-decoration: none; }
-.eva-mark { display: block; width: 40px; height: 40px; filter: drop-shadow(0 0 10px #8c5bff35); transition: filter .2s, transform .2s; }
-.eva-brand:hover .eva-mark { filter: drop-shadow(0 0 12px #8c5bff80); transform: translateY(-1px); }
-.eva-wordmark { display: block; font-size: 21px; font-weight: 850; letter-spacing: -.9px; line-height: 1.05; }
-.eva-wordmark > span:first-child { color: #b8afcc; font-weight: 500; }
-.eva-wordmark .eva-brand-dot { color: #c5ff6a; }
-.eva-caption { display: block; margin-top: 5px; color: #9a91ad; font-family: var(--font-mono); font-size: 7px; letter-spacing: 1.4px; line-height: 1; }
-.eva-divider { width: 1px; height: 25px; margin: 0 8px 0 12px; background: #ffffff18; transform: skewX(-18deg); }
-.eva-link { position: relative; display: flex; gap: 9px; align-items: center; min-height: 38px; padding: 0 14px; color: #bcb5cb; font-size: 12px; font-weight: 600; border: 1px solid transparent; border-radius: 5px; transition: color .2s, background .2s, border-color .2s; }
-.eva-index { font-family: var(--font-mono); font-size: 9px; color: #787087; transition: color .2s; }
-.eva-link:hover, .eva-link-active { color: #f8f5ff; border-color: #a580ff35; background: #a580ff12; }
-.eva-link:hover .eva-index, .eva-link-active .eva-index { color: #c5ff6a; }
-.eva-link-active::after { content: ""; position: absolute; height: 2px; left: 14px; right: 14px; bottom: -14px; background: #c5ff6a; box-shadow: 0 0 10px #c5ff6a65; }
-.eva-status { align-items: center; gap: 8px; margin-right: 8px; color: #9b92ac; font: 8px var(--font-mono); letter-spacing: 1.3px; }
-.eva-status-dot { height: 5px; width: 5px; border-radius: 50%; background: #c5ff6a; box-shadow: 0 0 9px #c5ff6a50; }
-.eva-unit { align-items: center; gap: 8px; padding: 7px 10px; color: #d1baff; background: #8c5bff16; border: 1px solid #8c5bff40; font: 600 13px var(--font-mono); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); }
-.eva-unit > span { color: #9683b5; font-size: 7px; letter-spacing: 1.5px; }
-.eva-theme { display: flex; align-items: center; padding-left: 12px; border-left: 1px solid #ffffff14; }
-.eva-energy { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; background: linear-gradient(90deg, #8c5bff 0%, #8c5bff80 28%, #8c5bff08 68%, #c5ff6a70 100%); pointer-events: none; }
-.eva-energy > span { position: absolute; left: 0; width: 110px; height: 100%; background: linear-gradient(90deg, transparent, #d3bcff, transparent); animation: eva-boot 1.2s ease-out both; }
-@keyframes eva-boot { from { transform: translateX(-110px); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(100vw); opacity: 0; } }
-.eva-header :focus-visible { outline-color: #c5ff6a; outline-offset: 4px; }
-@media (max-width: 420px) {
-  .eva-nav { gap: 8px; padding-inline: 12px; }
-  .eva-mark { width: 34px; height: 34px; }
-  .eva-brand { gap: 8px; }
-  .eva-wordmark { font-size: 19px; }
-  .eva-caption { font-size: 6px; letter-spacing: .8px; }
-  .eva-theme { padding-left: 0; border-left: 0; }
-  .eva-nav > div:last-child { gap: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .eva-energy > span { animation: none; opacity: 0; }
-  .eva-brand:hover .eva-mark { transform: none; }
 }

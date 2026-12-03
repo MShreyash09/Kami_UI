@@ -32,3 +32,6 @@ desktop.ini
 
 # Local reports
 output
+
+# Local scratch
+tmp

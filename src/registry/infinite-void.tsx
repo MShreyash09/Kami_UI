@@ -274,7 +274,8 @@ function Chant({ callout, accent, sec }: { callout: string; accent: string; sec:
 function Warp({ accent, sec, fast }: { accent: string; sec: (ms: number) => number; fast: boolean }) {
   const stars = useMemo(
     () =>
-      Array.from({ length: 64 }, () => ({
+      // Fewer streaks on phones, where every animated layer costs more.
+      Array.from({ length: window.matchMedia("(max-width: 639px)").matches ? 28 : 64 }, () => ({
         angle: Math.random() * 360,
         delay: Math.random() * 1200,
         dur: 900 + Math.random() * 900,
@@ -292,7 +293,6 @@ function Warp({ accent, sec, fast }: { accent: string; sec: (ms: number) => numb
             style={{
               height: s.len,
               background: s.white ? "#fff" : accent,
-              boxShadow: `0 0 6px ${s.white ? "#fff" : accent}`,
               transformOrigin: "bottom center",
             }}
             initial={{ y: 0, opacity: 0, scaleY: 0.2 }}

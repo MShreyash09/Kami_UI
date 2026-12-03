@@ -1,9 +1,41 @@
-import { useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { entries, type Entry } from "./catalog";
-import { CopyCommand } from "./Docs";
+import { CopyCommand } from "./ui";
 import { MicIcon, toggleVoice } from "./VoiceDock";
-import { Footer, Header } from "./Layout";
+import { Header } from "./Layout";
+import { Footer } from "./Footer";
 import { AgentContext } from "./AgentContext";
+import { McpSection } from "./McpSection";
+
+// Thumbnails are a separate chunk, so the page text and header paint before any artwork code arrives.
+const thumbsReady = import("./thumbs").then((m) => m.thumbs);
+type Thumbs = Awaited<typeof thumbsReady>;
+
+function useThumbs() {
+  const [t, setT] = useState<Thumbs>();
+  useEffect(() => void thumbsReady.then(setT), []);
+  return t;
+}
+
+/**
+ * Mounts a thumbnail only while it is near the viewport. Off-screen thumbs run JS animation loops
+ * that cost as much as visible ones, so they are unmounted. The wrapper fills its fixed-size parent, so nothing shifts.
+ */
+function LiveThumb({ slug }: { slug: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const Thumb = useThumbs()?.[slug];
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => startTransition(() => setNear(e.isIntersecting)), { rootMargin: "150px" });
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="h-full w-full">
+      {near && Thumb && <Thumb />}
+    </div>
+  );
+}
 
 const bySlug = (s: string) => entries.find((e) => e.slug === s)!;
 
@@ -16,6 +48,11 @@ const page: { e: Entry; span: string; clip: string }[] = [
 ];
 
 export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boolean; onRelease: () => void }) {
+  // Arriving on #/components or #/mcp from another page: this page loads lazily, so scroll once it exists.
+  useEffect(() => {
+    const id = { "#/components": "components", "#/mcp": "mcp" }[location.hash];
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
   return (
     <>
       <Header />
@@ -23,7 +60,7 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
         <section className="relative isolate overflow-hidden">
           <div aria-hidden className="screentone absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
           <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-20">
-            <div className="relative">
+            <div data-drag="0.6" className="relative">
               <a
                 href="#/components/malevolent-shrine"
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2 py-1 pl-1 pr-3 text-sm text-mute transition hover:border-sakura/60 hover:text-paper"
@@ -62,11 +99,11 @@ export default function Home({ ura, busy, onRelease }: { ura: boolean; busy: boo
               </span>
             </div>
 
-            <div className="grid grid-cols-6 grid-rows-[170px_150px] gap-3 sm:grid-rows-[220px_190px] sm:gap-4">
+            <div data-drag="1" className="grid grid-cols-6 grid-rows-[170px_150px] gap-3 sm:grid-rows-[220px_190px] sm:gap-4">
               {page.map(({ e, span, clip }) => (
                 <a key={e.slug} href={`#/components/${e.slug}`} aria-label={e.name} className={`slant-frame group relative ${span}`}>
                   <div className="screentone h-full overflow-hidden bg-ink-2" style={{ clipPath: clip }}>
-                    {e.Thumb && <e.Thumb />}
+                    <LiveThumb slug={e.slug} />
                   </div>
                 </a>
               ))}
@@ -88,7 +125,7 @@ function Roster() {
 
   return (
     <section id="components" className="mx-auto max-w-[1400px] scroll-mt-20 px-4 sm:px-6">
-      <div className="flex flex-col gap-5 border-t-2 border-edge pt-10 md:flex-row md:items-end md:justify-between">
+      <div data-drag="0.5" className="flex flex-col gap-5 border-t-2 border-edge pt-10 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Components</h2>
           <p className="mt-2 text-mute">{entries.length} components. Open one to try it, copy the code or read the props.</p>
@@ -113,14 +150,17 @@ function Roster() {
         <AgentContext />
       </section>
 
+      <McpSection />
+
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((e, i) => (
           <a
             key={e.slug}
             href={`#/components/${e.slug}`}
+            data-drag={[0.6, 0.8, 1][i % 3]}
             className={`panel panel-lift group flex flex-col overflow-hidden rounded-2xl bg-ink-2 ${cat === "All" && i === 0 ? "lg:col-span-2" : ""}`}
           >
-            <div className="screentone relative h-52 overflow-hidden border-b-2 border-edge">{e.Thumb && <e.Thumb />}</div>
+            <div className="screentone relative h-52 overflow-hidden border-b-2 border-edge"><LiveThumb slug={e.slug} /></div>
             <div className="flex items-start justify-between gap-4 p-4">
               <div className="min-w-0">
                 <p className="font-display text-lg font-bold leading-tight">{e.name}</p>

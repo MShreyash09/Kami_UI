@@ -37,6 +37,6 @@ for (const file of readdirSync("src/registry")) {
 
 writeFileSync(
   "public/r/registry.json",
-  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "kami", homepage: "https://github.com/MShreyash09/anime-component-library", items }, null, 2),
+  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "kami", homepage: "https://github.com/MShreyash09/Kami_UI", items }, null, 2),
 );
 console.log("registry: public/r/registry.json");

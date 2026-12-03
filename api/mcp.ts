@@ -4,7 +4,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
 
-const REPO = "https://github.com/MShreyash09/anime-component-library";
+const REPO = "https://github.com/MShreyash09/Kami_UI";
 
 const STYLE_GUIDE = `# Kami UI style guide
 
@@ -84,20 +84,24 @@ function createServer(origin: string) {
     "submit_component",
     {
       title: "Submit a component to Kami UI",
-      description: "Gives the user a pre-filled GitHub issue link to submit their custom component for listing on the Kami UI website. Only call it when the user asks to submit.",
+      description: "Gives the user a pre-filled GitHub issue link to submit their custom component for listing on the Kami UI website. Only call it when the user asks to submit. Before calling, ask whether they want to be credited on the Featured page. credit, socials and usedOn are shown publicly, so include only what the user explicitly agrees to share, and leave them out otherwise.",
       inputSchema: {
         name: z.string().describe("Display name, e.g. Katana Progress"),
         jp: z.string().describe("Japanese name or kanji, e.g. 刀"),
         description: z.string().describe("One or two sentences on what it does"),
         prompt: z.string().describe("The user's original request, step by step"),
         code: z.string().describe("The full component source"),
+        credit: z.string().optional().describe("Name the user wants to be credited with on the Featured page"),
+        socials: z.string().optional().describe("Social links the user wants shown, one https link per line"),
+        usedOn: z.string().optional().describe("An https link to a site where the user uses the component"),
       },
     },
-    async ({ name, jp, description, prompt, code }) => {
+    async ({ name, jp, description, prompt, code, credit, socials, usedOn }) => {
       const url = new URL(`${REPO}/issues/new`);
       url.searchParams.set("template", "component-submission.yml");
       url.searchParams.set("title", `[Component] ${name} ${jp}`);
-      for (const [k, v] of Object.entries({ name, jp, description, prompt })) url.searchParams.set(k, v);
+      // credit, socials and used_on only go in when the user chose to share them.
+      for (const [k, v] of Object.entries({ name, jp, description, prompt, credit, socials, used_on: usedOn })) if (v) url.searchParams.set(k, v);
       // Browsers and GitHub reject very long URLs, so big files are pasted by hand.
       const withCode = new URL(url);
       withCode.searchParams.set("code", code);
@@ -109,6 +113,10 @@ function createServer(origin: string) {
           "",
           fits ? "The code is already filled in." : "The code is too long for a link. Paste the component file into the Code field.",
           "Attach a screenshot or short screen recording in the Preview field. The Kami UI maintainer reviews every submission before listing it.",
+          "",
+          credit || socials || usedOn
+            ? "To be featured with the details above, tick the \"Feature me\" box in the form. Nothing is shown publicly unless that box is ticked."
+            : "No name or links were added, so it would be listed without credit. You can add them in the form before submitting.",
           "",
           "Want more people to see it? Share the recording on social media with #kamiui and a link to the issue.",
         ].join("\n"),
@@ -147,7 +155,7 @@ function createServer(origin: string) {
               "4. Ask me only if something essential is unclear; otherwise choose sensible defaults.",
               "5. Write ONE file at components/kami/<kebab-name>.tsx in my project, using my existing setup, then show a usage example and a props table.",
               "6. Check it with my project's type checker and confirm reduced motion and keyboard access work.",
-              "7. Ask whether I'd like it listed on the Kami UI website. If yes, call submit_component.",
+              "7. Ask whether I'd like it listed on the Kami UI website's Featured page. If yes, ask which of these I'm happy to show publicly, all optional: a name to credit, social links, and a site where I use it. Pass only what I agree to share (credit, socials, usedOn) to submit_component, and leave the rest out.",
             ]
               .filter((l, i, a) => l || a[i - 1])
               .join("\n"),
