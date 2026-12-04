@@ -142,12 +142,12 @@ function StarButton() {
         <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
       </svg>
       <span>Star</span>
-      <span className="relative flex items-center gap-1 border-l-2 border-edge pl-2">
-        <svg viewBox="0 0 24 24" className="gh-star-icon size-4 fill-gold stroke-edge" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
+      <span className="relative flex items-center gap-1 border-l-2 border-ink-3 pl-2">
+        <svg viewBox="0 0 24 24" className="gh-star-icon size-4 fill-gold stroke-ink-3" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
           <path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.6 5.7 21.3l1.5-7.1L1.8 9.4 9 8.6z" />
         </svg>
         <span className="min-w-[1ch] tabular-nums">{n ?? "–"}</span>
-        <span aria-hidden className="gh-burst pointer-events-none absolute left-2 top-1/2 size-0">
+        <span aria-hidden className="gh-burst pointer-events-none absolute left-4 top-1/2 size-0">
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
             <i key={i} style={{ "--a": `${i * 45}deg` } as CSSProperties} />
           ))}
