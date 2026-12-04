@@ -88,6 +88,17 @@ html:not(.dark) { --hb-cloth: #23315f; }
 .hb-tail { transform-origin: top; transform: rotate(var(--r)); animation: hb-sway 3.2s ease-in-out infinite; box-shadow: 0 4px 6px -3px rgb(0 0 0 / .5); }
 @keyframes hb-sway { 50% { transform: rotate(calc(var(--r) + 7deg)); } }
 
+/* GitHub star button: hard shadow that presses in, star spins, speed lines burst out. */
+.gh-star { box-shadow: 3px 3px 0 var(--color-sakura); transition: transform .12s, box-shadow .12s; }
+.gh-star:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-sakura); }
+.gh-star:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--color-sakura); }
+.gh-star-icon { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.gh-star:hover .gh-star-icon { transform: rotate(144deg) scale(1.3); }
+.gh-burst i { position: absolute; left: 0; top: 0; width: 5px; height: 2px; border-radius: 1px; background: var(--color-sakura); opacity: 0; transform: rotate(var(--a)) translateX(8px); }
+.gh-star:hover .gh-burst i { animation: gh-burst .5s ease-out; }
+@keyframes gh-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateX(8px); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(20px) scaleX(1.8); } }
+@media (prefers-reduced-motion: reduce) { .gh-star, .gh-star-icon { transition: none; } .gh-star:hover .gh-star-icon { transform: none; } .gh-star:hover .gh-burst i { animation: none; } }
+
 /* Footer scenery (src/site/Scenery.tsx). Light: bright autumn day. Dark: moonlit night with lit windows. */
 html:not(.dark) {
   --f-sky2: #e9f2fc; --f-sky3: #d3e5f8; --f-orb: #ffd968; --f-glow: #ffbf4d; --f-night: 0; --f-cloud: #ffffff; --f-cloudo: .85;
